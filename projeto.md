@@ -1,0 +1,89 @@
+# Nome: Falkor
+
+# COISAS QUE O ADMIN VAI TER
+
+1. POSTAGENS QUE ESTÃO PARA ANALISE (O USUARIO SÓ VAI TER A POSTAGEM ACEITA QUANDO EU O ADMIN APROVAR!) EU TEREI DOIS BOTÃO QUE VOU APROVAR OU REPROVAR A POSTAGEM, AI VAI APARECER PARA O USUARIO.
+
+
+# ANOTAÇÕES 
+Você anotou que o usuário só poderá publicar o veículo depois da aprovação do administrador. Eu faria isso usando um campo de status no banco, por exemplo:
+- PENDING — aguardando análise.
+- APPROVED — aprovado.
+- REJECTED — reprovado.
+
+
+# COISAS QUE TERÃO NO BACKEND/ +- FRONTEND
+
+# 1
+.CADASTRO
+
+# 2
+.LOGIN
+
+# 3
+.REFRESH TOKEN
+
+# 4 
+.POSTAGEM DOS VEICULOS
+
+# 5 
+.POSTAGEM VAI TER FOTO, PREÇO, TIPO DO VEICULO, MARCA, MODELO, ANO, QUILOMETRAGEM, COMBUSTIVEL, CAMBIO, COR, VALOR, CIDADE
+
+# 6
+.LISTAR AS POSTAGEM PARA A PESSOA QUE CRIOU A POSTAGEM
+
+# 7
+.LISTAR AS POSTAGEM DOS VEICULOS PARA TODOS VER 
+
+# 8
+.DONO DA POSTAGEM PODE DELETAR A POSTAGEM
+
+# 9 
+.DONO DA POSTAGEM PODE EDITAR POSTAGEM
+
+# 10
+.BUSCADOR (BARRA DE PESQUISA)
+
+# 11 
+.FAVORITAR UMA POSRTAGEM(INDIVIDUAL!)
+
+# 12
+LISTAR FAVORITOS(INDIVIDUAL!)
+
+# 13
+.CADA ANUNCIO VAI TER UM ICONE PARA ENTRAR EM CONTATO E O CLIENTE CONVERSAR COM O VENDEDOR
+
+# 14
+.CHAT EM TEMPO REAL
+
+# 15 
+.LUGAR AONDE VAI APARECER AS PESSOAS QUE MANDARAM MENSAGENS
+
+# 16 
+.PARA O USUARIO VAI TER O ICONE TIPO DE POSTAGENS EM ANALISES, AI A UNICA COISA QUE EU MUDO É O STATUS, DE ANALISE PARA APROVADO
+
+
+
+# PARTE DE SEGURANÇA
+
+PROTEJER O SITE DE ATAQUE SLQINJECTION NO CASO NO MEU BUSCADOR QUE EU VOU TER NA PARTE DE CADASTRO DAS POSTAGENS ETC, 
+
+
+
+SQL Injection	Usar consultas parametrizadas do Prisma e evitar montar SQL concatenando dados do usuário.
+
+Senhas	Armazenar hashes com bcrypt ou Argon2, nunca senhas em texto puro.
+
+Autenticação	Proteger rotas privadas e validar corretamente os tokens.
+
+Refresh token	Planejar expiração, revogação e rotação segura dos tokens.
+
+Permissões	O backend verifica se o usuário é dono do anúncio antes de editar ou excluir.
+
+Área administrativa	Verificar a função de administrador no servidor; esconder o botão no frontend não é proteção.
+
+Upload de fotos	Validar tipo real do arquivo, tamanho e quantidade; não confiar apenas na extensão.
+
+Chat	Verificar se o usuário participa daquela conversa antes de permitir ler ou enviar mensagens.
+
+Tentativas de login	Aplicar limites de requisições para dificultar ataques automatizados.

@@ -1,0 +1,34 @@
+import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+
+const app = express();
+
+// Importações das rotas
+
+
+// Dotoenv
+import "dotenv/config";
+
+// ######################################
+app.use(express.json()); // Ler JSON do req.body
+app.use(express.urlencoded({extended: true})); // Aqui ele esta lendo formularios
+app.use(cookieParser()); // Configura o middleware para ler cookies (req.cookies)
+
+// Cors
+app.use(cors()); // Depois colocar só as URLS que serão permitidas
+
+// ######################################
+// conectando as rotas no servidor
+
+
+
+
+
+
+
+const porta = 3000;
+
+app.listen(3000, () => {
+    console.log(`Servidor rodando na prota ${porta}`)
+})
