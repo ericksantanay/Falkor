@@ -5,7 +5,7 @@ import cookieParser from "cookie-parser";
 const app = express();
 
 // Importações das rotas
-
+import cadastrousuario from "./router/cadastro.routes";
 
 // Dotoenv
 import "dotenv/config";
@@ -20,15 +20,11 @@ app.use(cors()); // Depois colocar só as URLS que serão permitidas
 
 // ######################################
 // conectando as rotas no servidor
-
-
-
-
-
+app.use(cadastrousuario);
 
 
 const porta = 3000;
 
 app.listen(3000, () => {
     console.log(`Servidor rodando na prota ${porta}`)
-})
+});
