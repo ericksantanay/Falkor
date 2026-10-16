@@ -6,6 +6,7 @@ const app = express();
 
 // Importações das rotas
 import cadastrousuario from "./router/cadastro.routes";
+import login from "./router/login.routes";
 
 // Dotoenv
 import "dotenv/config";
@@ -21,7 +22,7 @@ app.use(cors()); // Depois colocar só as URLS que serão permitidas
 // ######################################
 // conectando as rotas no servidor
 app.use(cadastrousuario);
-
+app.use(login);
 
 const porta = 3000;
 

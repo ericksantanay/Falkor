@@ -14,7 +14,7 @@ export async function cadastroController(req: Request, res: Response) {
 
         const dadosParaOService = await cadastroDeUsuarioService(req.body);
         
-          return res.status(201).json(dadosParaOService);
+        return res.status(201).json(dadosParaOService);
     } catch (error) {
 
         if (error instanceof Error && error.message === "EMAIL_JA_CADASTRADO") {

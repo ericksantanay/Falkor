@@ -15,7 +15,7 @@ Você anotou que o usuário só poderá publicar o veículo depois da aprovaçã
 # COISAS QUE TERÃO NO BACKEND/ +- FRONTEND
 
 # 1
-.CADASTRO
+.CADASTRO ✔
 
 # 2
 .LOGIN
