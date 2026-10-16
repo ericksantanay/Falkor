@@ -12,7 +12,8 @@ export async function loginController(req: Request, res: Response) {
 
     try {
 
-        const chamarLoginService = await loginService(req.body);
+        // PEGANDO TOKEN DO SERVICE
+        const {token, refresh} = await loginService(req.body);
         
         // COOKIES OPTIONS
         const cookieConfigAcesstoken: CookieOptions = {
@@ -29,21 +30,18 @@ export async function loginController(req: Request, res: Response) {
             maxAge: 7 * 24 * 60 * 60 * 1000, // 7 dias
         };
 
-        // PEGANDO TOKEN DO SERVICE
-        const {token, refresh} = await loginService(req.body);
-
         // CRIANDO TOKENS
         res.cookie("acess_Token", token, cookieConfigAcesstoken);
         
         res.cookie("refresh_Token", refresh, cookieConfigRefreshToken);
 
-        return res.status(201).json(chamarLoginService);
+        return res.status(201).json({mensagem: "Login feito com sucesso"});
 
     } catch (error) {
 
         // TRATAMENTOS DE ERROS
         if (error instanceof Error && error.message === "USUARIO_OU_SENHA_INVALIDOS") {
-            return res.status(409).json({
+            return res.status(401).json({
                 codigo: "USUARIO_OU_SENHA_INVALIDOS",
                 mensagem: "Usuario ou senha invalidos"
             });

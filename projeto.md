@@ -18,7 +18,7 @@ Você anotou que o usuário só poderá publicar o veículo depois da aprovaçã
 .CADASTRO ✔
 
 # 2
-.LOGIN
+.LOGIN ✔
 
 # 3
 .REFRESH TOKEN
