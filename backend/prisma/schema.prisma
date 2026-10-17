@@ -13,4 +13,38 @@ model usuarios {
   email   String @unique
   senha   String
   role    String
+
+  anuncios   anuncioDosVeiculos[]
+  favorito  favoritarAnuncio[]
+}
+
+model anuncioDosVeiculos {
+  id                String  @id @default(auto()) @map("_id") @db.ObjectId
+  imagem            String
+  tipoDoVeiculo     String
+  modelo            String
+  combustivel       String
+  cambio            String
+  cor               String
+  cidade            String
+  status            String
+  valor             Int
+  ano               Int
+  quilometragem     Int
+
+  userId            String @db.ObjectId
+  usuario           usuarios @relation(fields: [userId], references: [id])
+  favorito          favoritarAnuncio[]
+}
+
+model favoritarAnuncio {
+  id                String  @id @default(auto()) @map("_id") @db.ObjectId
+
+  userId            String @db.ObjectId
+  usuario           usuarios @relation(fields: [userId], references: [id])
+
+  anuncioId         String @db.ObjectId
+  anuncio           anuncioDosVeiculos @relation(fields: [anuncioId], references: [id])
+
+  @@unique([userId, anuncioId])
 }

@@ -21,13 +21,17 @@ Você anotou que o usuário só poderá publicar o veículo depois da aprovaçã
 .LOGIN ✔
 
 # 3
-.REFRESH TOKEN
+.REFRESH TOKEN ✔
 
 # 4 
 .POSTAGEM DOS VEICULOS
 
 # 5 
-.POSTAGEM VAI TER FOTO, PREÇO, TIPO DO VEICULO, MARCA, MODELO, ANO, QUILOMETRAGEM, COMBUSTIVEL, CAMBIO, COR, VALOR, CIDADE
+.POSTAGEM VAI TER FOTO, TIPO DO VEICULO, MARCA, MODELO, ANO, QUILOMETRAGEM, COMBUSTIVEL, CAMBIO, COR, VALOR, CIDADE
+
+# 
+.Usuario ver o anuncio
+bom agora no momento tou fazendo a parte do prisma para dar continuação, ai para eu nao cometer  o erro que eu cometi em um projeto passado que depois me deu problema eu ja vou aplicar tudo certinho desde de agora!, primeiro sobre a postagem, os usuarios podem favoritar algum anuncio e com isso eu vou ter que fazer mutio relacionamentos de dados, eu nao é so o favorito tem a parte de chat ao vivo, no caso eu vou fazer o seguinte o usuario gostou do carro de tal anuncio ele clica no anuncio, ai tera os dados do carro etc embaixo tera um botao de conversar ai o usuario que quer comprar pega e manda mensagem para o vendedor de anuncio, mas essa parte nao vai contecer agora eu so nao posso esquecer dela quando eu for usar
 
 # 6
 .LISTAR AS POSTAGEM PARA A PESSOA QUE CRIOU A POSTAGEM
@@ -87,3 +91,9 @@ Upload de fotos	Validar tipo real do arquivo, tamanho e quantidade; não confiar
 Chat	Verificar se o usuário participa daquela conversa antes de permitir ler ou enviar mensagens.
 
 Tentativas de login	Aplicar limites de requisições para dificultar ataques automatizados.
+
+
+
+
+<!-- API DO IBGE -->
+<!-- https://servicodados.ibge.gov.br/api/v1/localidades/aglomeracoes-urbanas/{aglomeracao-urbana} -->
