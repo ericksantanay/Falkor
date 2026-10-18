@@ -26,10 +26,12 @@ model anuncioDosVeiculos {
   combustivel       String
   cambio            String
   cor               String
-  cidade            String
+  estado            String
   status            String
+  placaFinal        String
   valor             Int
-  ano               Int
+  anoFabricacao     Int
+  anoModelo         Int
   quilometragem     Int
 
   userId            String @db.ObjectId

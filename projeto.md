@@ -93,7 +93,7 @@ Chat	Verificar se o usuário participa daquela conversa antes de permitir ler ou
 Tentativas de login	Aplicar limites de requisições para dificultar ataques automatizados.
 
 
-
+APLICAR UM ROLE PARA OS USUARIOS, COM ISSO SERIA MAIS UMA CAMADA PARA QUE OS USUARIOS NAO ENTREM COM AS URLS EXPOSTAS
 
 <!-- API DO IBGE -->
 <!-- https://servicodados.ibge.gov.br/api/v1/localidades/aglomeracoes-urbanas/{aglomeracao-urbana} -->
