@@ -53,7 +53,7 @@ export async function postagemController(req: RequestUserId, res: Response) {
 
       const anuncioController = await postagemService(tipoDoVeiculo, modelo, combustivel, cambio, cor, estado, valor, quilometragem, placaFinal, anoFabricacao, anoModelo, arquivoImg, userId);
 
-      return res.status(200).json(anuncioController)
+      return res.status(201).json(anuncioController)
   } catch (error) {
 
     // TRATAMENTOS DE ERROS
