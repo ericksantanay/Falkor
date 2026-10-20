@@ -32,6 +32,8 @@ Você anotou que o usuário só poderá publicar o veículo depois da aprovaçã
 
 ...
 Listagem individual!
+
+Eu tambem tenho que por a parte do update para o admin aprovar!
 ...
 
 # 
@@ -42,7 +44,7 @@ bom agora no momento tou fazendo a parte do prisma para dar continuação, ai pa
 .LISTAR AS POSTAGEM PARA A PESSOA QUE CRIOU A POSTAGEM
 
 # 7
-.LISTAR AS POSTAGEM DOS VEICULOS PARA TODOS VER 
+.LISTAR AS POSTAGEM DOS VEICULOS PARA TODOS VER ✔
 
 # 8
 .DONO DA POSTAGEM PODE DELETAR A POSTAGEM
