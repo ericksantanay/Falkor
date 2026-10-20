@@ -8,6 +8,7 @@ const app = express();
 import cadastrousuario from "./router/cadastro.routes";
 import login from "./router/login.routes";
 import anuncioDoVeiculo from "./router/postagem.routes";
+import todosOsAnuncios from "./router/todosOsAnuncios.routes";
 
 // Dotoenv
 import "dotenv/config";
@@ -25,6 +26,7 @@ app.use(cors()); // Depois colocar só as URLS que serão permitidas
 app.use(cadastrousuario);
 app.use(login);
 app.use(anuncioDoVeiculo);
+app.use(todosOsAnuncios);
 
 const porta = 3000;
 

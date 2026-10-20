@@ -63,8 +63,6 @@ export async function postagemService(tipoDoVeiculo: string, modelo: string, com
         throw new Error("DIGITE_APENAS_1_CARACTER_QUE_SEJA_O_FINAL_DA_SUA_PLACA");
     };
 
-    console.log("ESTADO:", estado);
-
     // BUSCANDO OS ANUNCIOS
     const anuncioBuscado = await prisma.anuncioDosVeiculos.findFirst({
         where: {
@@ -74,13 +72,11 @@ export async function postagemService(tipoDoVeiculo: string, modelo: string, com
             cambio: cambio,
             cor: cor,
             estado: estado,
-            status: "ativo",
             valor: valorEmNumber,
             quilometragem: quilometragemEmNumber,
             anoFabricacao: anoFabricacaoEmNumber,
             anoModelo: anoModeloEmNumber,
             placaFinal: placaFinal,
-            imagem: arquivoImg.filename,
             userId: usuario.id            
         } as any
     });
