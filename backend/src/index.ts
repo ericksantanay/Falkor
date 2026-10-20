@@ -9,6 +9,7 @@ import cadastrousuario from "./router/cadastro.routes";
 import login from "./router/login.routes";
 import anuncioDoVeiculo from "./router/postagem.routes";
 import todosOsAnuncios from "./router/todosOsAnuncios.routes";
+import listagemAnunciosPendentes from "./router/anunciosPendentesAdmin.routes";
 
 // Dotoenv
 import "dotenv/config";
@@ -27,6 +28,7 @@ app.use(cadastrousuario);
 app.use(login);
 app.use(anuncioDoVeiculo);
 app.use(todosOsAnuncios);
+app.use(listagemAnunciosPendentes);
 
 const porta = 3000;
 

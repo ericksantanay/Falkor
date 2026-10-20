@@ -23,15 +23,6 @@ export async function todosOsAnunciosService() {
         }
     });
 
-    // const anunciosPendentes = anuncios.filter(
-    //     item => item.status === "pendente"
-    // );
-
-    // if (anunciosPendentes.length === 0) {
-    //     throw new Error("NEM_UM_ANUNCIO_FOI_FEITO");
-    // };
-
-
     const anunciosAprovados = anuncios.filter(
         item => item.status === "aprovado"
     );
