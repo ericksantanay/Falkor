@@ -17,7 +17,7 @@ export async function anunciosIndividuaisController(req: RequestUserId, res: Res
 
         const anuncioService = await anunciosIndividuaisService(usuarioId);
         
-        res.status(200).json(anuncioService);
+        return res.status(200).json(anuncioService);
 
     } catch (error) {
         
