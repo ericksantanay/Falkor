@@ -33,7 +33,7 @@ Você anotou que o usuário só poderá publicar o veículo depois da aprovaçã
 ...
 Eu tambem tenho que por a parte do update para o admin aprovar! ✔
 
-Eu tambem tenho que por a parte do update para o admin reprovar!
+Eu tambem tenho que por a parte do update para o admin reprovar! ✔
 ...
 
 # 

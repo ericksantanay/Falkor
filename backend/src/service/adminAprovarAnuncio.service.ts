@@ -25,10 +25,6 @@ export async function aprovarAnuncioService(idDosAnuncios: any) {
         }
     });
 
-    if (anuncioDosUsuarios.status === "aprovado") {
-        throw new Error("ESSE_ANUNCIO_JA_ESTA_APROVADO");
-    };
-
     return anuncioDosUsuarios;
 
 };

@@ -1,7 +1,7 @@
 import { Router } from "express";
-import {reprovarAnuncioController} from "../controller/adminReprovarAnuncio.controller";
 import {verificarRole} from "../middleware/adminMiddleware";
 import {verificacaoDoToken} from "../middleware/authMiddleware"
+import {reprovarAnuncioController} from "../controller/adminReprovarAnuncio.controller";
 
 const router = Router();
 
