@@ -104,3 +104,30 @@ APLICAR UM ROLE PARA OS USUARIOS, COM ISSO SERIA MAIS UMA CAMADA PARA QUE OS USU
 
 <!-- API DO IBGE -->
 <!-- https://servicodados.ibge.gov.br/api/v1/localidades/aglomeracoes-urbanas/{aglomeracao-urbana} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ERRO NA BARRA DE PESQUISA, HOJE ARRUMAR ESSE ERRO
+
+
+
+
+
+
+
+
+
