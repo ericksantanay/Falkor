@@ -1,0 +1,104 @@
+/*  MENU MOBILE */
+
+
+
+/* HEADER */
+header {
+    width: 100%;
+    padding-left: 64px;
+    padding-right: 64px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    background-color: var(--preto);
+}
+
+/* NAV */
+#navegacao-desktop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+#container-da-logo {
+    width: 100px;
+}
+
+/* CONTAINER  BARRA DE PESQUISA*/
+#container-barra-de-pesquisa {
+    display: flex;
+    align-items: center; 
+}
+
+/* BARRA DE PESQUISA */
+#barra-de-pesquisa {
+    min-width: 400px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    padding: 12px;
+    border: none;
+    outline: none;
+}
+
+/* BOTAO AONDE ESTA O ICONE DA LUPA */
+#btn-lupa {
+    padding: 6.9px;
+    background-color: var(--vermelho);
+    color: var(--branco);
+    cursor: pointer;
+    border: none;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+/* CONTAINER FAVORITO/BOTAO ENTRAR */
+#container-favoritos-e-botao-entrar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* CONTAINER ICONE DE FAVORITO */
+#container-favoritos {
+    background-color: var(--vermelho);
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* ICONE FAVORITO */
+#icone-favoritos {
+    color: var(--branco);
+}
+
+/* BOTÃO ENTRAR */
+#botao-entrar-desktop {
+    padding: 8px 15px;
+    color: var(--branco);
+    border: 1px solid var(--cinza-traçado);
+    background-color: transparent;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: .3s ease-in-out;
+}
+
+/* HOVER BOTÃO ENTRAR */
+#botao-entrar-desktop:hover {
+    border: 1px solid #545454;
+    background-color: var(--branco);
+    color: var(--preto);
+}
+
+/* VERSÃO PARA CELULAR */
+@media screen and (max-width: 992px){
+    
+    header {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    /* BARRA DE PESQUISA NO HEADER */
+    #container-barra-de-pesquisa {
+        display: none;
+    }
+}

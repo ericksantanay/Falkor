@@ -4,20 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Falkor</title>
+    <link rel="stylesheet" href="import.css">
+    <link rel="shortcut icon" href="src/assets/img/favicon.ico" type="image/x-icon">
     <!-- LINKS GOOGLE FONTES -->
      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon" />
 </head>
 <body>
-
-    <!-- MENU MOBILE -->
-    <div id="navegacao-mobile">
-        <span class="material-symbols-outlined">close</span>
-
-        <div id="container-mobile-btn-entrar">    
-            <button id="botao-entrar-mobile">Entrar</button>
-            
-        </div>
-    </div>
 
     <!-- HEADER -->
     <header>
@@ -31,21 +23,19 @@
             <!-- DIV BARRA DE PESQUISA -->
             <div id="container-barra-de-pesquisa">
 
-                <form>
-                    <input type="text" name="barra-de-pesquisa" id="barra-de-pesquisa" placeholder="Ex:  Honda Civic 2020, São Paulo, automático, 30 mil...">
+                <input type="text" name="barra-de-pesquisa" id="barra-de-pesquisa" placeholder="Ex:  Honda Civic 2020, São Paulo, automático, 30 mil...">
                     
-                    <div id="container-lupa-de-pesquisa">
-                        <span class="material-symbols-outlined">search</span>
-                    </div>
-                </form>
-
+                <button type="submit" id="btn-lupa">
+                    <span class="material-symbols-outlined" id="icone-lupa-de-pesquisa">search</span>
+                </button>
+                    
             </div>
 
             <!-- DIV FAVORITOS/BOTÃO ENTRAR PARA PC -->
              <div id="container-favoritos-e-botao-entrar">
 
                 <div id="container-favoritos">
-                    <span class="material-symbols-outlined">bookmark</span>
+                    <span class="material-symbols-outlined" id="icone-favoritos">bookmark</span>
                 </div>
 
                 <div id="container-botao-entrar-desktop">
@@ -57,6 +47,23 @@
         </nav>
 
     </header>
+
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- PRIMEIRA SEÇÃO -->
+        <section id="secao-numero-1">
+            
+            <article id="container-conteudo-secao-1">
+                <h1>Compre e venda <br> veículos com <span id="cor-titulo">segurança</span></h1>
+                <p>Encontre o veículo ideial para você. <br>
+                    Aqui você conecta diretamente com o vendedor, sem <br> complicação</p>
+            </article>
+        
+        </section> <!--fim primeira seção-->
+
+    </main>
     
 </body>
 </html>
