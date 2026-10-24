@@ -53,7 +53,7 @@ bom agora no momento tou fazendo a parte do prisma para dar continuação, ai pa
 .DONO DA POSTAGEM PODE EDITAR POSTAGEM
 
 # 10
-.BUSCADOR (BARRA DE PESQUISA)
+.BUSCADOR (BARRA DE PESQUISA) ✔
 
 # 11 
 .FAVORITAR UMA POSRTAGEM(INDIVIDUAL!)
@@ -104,30 +104,3 @@ APLICAR UM ROLE PARA OS USUARIOS, COM ISSO SERIA MAIS UMA CAMADA PARA QUE OS USU
 
 <!-- API DO IBGE -->
 <!-- https://servicodados.ibge.gov.br/api/v1/localidades/aglomeracoes-urbanas/{aglomeracao-urbana} -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-ERRO NA BARRA DE PESQUISA, HOJE ARRUMAR ESSE ERRO
-
-
-
-
-
-
-
-
-
