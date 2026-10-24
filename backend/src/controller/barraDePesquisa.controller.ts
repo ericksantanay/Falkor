@@ -5,13 +5,15 @@ export async function barraDePesquisaController (req: Request, res: Response) {
 
     try {
 
-        const pesquisa = req.query;
+        const pesquisa = req.query.pesquisa;
 
         if (typeof pesquisa !== "string") {
             return res.status(400).json({mensagem: "Informe uma pesquisa válida"});
         }
 
-        await barraDePesquisaService(pesquisa);
+        const resultado = await barraDePesquisaService(pesquisa);
+
+        return res.status(200).json(resultado);
         
     } catch (error) {
 

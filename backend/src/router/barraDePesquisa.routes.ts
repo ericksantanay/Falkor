@@ -1,9 +1,8 @@
 import { Router } from "express";
-import {verificacaoDoToken} from "../middleware/authMiddleware";
 import {barraDePesquisaController} from "../controller/barraDePesquisa.controller";
 
 const router = Router();
 
-router.get("/barraDePesquisa", verificacaoDoToken, barraDePesquisaController);
+router.get("/barraDePesquisa", barraDePesquisaController);
 
 export default router;
