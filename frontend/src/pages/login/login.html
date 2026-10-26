@@ -3,9 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Falkor Login</title>
+    <link rel="shortcut icon" href="../../assets/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="../../../index.css">
+    <!-- LINKS DO GOOGLE ICONES -->
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon" />
+
 </head>
 <body>
     
+    <main>
+
+         <!-- DEPOIS QUE AS FUNCIONALIDADES TIVER PRONTA EU VOU MELHORANDO COM AVISOS -->
+        <!-- <section id="container-avisos">
+
+        </section> -->
+
+        <article id="container-login">
+        
+                <h2 id="titulo-login">Entrar na sua conta</h2>
+
+            <form id="formulario-login">
+
+                <!-- ##################### -->
+
+                <div class="container-elementos-login">
+                    <label for="email">E-mail</label>
+                    <input type="email" name="email" id="email" placeholder="Ex: paulo123@gmail.com" required>
+                </div>
+
+                <!-- ##################### -->
+
+                <div class="container-elementos-login">
+                    <label for="senha">Senha</label>
+                    <input type="password" name="senha" id="senha" placeholder="Ex: paulo23" required>
+                    <span class="material-symbols-outlined" id="icone-mostrar-senha">visibility</span>
+                </div>
+
+                <div class="container-elementos-login">
+                    <button type="submit" id="botao-entrar">Entrar</button>
+                </div>
+
+                <!-- ######################## -->
+                
+                <div class="container-elementos-login-span">
+                    <span>ou</span>
+                </div>
+
+                 <!-- ######################## -->
+                
+                <div class="container-elementos-login">
+                    <button id="logar-com-google">
+                        <img src="../../assets/icon/google.png" alt="Google">
+                    </button>
+                </div>
+
+                 <!-- ######################## -->
+                
+                <div class="container-elementos-login-termos">
+                    <p>Ainda não tem conta? <strong><a href="#">Cadastre-se</a></strong></p>
+                    <p>Ao continuar você concorda com os <a href="#"> Termos de Uso</a> e a <a href="#">Política de Privacidade.</a></p>
+                </div>
+
+            </form>
+
+        </article>
+
+    </main>
+
+    <script src="../../../dist/pages/login/login.js"></script>
+
 </body>
 </html>

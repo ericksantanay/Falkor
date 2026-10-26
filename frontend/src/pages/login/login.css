@@ -1,0 +1,132 @@
+html,body {
+    background-color: var(--cor-login);
+}
+
+main {
+    width: 100%;
+    height: 96vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#container-login {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#formulario-login {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.container-elementos-login {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+}
+
+#titulo-login {
+    color: var(--branco);
+    margin-bottom: 30px;
+}
+
+.container-elementos-login > input {
+    width: 100%;
+    padding: 12px;
+    outline: none;
+    border: 1px solid var(--cinza-traçado);
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--branco);
+}
+
+.container-elementos-login > input:focus {
+    outline: 1px solid var(--vermelho);
+    outline-offset: 0px;
+    border-color: var(--vermelho); 
+}
+
+
+.container-elementos-login > label {
+    color: var(--branco);
+}
+
+#icone-mostrar-senha {
+    position: absolute;
+    left: 85%;
+    bottom: 10%;
+    color: var(--branco);
+    cursor: pointer;
+}
+
+#botao-entrar {
+    color: var(--branco);
+    background-color: var(--vermelho);
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: .3s ease-in-out;
+}
+
+#botao-entrar:hover {
+    background-color: #a71821;
+} 
+
+.container-elementos-login-span {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  width: 100%;       
+  color: #ffffff;  
+  margin: 20px 0;    
+}
+
+.container-elementos-login-span::before,
+.container-elementos-login-span::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #f8f7f7;
+}
+
+/* Espaçamento nas laterais do texto */
+.container-elementos-login-span::before {
+  margin-right: 16px; 
+}
+
+.container-elementos-login-span::after {
+  margin-left: 16px;
+}
+
+#logar-com-google {
+    text-align: center;
+    width: max-content;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#logar-com-google > img {
+    width: 32px;
+}
+
+.container-elementos-login-termos {
+    text-align: center;
+}
+
+.container-elementos-login-termos > p {
+    color: var(--cinza);
+    font-size: 13px;
+    padding-bottom: 5px;
+}

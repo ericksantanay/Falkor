@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falkor Cadastro</title>
+    <link rel="stylesheet" href="cadastro.css">
+    <link rel="stylesheet" href="../../../import.css">
+    <link rel="shortcut icon" href="../../assets/img/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    
+    <main>
+
+        <!-- DEPOIS QUE AS FUNCIONALIDADES TIVER PRONTA EU VOU MELHORANDO COM AVISOS -->
+        <!-- <section id="container-avisos">
+
+            <div id="aviso-erro-no-nome">
+                <p>Nome</p>
+            </div>
+
+        </section> -->
+
+        <article id="container-cadastro">
+        
+                <h2 id="titulo-cadastro">Cadastre sua conta</h2>
+
+            <form id="formulario-cadastro">
+
+                <!-- ###################### -->
+
+                <div class="container-elementos-cadastro">
+                    <label for="nome">Nome</label>
+                    <input type="text" name="nome" id="nome" placeholder="Ex: Paulo" required>
+                </div>
+
+                <!-- ##################### -->
+
+                <div class="container-elementos-cadastro">
+                    <label for="email">E-mail</label>
+                    <input type="email" name="email" id="email" placeholder="Ex: paulo123@gmail.com" required>
+                </div>
+
+                <!-- ##################### -->
+
+                <div class="container-elementos-cadastro">
+                    <label for="senha">Senha</label>
+                    <input type="password" name="senha" id="senha" placeholder="Ex: paulo23" required>
+                </div>
+
+                <div class="container-elementos-cadastro">
+                    <button type="submit" id="botao-cadastro">Cadastrar</button>
+                </div>
+
+                 <!-- ######################## -->
+                
+                <div class="container-elementos-cadastro-termos">
+                    <p>Ao continuar você concorda com os <a href="#"> Termos de Uso</a> e a <a href="#">Política de Privacidade.</a></p>
+                </div>
+
+            </form>
+
+        </article>
+
+    </main>
+
+</body>
+</html>
