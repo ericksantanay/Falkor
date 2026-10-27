@@ -73,11 +73,11 @@ header {
 
 /* BOTÃO ENTRAR */
 #botao-entrar-desktop {
+    text-decoration: none;
     padding: 8px 15px;
     color: var(--branco);
     border: 1px solid var(--cinza-traçado);
     background-color: transparent;
-    cursor: pointer;
     border-radius: 5px;
     transition: .3s ease-in-out;
 }

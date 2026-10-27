@@ -50,7 +50,7 @@ bom agora no momento tou fazendo a parte do prisma para dar continuação, ai pa
 .DONO DA POSTAGEM PODE DELETAR A POSTAGEM ✔
 
 # 9 
-.DONO DA POSTAGEM PODE EDITAR POSTAGEM
+.DONO DA POSTAGEM PODE EDITAR POSTAGEM ✔
 
 # 10
 .BUSCADOR (BARRA DE PESQUISA) ✔
@@ -71,7 +71,7 @@ LISTAR FAVORITOS(INDIVIDUAL!)
 .LUGAR AONDE VAI APARECER AS PESSOAS QUE MANDARAM MENSAGENS
 
 # 16 
-.PARA O USUARIO VAI TER O ICONE TIPO DE POSTAGENS EM ANALISES, AI A UNICA COISA QUE EU MUDO É O STATUS, DE ANALISE PARA APROVADO
+.PARA O USUARIO VAI TER O ICONE TIPO DE POSTAGENS EM ANALISES, AI A UNICA COISA QUE EU MUDO É O STATUS, DE ANALISE PARA APROVADO ✔
 
 
 
@@ -109,18 +109,8 @@ APLICAR UM ROLE PARA OS USUARIOS, COM ISSO SERIA MAIS UMA CAMADA PARA QUE OS USU
 
 
 
-
-
-
-
-
-
-
-
-Amanha eu preciso ajustar a cor quando o usuario clica no nao tem conta e nos termos, fazer o cadastro do frontend
-
-
-
-
-
-
+No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postagem e ver como que faz 
+(Eu nao fiz isso ainda!)
+// ===================================================
+// VALIDAÇÕES DE ANO (FABRICAÇÃO E MODELO)
+// =================================================== 
