@@ -31,21 +31,21 @@
 
                 <div class="container-elementos-cadastro">
                     <label for="nome">Nome</label>
-                    <input type="text" name="nome" id="nome" placeholder="Ex: Paulo" required>
+                    <input type="text" name="nome" id="nome" placeholder="Ex: Paulo" autocomplete="name" required>
                 </div>
 
                 <!-- ##################### -->
 
                 <div class="container-elementos-cadastro">
                     <label for="email">E-mail</label>
-                    <input type="email" name="email" id="email" placeholder="Ex: paulo123@gmail.com" required>
+                    <input type="email" name="email" id="email" placeholder="Ex: paulo123@gmail.com" autocomplete="email" required>
                 </div>
 
                 <!-- ##################### -->
 
                 <div class="container-elementos-cadastro">
                     <label for="senha">Senha</label>
-                    <input type="password" name="senha" id="senha" placeholder="Ex: paulo23" required>
+                    <input type="password" name="senha" id="senha" placeholder="Ex: paulo23" autocomplete="new-password" required>
                 </div>
 
                 <div class="container-elementos-cadastro">
@@ -63,6 +63,8 @@
         </article>
 
     </main>
+
+    <script src="../../../dist/service/cadastro.js"></script>
 
 </body>
 </html>

@@ -86,3 +86,7 @@ main {
     font-size: 13px;
     padding-bottom: 5px;
 }
+
+.container-elementos-cadastro-termos > p > a {
+    color: var(--cinza);
+}

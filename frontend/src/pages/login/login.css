@@ -110,15 +110,9 @@ main {
 }
 
 #logar-com-google {
-    text-align: center;
-    width: max-content;
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-}
-
-#logar-com-google > img {
     width: 32px;
+    text-align: center;
+    cursor: pointer;
 }
 
 .container-elementos-login-termos {
@@ -129,4 +123,14 @@ main {
     color: var(--cinza);
     font-size: 13px;
     padding-bottom: 5px;
+    
+}
+
+.container-elementos-login-termos > p > a {
+    color: var(--cinza);
+}
+
+.container-elementos-login-termos > p > strong > a {
+    color: var(--branco);
+    text-decoration: none;
 }

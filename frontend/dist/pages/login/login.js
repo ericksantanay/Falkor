@@ -12,3 +12,8 @@ icone.addEventListener("click", () => {
     }
     ;
 });
+// ALERTA DE QUE O LOGIN COM GOOGLE NAO FUNCIONA 
+const btnLogarComGoogle = document.getElementById('logar-com-google');
+btnLogarComGoogle.addEventListener("click", () => {
+    return alert("DESCULPE, ESSA FUNÇÃO AINDA ESTA EM FASE DE DESENVOLVIMENTO");
+});

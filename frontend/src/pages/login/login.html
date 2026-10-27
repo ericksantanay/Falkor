@@ -30,14 +30,14 @@
 
                 <div class="container-elementos-login">
                     <label for="email">E-mail</label>
-                    <input type="email" name="email" id="email" placeholder="Ex: paulo123@gmail.com" required>
+                    <input type="email" name="email" id="email" autocomplete="username" placeholder="Ex: paulo123@gmail.com" required>
                 </div>
 
                 <!-- ##################### -->
 
                 <div class="container-elementos-login">
                     <label for="senha">Senha</label>
-                    <input type="password" name="senha" id="senha" placeholder="Ex: paulo23" required>
+                    <input type="password" name="senha" id="senha" placeholder="Ex: paulo23" autocomplete="current-password" required>
                     <span class="material-symbols-outlined" id="icone-mostrar-senha">visibility</span>
                 </div>
 
@@ -54,15 +54,13 @@
                  <!-- ######################## -->
                 
                 <div class="container-elementos-login">
-                    <button id="logar-com-google">
-                        <img src="../../assets/icon/google.png" alt="Google">
-                    </button>
+                    <img id="logar-com-google" src="../../assets/icon/google.png" alt="Google">
                 </div>
 
                  <!-- ######################## -->
                 
                 <div class="container-elementos-login-termos">
-                    <p>Ainda não tem conta? <strong><a href="#">Cadastre-se</a></strong></p>
+                    <p>Ainda não tem conta? <strong><a href="/frontend/src/pages/cadastro/cadastro.html"> Cadastre-se</a></strong></p>
                     <p>Ao continuar você concorda com os <a href="#"> Termos de Uso</a> e a <a href="#">Política de Privacidade.</a></p>
                 </div>
 

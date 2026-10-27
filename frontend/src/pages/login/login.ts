@@ -11,3 +11,11 @@ icone.addEventListener("click", () => {
         icone.innerText = "visibility"
     };
 });
+
+
+// ALERTA DE QUE O LOGIN COM GOOGLE NAO FUNCIONA 
+const btnLogarComGoogle = document.getElementById('logar-com-google') as HTMLImageElement;
+
+btnLogarComGoogle.addEventListener("click", () => {
+    return alert("DESCULPE, ESSA FUNÇÃO AINDA ESTA EM FASE DE DESENVOLVIMENTO");
+});

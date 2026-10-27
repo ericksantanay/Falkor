@@ -1,0 +1,63 @@
+const formularioCadastro = document.getElementById('formulario-cadastro') as HTMLFormElement;
+
+formularioCadastro.addEventListener("submit", (carregamento) => {
+
+    carregamento.preventDefault();
+
+    // Inputs
+    const nome = document.getElementById('nome');
+
+    const email = document.getElementById('email');
+
+    const senha = document.getElementById('senha');
+
+    if (nome instanceof HTMLInputElement && email instanceof HTMLInputElement && senha instanceof HTMLInputElement) {
+
+        const nomeValue = nome.value.trim();
+
+        const emailValue = email.value.trim();
+
+        const senhaValue = senha.value.trim();
+
+        if (!nomeValue || !emailValue || !senhaValue) {
+            return alert("Preencha os campos corretamente");
+        };
+
+
+        const URL: string = "";
+
+        try {
+
+            fetch("http://localhost:3000/cadastro", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    nome: nomeValue,
+                    email: emailValue,
+                    senha: senhaValue
+                })
+            })
+            .then((res) => res.json())
+            .then((dados) => {
+                
+                console.log(dados);
+
+                if (dados.mensagem === "Este e-mail já está cadastrado.") {
+                    return alert("Este e-mail já está cadastrado");
+                };
+
+                if (dados.mensagema === "Conta cadastrada com sucesso") {
+                    return alert("Conta cadastrada com sucesso");
+                };
+
+            });
+
+        } catch (error) {
+          return alert("Erro no servidor");
+        };
+
+    };
+
+});

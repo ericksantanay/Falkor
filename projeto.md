@@ -104,3 +104,23 @@ APLICAR UM ROLE PARA OS USUARIOS, COM ISSO SERIA MAIS UMA CAMADA PARA QUE OS USU
 
 <!-- API DO IBGE -->
 <!-- https://servicodados.ibge.gov.br/api/v1/localidades/aglomeracoes-urbanas/{aglomeracao-urbana} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+Amanha eu preciso ajustar a cor quando o usuario clica no nao tem conta e nos termos, fazer o cadastro do frontend
+
+
+
+
+
+
