@@ -134,6 +134,70 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 
 
+<!-- HOJE -->
+1. FAZER O FECTH DESTAQUE CONFORME FALEI AQUI EM BAIXO
 
+# Para o destaque eu posso fazer assim, eu posso fazer um script para carregar apenas um quantidade de objetos que eu quero, ja que eu tenho o banco de dados eu posso fazer isso, ai eu vejo se vai precisar um backend que retorna apenas alguns destaques e eu posso por para mudar de tantas em tantas horas ou se eu so coloco no meu fetch 
 
-Para o destaque eu posso fazer assim, eu posso fazer um script para carregar apenas um quantidade de objetos que eu quero, ja que eu tenho o banco de dados eu posso fazer isso, ai eu vejo se vai precisar um backend que retorna apenas alguns destaques e eu posso por para mudar de tantas em tantas horas ou se eu so coloco no meu fetch 
+2. FAZER A LISTAGEM DE TODOS OS ANUNCIOS NO (TODOS OS ANUNCIO.HTML);
+
+# USAR ESSA ESTRUTURA NOS 2 #
+<!-- CARDS DOS ANUNCIOS -->
+                <div class="anuncios-em-destaque">
+
+                    <div class="container-imagem-do-anuncio">
+                        <img class="imagem-do-anuncio" src="src/assets/img/Carro esportivo(R).png" alt="Foto anuncio">
+
+                        <div class="salvar-anuncio-e-destaque">
+
+                            <div class="destaque-anuncio">
+                                <p>Destaque</p>
+                            </div>
+
+                            <div class="salvar-anuncio">
+                                <span class="material-symbols-outlined">bookmark</span>
+                            </div>
+
+                        </div>
+                        
+                    </div>
+
+                    <!-- descrição do anuncio -->
+                    <div class="descricao-anuncio">
+
+                        <div class="container-titulo-do-anuncio">
+                            <h3>Yamaha Fazer 250</h3>
+                        </div>
+
+                        <div class="container-informacoes-do-anuncio">
+
+                            <p class="informacao-anuncio">2022</p>
+
+                            <p class="pontos-de-separacao">•</p>
+
+                            <p class="informacao-anuncio">15.000km</p>
+
+                            <p class="pontos-de-separacao">•</p>
+
+                            <p class="informacao-anuncio">Flex</p>
+
+                        </div>
+
+                        <div class="container-estado">
+                            <p>Estado: <strong class="estado">SP</strong></p>
+                        </div>
+
+                        <div class="container-preco">
+                            <h2 class="preco">R$18.900</h2>
+                        </div>
+
+                        <div class="container-chamada-para-conversa">
+                            <button type="submit" class="botao-conversar">
+                                <span class="material-symbols-outlined">sms</span>
+                                Conversar
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
