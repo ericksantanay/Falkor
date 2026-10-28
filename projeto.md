@@ -114,3 +114,26 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 // ===================================================
 // VALIDAÇÕES DE ANO (FABRICAÇÃO E MODELO)
 // =================================================== 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Para o destaque eu posso fazer assim, eu posso fazer um script para carregar apenas um quantidade de objetos que eu quero, ja que eu tenho o banco de dados eu posso fazer isso, ai eu vejo se vai precisar um backend que retorna apenas alguns destaques e eu posso por para mudar de tantas em tantas horas ou se eu so coloco no meu fetch 
