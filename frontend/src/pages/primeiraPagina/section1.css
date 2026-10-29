@@ -31,11 +31,20 @@
 /* PARA VERSÃO MOBILE */
 @media screen and (max-width: 992px){
     #container-conteudo-secao-1 {
-        padding-left: 32px;
+        padding-left: 30px;
         top: 20%;
     }
 
     #container-conteudo-secao-1 > h1 {
         font-size: 40px;
+    }
+
+    #container-conteudo-secao-1 > p {
+        font-size: 21px;
+        line-height: 29px;
+    }
+
+    .br {
+        display: none;
     }
 }

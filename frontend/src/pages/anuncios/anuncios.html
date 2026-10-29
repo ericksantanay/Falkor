@@ -4,10 +4,83 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Falkor Todos os anuncios</title>
+    <link rel="shortcut icon" href="../../assets/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="importAnuncios.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon" />
 </head>
 <body>
 
-    <h1>Dinamico</h1>
+    <!-- HEADER -->
+    <header>
+
+        <nav id="navegacao-desktop">
+
+            <div id="container-da-logo">
+                <img src="../../assets/img/logo falkor.svg" alt="Logo Falkor">
+            </div>
+
+            <!-- DIV BARRA DE PESQUISA -->
+            <div id="container-barra-de-pesquisa">
+
+                <input type="text" name="barra-de-pesquisa" id="barra-de-pesquisa" placeholder="Ex:  Honda Civic 2020, São Paulo, automático, 30 mil...">
+                    
+                <button type="submit" id="btn-lupa">
+                    <span class="material-symbols-outlined" id="icone-lupa-de-pesquisa">search</span>
+                </button>
+                    
+            </div>
+
+            <!-- DIV FAVORITOS/BOTÃO ENTRAR PARA PC -->
+             <div id="container-favoritos-e-botao-entrar">
+
+                <div id="container-favoritos">
+                    <span class="material-symbols-outlined" id="icone-favoritos">bookmark</span>
+                </div>
+
+                <div id="container-botao-entrar-desktop">
+                    
+                    
+                    <a href="/frontend/src/pages/login/login.html" id="botao-entrar-desktop">Entrar</a>
+                </div>
+
+             </div>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section id="secao-barra-de-pesquisa-mobile">
+
+            <!-- DIV BARRA DE PESQUISA -->
+            <div id="container-barra-de-pesquisa-mobile">
+
+                <input type="text" name="barra-de-pesquisa" id="barra-de-pesquisa" placeholder="Ex:  Honda Civic 2020, São Paulo, automático, 30 mil...">
+                    
+                <button type="submit" id="btn-lupa">
+                    <span class="material-symbols-outlined" id="icone-lupa-de-pesquisa">search</span>
+                </button>
+                    
+            </div>
+
+        </section>
+        
+        
+        <section id="secao-anuncios">
+
+            <article id="container-anuncios">
+
+                <!-- CARDS DOS ANUNCIOS -->
+
+            </article>
+
+        </section>
+
+    </main>
+
     
+    <script src="../../../dist/service/anuncios.js"></script>
+
 </body>
 </html>

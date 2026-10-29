@@ -1,0 +1,13 @@
+#secao-barra-de-pesquisa-mobile {
+    padding-left: 32px;
+    padding-right: 32px;
+    display: none;
+    margin-top: 20px; 
+}
+
+/* BARRA DE PESQUISA MOBILE */
+#container-barra-de-pesquisa-mobile {
+    box-shadow: 1px 1px 10px #0000002a;
+    border-radius: 5px;
+    border: 1px solid var(--preto);
+}

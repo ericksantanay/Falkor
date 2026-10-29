@@ -1,6 +1,6 @@
 #secao-numero-2 {
-    padding-right: 64px;
-    padding-left: 64px;
+    padding-right: 32px;
+    padding-left: 32px;
     margin-top: 40px;
     padding-bottom: 40px;
 }
@@ -35,16 +35,16 @@
 #container-destaques{
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    justify-content: center;
+    gap: 15px;
     margin-top: 64px;
 }
 
 /* CARD DO ANUNCIO */
 .anuncios-em-destaque {
-    max-width: 280px;
+    width: 300px;
     box-shadow: 1px 1px 10px #0000003b;
     border-radius: 10px;
-
 }
 
 .container-imagem-do-anuncio {
@@ -53,8 +53,7 @@
 
 /* IMAGEM DO ANUNCIO */
 .imagem-do-anuncio {
-    width: 100%;
-    max-width: 280px;
+    width: 300px;
     height: 200px;
     object-fit: cover;
     border-top-left-radius: 10px;
@@ -64,7 +63,7 @@
 /* CONTAINER DO SALVAR ANUNCIO E DO TITULO DESTAQUE */
 .salvar-anuncio-e-destaque {
     display: flex;
-    gap: 130px;
+    gap: 150px;
     position: absolute;
     bottom: 150px;
     left: 20px;
@@ -103,7 +102,7 @@
 
 /* titulo do anuncio */
 .container-titulo-do-anuncio {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .container-titulo-do-anuncio > h3 {
@@ -112,29 +111,68 @@
 
 /* CONTAINER DAS INFORMAÇÕES DO ANUNCIO */
 .container-informacoes-do-anuncio {
+    width: 100%;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
+/*  */
+.div-com-as-informacoes-dos-anuncios {
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
+    width: 50%;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 7px;
+}
+
+/*  */
+.div-com-as-informacoes-dos-anuncios:nth-child(odd) {
+    border-right: 1px solid #e0e0e0;
+}
+
+/*  */
+.titulo-informacoes-dos-anuncios {
+    color: #7a828a;
+    font-size: 14px;
+}
+
+.informacao-anuncio {
+    color: var(--preto);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/*  */
 /* ESTADO */
 .container-estado {
-    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-bottom: 5px;
+    padding-top: 5px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.container-icone-localizacao > span {
+    color: var(--vermelho);
 }
 
 .estado {
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--vermelho);
+    font-weight: 600;
+    color: var(--preto);
+    margin-top: 3px;
 }
 
 /* CONTAINER PREÇO */
 .container-preco {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .preco {
+    color: var(--vermelho);
     font-size: 25px;
 }
 
@@ -160,4 +198,30 @@
 
 .botao-conversar > span {
     font-size: 18px;
+}
+
+
+@media screen and (max-width: 992px){
+    /* TITULO DA SEÇÃO */
+    #container-titulo-e-link-de-todos-os-anuncios {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    #container-titulo-e-link-de-todos-os-anuncios > a {
+        color: var(--preto);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    
+    /* CONTAINER DOS CARDS */
+    #container-destaques {
+        gap: 70px;
+    }
 }
