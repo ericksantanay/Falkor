@@ -135,12 +135,11 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 
 <!-- HOJE -->
-1. FAZER O FECTH DESTAQUE CONFORME FALEI AQUI EM BAIXO
+1. # FINALIZAR O TODOS OS ANUNCIOS COM UM LINK PARA REDIRECIONAR PARA A PAGINA DE INICIO
 
-# Para o destaque eu posso fazer assim, eu posso fazer um script para carregar apenas um quantidade de objetos que eu quero, ja que eu tenho o banco de dados eu posso fazer isso, ai eu vejo se vai precisar um backend que retorna apenas alguns destaques e eu posso por para mudar de tantas em tantas horas ou se eu so coloco no meu fetch 
+2. # POR UM BOTÃO QUE IRA ABRIR UM PAINEL PARA ADICIONAR
+ 2. LEMBRAR DE POR UM FETCH QUE IMPEDE O USUARIO CASO ELE NAO ESTEJA LOGADO, CASO ELE ESTEJA LOGADO EU IREI ABRIR UM PAINEL!
 
-2. FAZER O FECT DA LISTAGEM DE TODOS OS ANUNCIOS NO (TODOS OS ANUNCIO.HTML);
-
-# USAR ESSA ESTRUTURA NOS 2 #
+3. # POR UM HTML COM ICONE DE SEM IMAGEM E O NOME DO USUARIO E O ENTRAR RECEBE DISPLAY NONE ISSO IRA ACONTECER QUANDO O USUARIO FIZER LOGIN
 <!-- CARDS DOS ANUNCIOS -->
                 

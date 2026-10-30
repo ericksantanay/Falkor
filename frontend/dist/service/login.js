@@ -36,6 +36,10 @@ formularioLogin.addEventListener("submit", (carregamento) => {
                     return alert("Usuario ou senha invalidos");
                 }
                 ;
+                if (dados.mensagem === "Login feito com sucesso") {
+                    return window.location.replace("/frontend/index.html");
+                }
+                ;
             });
         }
         catch (error) {
