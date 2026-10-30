@@ -38,6 +38,13 @@ formularioCadastro.addEventListener("submit", (carregamento) => {
                     return alert("Conta cadastrada com sucesso");
                 }
                 ;
+                if (dados.mensagem === "Cadastrado com sucesso") {
+                    alert("Conta cadastrada com sucesso");
+                    setTimeout(() => {
+                        return window.location.replace("/frontend/src/pages/login/login.html");
+                    }, 1000);
+                }
+                ;
             });
         }
         catch (error) {

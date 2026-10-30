@@ -86,6 +86,7 @@ header {
     color: var(--preto);
 }
 
+
 /* VERSÃO PARA CELULAR */
 @media screen and (max-width: 992px){
     
@@ -97,21 +98,5 @@ header {
     /* BARRA DE PESQUISA DO HEADER COM DISPLAY NONE*/
     #container-barra-de-pesquisa {
         display: none;
-    }
-
-    /* BARRA DE PESQUISA MOBILE!*/
-    #barra-de-pesquisa {
-        width: 100%;
-    }
-
-    /* BOTAO AONDE ESTA O ICONE DA LUPA */
-    #btn-lupa {
-        padding: 6.9px;
-        background-color: var(--vermelho);
-        color: var(--branco);
-        cursor: pointer;
-        border: none;
-        border-top-right-radius: 5px;
-        border-bottom-right-radius: 5px;
     } 
 }

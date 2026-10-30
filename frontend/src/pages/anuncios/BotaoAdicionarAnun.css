@@ -1,0 +1,41 @@
+#secao-adicionar-anuncio {
+    padding-left: 32px;
+    padding-right: 32px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* CONTAINER DO BOTAO QUE IRA ADICIONAR OS ANUNCIOS */
+#container-adicionar-anuncio {
+    display: flex;
+    justify-content: end;
+}
+
+#anunciar-veiculo {
+    border: none;
+    padding: 8px 27px;
+    background: var(--preto);
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: .3s ease-in-out;
+}
+
+#anunciar-veiculo:hover {
+    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.658);
+}
+
+/* BOTÃO */
+#anunciar-veiculo > span, #anunciar-veiculo > p {
+    color: var(--branco);
+}
+
+#anunciar-veiculo > span {
+    font-size: 22px;
+}
+
+#anunciar-veiculo > p {
+    font-size: 17px;
+}

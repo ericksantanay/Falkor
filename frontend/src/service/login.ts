@@ -46,7 +46,13 @@ formularioLogin.addEventListener("submit", (carregamento) => {
                 };
 
                 if (dados.mensagem === "Login feito com sucesso") {
-                     return window.location.replace("/frontend/index.html");
+
+                    alert("Login feito com sucesso");
+
+                    setTimeout(() => {
+                        return window.location.replace("/frontend/index.html");
+                    }, 1000);
+                     
                 };               
 
             });

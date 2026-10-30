@@ -1,6 +1,9 @@
 #secao-anuncios {
+    width: 100%;
     padding-left: 32px;
     padding-right: 32px;
+    padding-bottom: 40px;
+    /* margin: 0 auto; */
 }
 
 /* CONTAINER DOS CARDS */
@@ -172,14 +175,16 @@
 }
 
 
-
-
-
-
+/* VERSÃO MOBILE */
 @media screen and (max-width: 992px) {
     
     #secao-barra-de-pesquisa-mobile {
         display: block;
+    }
+
+    #container-anuncios{
+        justify-content: center;
+        gap: 75px;
     }
 
 }
