@@ -130,6 +130,9 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 
 
+
+
+
 <!-- HOJE -->
 1. # FINALIZAR O TODOS OS ANUNCIOS COM UM LINK PARA REDIRECIONAR PARA A PAGINA DE INICIO
 
