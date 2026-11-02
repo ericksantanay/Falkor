@@ -8,11 +8,22 @@
 /* CONTAINER DO BOTAO QUE IRA ADICIONAR OS ANUNCIOS */
 #container-adicionar-anuncio {
     display: flex;
-    justify-content: end;
+    justify-content: space-between;
+}
+
+#link-voltar-pagina-inicial {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background-color: var(--vermelho);
+    color: var(--branco);
+    text-decoration: none;
+    padding: 5px 20px;
+    border-radius: 30px;
 }
 
 #anunciar-veiculo {
-    border: none;
+    text-decoration: none;
     padding: 8px 27px;
     background: var(--preto);
     border-radius: 20px;

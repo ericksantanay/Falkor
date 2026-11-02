@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Anuncio</title>
+    <link rel="stylesheet" href="">
+</head>
+<body>
+
+    <main>
+        <!-- SEÇÃO ADICIONAR ANUNCIOS -->
+        <section id="secao-adicionar-anuncios">
+
+            <form id="formulario-adicionar-anuncios">
+                
+                <!--  -->
+                <div class="container-inputs-imagem">
+                    <span class="material-symbols-outlined" id="upload-imagem">upload</span>
+                    <input type="file" name="imagem" id="imagem">
+                </div>
+
+                <!--  -->
+                <div class="container-inputs">
+                    
+                    <div class="separacao-dos-inputs">
+                        <label for="tipo-do-veiculo">Tipo do Veiculo</label>
+                        <input type="text" name="tipo-do-veiculo" id="tipo-do-veiculo">
+                    </div>
+
+                    <div class="separacao-dos-inputs">
+                        <label for="modelo">Modelo</label>
+                        <input type="text" name="modelo" id="modelo">
+                    </div>
+                
+                </div>
+
+                <!--  -->
+                <div class="container-inputs">
+
+                    <div class="separacao-dos-inputs">
+                        <label for="combustivel">Combustivel</label>
+                        <input type="combustivel" name="combustivel" id="combustivel">
+                    </div>
+
+                    <div class="separacao-dos-inputs">
+                        <label for="cambio">Cambio</label>
+                        <input type="text" name="cambio" id="cambio">
+                    </div>
+
+                </div>
+
+                <!--  -->
+                <div class="container-inputs">
+                
+                    <div class="separacao-dos-inputs">
+                        <label for="cor">Cor</label>
+                        <input type="text" name="cor" id="cor">
+                    </div>
+
+                    <div class="separacao-dos-inputs">
+                        <!-- Adicionar os options dos estados -->
+                        <select name="estado" id="estado">
+                            <option value="" disabled selected>Estados</option>
+                        </select>
+                    </div>
+                
+                </div>
+
+
+                <!--  -->
+                <div class="container-inputs">
+                    
+                    <div class="separacao-dos-inputs">
+                        <label for="placaFinal">Numero final da placa</label>
+                        <input type="text" name="placaFinal" id="placaFinal">
+                    </div>
+
+                    <div class="separacao-dos-inputs">
+                        <label for="valor">Valor</label>
+                        <input type="number" name="valor" id="valor">
+                    </div>
+                </div>
+
+                <!--  -->
+                <div class="container-inputs">
+                   
+                    <div class="separacao-dos-inputs">
+                        <label for="anoFabricacao">Ano de Fabricação</label>
+                        <input type="number" name="anoFabricacao" id="anoFabricacao">
+                    </div>
+
+                    <!--  -->
+
+                    <div class="separacao-dos-inputs">
+                        <label for="anoModelo">Ano Modelo</label>
+                        <input type="number" name="anoModelo" id="anoModelo">
+                    </div>
+
+                </div>
+
+                <!--  -->
+                <div class="container-inputs">
+
+                    <div class="separacao-dos-inputs">
+                        <label for="quilometragem">Quilometragem</label>
+                        <input type="number" name="quilometragem" id="quilometragem">
+                    </div>
+                </div>
+
+            </form>
+
+        </section>
+    </main>
+    
+</body>
+</html>

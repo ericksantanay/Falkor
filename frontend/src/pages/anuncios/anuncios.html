@@ -60,10 +60,11 @@
             <!-- CONTAINER ADICIONAR ANUNCIO -->
             <article id="container-adicionar-anuncio">
 
-                <button id="anunciar-veiculo" onclick="mostrarPainelDeAdicionarAnuncios()">
-                    <span class="material-symbols-outlined" id="botao-adicionar-anuncios">add</span>
-                    <p>Anunciar</p>
-                </button>
+                <a href="/frontend/index.html" id="link-voltar-pagina-inicial"><span class="material-symbols-outlined">arrow_left_alt</span>Voltar</a>
+
+
+                <a href="/frontend/src/pages/adicionarAnuncio/adicionarAnuncio.html" id="anunciar-veiculo"><span class="material-symbols-outlined" id="botao-adicionar-anuncios">add</span>
+                    <p>Anunciar</p></a>
 
             </article>
 
@@ -86,7 +87,6 @@
 
         </section>
         
-        
         <section id="secao-anuncios">
 
             <article id="container-anuncios">
@@ -101,6 +101,7 @@
 
     
     <script src="../../../dist/service/anuncios.js"></script>
+    <script src="../../../dist/pages/anuncios/mostrarPainelAdicionarAnuncio.js"></script>
 
 </body>
 </html>

@@ -105,7 +105,7 @@ APLICAR UM ROLE PARA OS USUARIOS, COM ISSO SERIA MAIS UMA CAMADA PARA QUE OS USU
 <!-- API DO IBGE -->
 <!-- https://servicodados.ibge.gov.br/api/v1/localidades/aglomeracoes-urbanas/{aglomeracao-urbana} -->
 
-
+<!-- https://servicodados.ibge.gov.br/api/v1/localidades/estados -->
 
 
 
@@ -120,25 +120,9 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- HOJE -->
-1. # FINALIZAR O TODOS OS ANUNCIOS COM UM LINK PARA REDIRECIONAR PARA A PAGINA DE INICIO
-
-2. # POR UM BOTÃO QUE IRA ABRIR UM PAINEL PARA ADICIONAR
+2. # POR UM BOTÃO QUE IRA ABRIR UM PAINEL PARA ADICIONAR ✔
  2. LEMBRAR DE POR UM FETCH QUE IMPEDE O USUARIO CASO ELE NAO ESTEJA LOGADO, CASO ELE ESTEJA LOGADO EU IREI ABRIR UM PAINEL!
 
 3. # POR UM HTML COM ICONE DE SEM IMAGEM E O NOME DO USUARIO E O ENTRAR RECEBE DISPLAY NONE ISSO IRA ACONTECER QUANDO O USUARIO FIZER LOGIN
-<!-- CARDS DOS ANUNCIOS -->
-                
+<!-- CARDS DOS ANUNCIOS -->        
