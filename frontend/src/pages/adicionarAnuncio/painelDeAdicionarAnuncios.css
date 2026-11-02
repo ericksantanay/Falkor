@@ -1,16 +1,98 @@
+html,body {
+    background-color: var(--cor-login);
+}
+
 #secao-adicionar-anuncios {
-    
-    
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; 
 }
 
 /* FORMULARIO */
 #formulario-adicionar-anuncios {
-    
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
 }
    
 
-/* DIV COM OS inputs */
+/* DIV COM O SPAN IMAGEM */
+.container-inputs-imagem > span {
+    text-align: center;
+    width: 100%;
+    border: 1px solid var(--branco);
+    color: var(--branco);
+    padding-bottom: 10px;
+    padding-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* INPUT DA IMAGEM */
+.container-inputs-imagem > input {
+    display: none;
+}
+
+/* CONTAINER DOS INPUTS */
 .container-inputs {
+    display: flex;
+    gap: 24px;
+}
+
+/*  */
+.separacao-dos-inputs {
+    display: flex;
+    flex-direction: column;
+}
+
+.separacao-dos-inputs > label {
+    font-size: 13px;
+    color: var(--branco);
+    margin-bottom: 12px;
+}
+
+.separacao-dos-inputs > input {
+    padding: 6px;
+    border-radius: 5px;
+    border: 1px solid var(--cinza-traçado);
+    width: 100%;
+    outline: none;
+    background-color: transparent;
+    color: var(--branco);
+}
+
+.separacao-dos-inputs > input:focus {
+    outline: 1px solid var(--vermelho);
+    outline-offset: 0px;
+    border-color: var(--vermelho); 
+}
+
+#estado  {
+    border-radius: 5px;
+    padding: 6px;
+    border: 1px solid var(--cinza-traçado);
+    width: 200px;
+    max-width: 200px;
+    background-color: transparent;
+    color: var(--branco);
+}
+
+/* INPUT SEPARADO */
+#quilometragem {
+    width: 427px;
+}
+
+
+
+@media screen and (max-width: 992px){
     
-    
+    /* CONTAINER DOS INPUTS */
+    .container-inputs {
+        flex-direction: column;
+    }
 }
