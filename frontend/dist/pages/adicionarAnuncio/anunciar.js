@@ -1,5 +1,5 @@
 "use strict";
-// 1. FUNÇÃO DE FORMATACAO VISUAL (R$)
+// 1. FUNÇÃO DE FORMATAÇÃO VISUAL (R$)
 function formatarMoeda(input) {
     let valorLimpo = input.value.replace(/\D/g, "");
     if (!valorLimpo) {
@@ -14,53 +14,60 @@ function formatarMoeda(input) {
 }
 ;
 window.formatarMoeda = formatarMoeda;
-// FUNÇÃO DE FORMATAÇÃO VISUAL PARA KM
+// 2. FUNÇÃO DE FORMATAÇÃO VISUAL PARA KM
 function formatarKM(input) {
     let valorLimpo = input.value.replace(/\D/g, "");
     if (!valorLimpo) {
         input.value = "";
         return;
     }
-    ;
-    const numeroFormatado = Number(valorLimpo).toLocaleString("pt-BR", { style: "decimal" });
-    // 3. Atualiza o input com o " km" no final
+    const numeroFormatado = Number(valorLimpo).toLocaleString("pt-BR", {
+        style: "decimal"
+    });
     input.value = `${numeroFormatado} km`;
 }
 ;
-// Vincula ao escopo global para o HTML acessar
 window.formatarKM = formatarKM;
-// -------------------------------------------------
-// FUNÇÃO DE VALIDAÇÃO DE ANO/DATA
+// 3. FUNÇÃO DE VALIDAÇÃO DE ANO/DATA
 function validarAno(input) {
     const anoDigitado = parseInt(input.value, 10);
     const anoAtual = new Date().getFullYear();
-    // Se o campo estiver vazio, não faz nada
     if (!input.value)
         return;
-    // Validação: Ano no futuro ou menor que 1900
     if (anoDigitado > anoAtual || anoDigitado < 1886) {
         alert(`Por favor, insira um ano válido entre 1886 e ${anoAtual}.`);
-        input.value = ""; // Limpa o campo errado
+        input.value = "";
         setTimeout(() => input.focus(), 10);
     }
+    ;
 }
+;
 window.validarAno = validarAno;
-// ===================
-// PARTE DO EVENTO QUE ENVIA O ANUNCIO
-// ===================
+// =================================================
+// PARTE DO EVENTO QUE ENVIA O ANÚNCIO
+// =================================================
 const formularioAnunciar = document.getElementById("formulario-adicionar-anuncios");
 // INPUT IMAGEM E FOTO DO UPLOAD
 const imagemUpload = document.getElementById("upload-imagem");
 const inputFile = document.querySelector("#imagem");
+// Guarda o arquivo selecionado
+let arquivoSelecionado = null;
 imagemUpload.addEventListener("click", () => {
-    inputFile?.click();
+    inputFile.click();
 });
-inputFile?.addEventListener("change", () => {
+inputFile.addEventListener("change", () => {
     const arquivo = inputFile.files?.[0];
-    if (!arquivo)
+    if (!arquivo) {
+        arquivoSelecionado = null;
         return;
+    }
+    ;
+    arquivoSelecionado = arquivo;
 });
-formularioAnunciar.addEventListener("submit", (carregarForm) => {
+// =================================================
+// EVENTO SUBMIT
+// =================================================
+formularioAnunciar.addEventListener("submit", async (carregarForm) => {
     carregarForm.preventDefault();
     // INPUTS
     const inputTipoDoVeiculo = document.getElementById("tipo-do-veiculo");
@@ -85,7 +92,7 @@ formularioAnunciar.addEventListener("submit", (carregarForm) => {
         anoFabricacao instanceof HTMLInputElement &&
         anoModelo instanceof HTMLInputElement &&
         quilometragem instanceof HTMLInputElement) {
-        // VOLORES DOS INPUTS
+        // VALORES DOS INPUTS
         const inputTipoDoVeiculoValue = inputTipoDoVeiculo.value.trim();
         const modeloValue = modelo.value.trim();
         const combustivelValue = combustivel.value.trim();
@@ -93,31 +100,151 @@ formularioAnunciar.addEventListener("submit", (carregarForm) => {
         const corValue = cor.value.trim();
         const estadoValue = estado.value.trim();
         const placaFinalValue = placaFinal.value.trim();
-        // ----------------------------------------------
+        // --------------------------------------
         let valorValue = valor.value.trim();
         const anoFabricacaoValue = anoFabricacao.value.trim();
         const anoModeloValue = anoModelo.value.trim();
         const quilometragemValue = quilometragem.value.trim();
-        if (!inputTipoDoVeiculoValue || !modeloValue || !combustivelValue || !cambioValue || !corValue || !estadoValue || !placaFinalValue || !valorValue || !anoFabricacaoValue || !anoModeloValue || !quilometragemValue) {
+        if (!inputTipoDoVeiculoValue ||
+            !modeloValue ||
+            !combustivelValue ||
+            !cambioValue ||
+            !corValue ||
+            !estadoValue ||
+            !placaFinalValue ||
+            !valorValue ||
+            !anoFabricacaoValue ||
+            !anoModeloValue ||
+            !quilometragemValue) {
             return alert("Todos os campos devem estar preenchidos");
         }
         ;
-        // TRANSFORMANDO O VALOR QUE ESTA EM TXT EM NUMBER
+        // VERIFICAÇÃO DA IMAGEM
+        if (!arquivoSelecionado) {
+            return alert("Selecione uma imagem para o anúncio!");
+        }
+        ;
+        // VENDO SE O USUARIO REALMENTE COLOCOU O 1 CARACTR DA PLACA FINAL!
+        if (placaFinalValue.length !== 1) {
+            return alert("É apenas o ultimo numero da placa");
+        }
+        ;
+        // TRANSFORMANDO O VALOR EM NUMBER
         const apenasNumeros = valorValue.replace(/\D/g, "");
-        // esse é o que vai no fetch
         const valorInteiroParaOBackend = parseInt(apenasNumeros, 10) || 0;
-        // TRANSFORMANDO O QUILOMETRAGEM DE TEXT EM NUMBER
+        // TRANSFORMANDO A QUILOMETRAGEM EM NUMBER
         const kmApenasNumeros = quilometragemValue.replace(/\D/g, "");
-        // esse é o que vai no fetch
         const kmInteiroParaOBackend = parseInt(kmApenasNumeros, 10) || 0;
-        // TIRANDO LETRAS DO ANO MODELO E ANO DE FABRICAÇÃO
+        // ANO MODELO
         const anoModeloApenasNumeros = anoModeloValue.replace(/\D/g, "");
-        if (anoModeloApenasNumeros.length > 4) {
+        if (anoModeloApenasNumeros.length !== 4) {
             return alert("Insira uma data correta");
         }
         ;
-        // esse é o que vai no fetch
+        // 
         const anoModeloParaBackend = parseInt(anoModeloApenasNumeros, 10) || 0;
+        const anoAtual = new Date().getFullYear();
+        if (anoModeloParaBackend > anoAtual + 1) {
+            return alert("O ano do modelo não pode ser tão avançado no futuro!");
+        }
+        ;
+        // CRIANDO O FORMDATA
+        const dadosFormulario = new FormData();
+        dadosFormulario.append("imagem", arquivoSelecionado);
+        dadosFormulario.append("tipoDoVeiculo", inputTipoDoVeiculoValue);
+        dadosFormulario.append("modelo", modeloValue);
+        dadosFormulario.append("combustivel", combustivelValue);
+        dadosFormulario.append("cambio", cambioValue);
+        dadosFormulario.append("cor", corValue);
+        dadosFormulario.append("estado", estadoValue);
+        dadosFormulario.append("placaFinal", placaFinalValue);
+        dadosFormulario.append("valor", valorInteiroParaOBackend.toString());
+        dadosFormulario.append("anoFabricacao", anoFabricacaoValue);
+        dadosFormulario.append("anoModelo", anoModeloParaBackend.toString());
+        dadosFormulario.append("quilometragem", kmInteiroParaOBackend.toString());
+        // ENVIO PARA O BACKEND
+        // URL
+        const URL = "http://localhost:3000";
+        try {
+            const res = await fetch(`${URL}/postagem`, {
+                method: "POST",
+                credentials: "include",
+                body: dadosFormulario
+            });
+            const anunciar = await res.json();
+            // TRATANDO AS RESPOSTAS DOS BACKEND
+            if (anunciar.mensagem === "Os campos são obrigatorios para a postagem.") {
+                return alert("Os campos são obrigatorios para a postagem.");
+            }
+            ;
+            if (anunciar.mensagem === "Usuario não autenticado.") {
+                return alert("Usuario não autenticado.");
+            }
+            ;
+            if (anunciar.mensagem === "Adicione uma foto") {
+                return alert("Adicione uma foto");
+            }
+            ;
+            if (anunciar.mensagem === "Usuario não existe") {
+                return alert("Usuario não existe");
+            }
+            ;
+            // =======================================
+            if (anunciar.mensagem === "Coloque o valor correto") {
+                return alert("Coloque o valor correto");
+            }
+            ;
+            // =======================================
+            if (anunciar.mensagem === "Quilometragem Invalida") {
+                return alert("Quilometragem Invalida");
+            }
+            ;
+            // =======================================
+            if (anunciar.mensagem === "Ano de fabricação do veiculo invalido") {
+                return alert("Ano de fabricação do veiculo invalido");
+            }
+            ;
+            // =======================================
+            if (anunciar.mensagem === "Ano do modelo do veiculo invalido") {
+                return alert("Ano do modelo do veiculo invalido");
+            }
+            ;
+            // =======================================
+            if (anunciar.mensagem === "Ano do modelo menor que fabricação") {
+                return alert("Ano do modelo menor que fabricação");
+            }
+            ;
+            // =======================================
+            if (anunciar.mensagem === "Ano do modelo muito avançado") {
+                return alert("Ano do modelo muito avançado");
+            }
+            ;
+            // =======================================
+            if (anunciar.mensagem === "Digite apenas um caracter que seja o final da sua placa") {
+                return alert("Digite apenas um caracter que seja o final da sua placa");
+            }
+            ;
+            // =======================================
+            if (anunciar.mensagem === "Esse anuncio já existe") {
+                return alert("Esse anuncio já existe");
+            }
+            ;
+            // =======================================
+            if (anunciar.mensagem === "Anuncio postado com sucesso. Aguade a analise.") {
+                return alert(`Anuncio postado com sucesso. Aguade a analise. ${anunciar.status}`);
+            }
+            ;
+            // OUTROS ERROS HTTP
+            if (!res.ok) {
+                throw new Error(anunciar.mensagem || "Erro ao cadastrar anúncio");
+            }
+            ;
+        }
+        catch (error) {
+            console.error(error);
+            alert("Erro no servidor");
+        }
+        ;
     }
     ;
 });

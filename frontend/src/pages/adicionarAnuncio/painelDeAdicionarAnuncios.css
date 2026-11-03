@@ -64,12 +64,8 @@ html,body {
     border: 1px solid var(--cinza-traçado);
     width: 100%;
     outline: none;
-    background-color: transparent;
-    color: var(--branco);
-}
-
-#tipo-do-veiculo, #estado {
     background-color: var(--cor-login);
+    color: var(--branco);
 }
 
 .separacao-dos-inputs > input:focus, #estado:focus, #quilometragem:focus, #tipo-do-veiculo:focus {

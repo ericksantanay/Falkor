@@ -163,6 +163,10 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
             return alert("Selecione uma imagem para o anúncio!");
         };
 
+        // VENDO SE O USUARIO REALMENTE COLOCOU O 1 CARACTR DA PLACA FINAL!
+        if (placaFinalValue.length !== 1) {
+            return alert("É apenas o ultimo numero da placa");
+        };
 
         // TRANSFORMANDO O VALOR EM NUMBER
         const apenasNumeros = valorValue.replace(/\D/g, "");
@@ -181,6 +185,7 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
             return alert("Insira uma data correta");
         };
 
+        // 
         const anoModeloParaBackend: number = parseInt(anoModeloApenasNumeros, 10) || 0;
 
         const anoAtual = new Date().getFullYear();
@@ -207,49 +212,99 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
         dadosFormulario.append("quilometragem", kmInteiroParaOBackend.toString());
 
 
-        // URL
-        const URL = "";
-
-
         // ENVIO PARA O BACKEND
+
+        // URL
+        const URL = "http://localhost:3000";
+
+        
         try {
 
-            const res = await fetch(`${URL}/`, {
+            const res = await fetch(`${URL}/postagem`, {
                 method: "POST",
                 credentials: "include",
                 body: dadosFormulario
             });
 
-            if (!res.ok) {
-                throw new Error("Erro ao cadastrar anúncio");
-            };
-
             const anunciar = await res.json();
 
             // TRATANDO AS RESPOSTAS DOS BACKEND
+
+            if (anunciar.mensagem === "Os campos são obrigatorios para a postagem.") {
+                return alert("Os campos são obrigatorios para a postagem.");
+            };
+
+            if (anunciar.mensagem === "Usuario não autenticado.") {
+                return alert("Usuario não autenticado.");
+            };
+
+            if (anunciar.mensagem === "Adicione uma foto") {
+                return alert("Adicione uma foto");
+            };
 
             if (anunciar.mensagem === "Usuario não existe") {
                 return alert("Usuario não existe");
             };
 
+            // =======================================
+
             if (anunciar.mensagem  === "Coloque o valor correto") {
                 return alert("Coloque o valor correto");
             };
 
+            // =======================================
+
             if (anunciar.mensagem === "Quilometragem Invalida") {
-                
-            }
+                return alert("Quilometragem Invalida");
+            };
 
+            // =======================================
 
+            if (anunciar.mensagem === "Ano de fabricação do veiculo invalido") {
+                return alert("Ano de fabricação do veiculo invalido");
+            };
 
+            // =======================================
 
+            if (anunciar.mensagem === "Ano do modelo do veiculo invalido") {
+                return alert("Ano do modelo do veiculo invalido");
+            };
+
+            // =======================================
+
+            if (anunciar.mensagem === "Ano do modelo menor que fabricação") {
+                return alert("Ano do modelo menor que fabricação");
+            };
+
+            // =======================================
+
+            if (anunciar.mensagem === "Ano do modelo muito avançado") {
+                return alert("Ano do modelo muito avançado"); 
+            };
+
+            // =======================================
+
+            if (anunciar.mensagem === "Digite apenas um caracter que seja o final da sua placa") {
+                return alert("Digite apenas um caracter que seja o final da sua placa");
+            };
+
+            // =======================================
+
+            if (anunciar.mensagem === "Esse anuncio já existe") {
+                return alert("Esse anuncio já existe");
+            };
+
+            // =======================================
 
             if (anunciar.mensagem === "Anuncio postado com sucesso. Aguade a analise.") {
-                return alert("Anuncio postado com sucesso. Aguade a analise.");
+                return alert(`Anuncio postado com sucesso. Aguade a analise. ${anunciar.status}`);
             };
 
 
-            // console.log(anunciar);
+            // OUTROS ERROS HTTP
+            if (!res.ok) {
+                throw new Error(anunciar.mensagem || "Erro ao cadastrar anúncio");
+            };
 
         } catch (error) {
             console.error(error);
