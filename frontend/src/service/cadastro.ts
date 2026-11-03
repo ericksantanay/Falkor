@@ -24,11 +24,11 @@ formularioCadastro.addEventListener("submit", (carregamento) => {
         };
 
 
-        const URL: string = "";
+        const URL: string = "http://localhost:3000";
 
         try {
 
-            fetch("http://localhost:3000/cadastro", {
+            fetch(`${URL}/cadastro`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

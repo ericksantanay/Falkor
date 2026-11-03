@@ -166,7 +166,7 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
         // URL
         const URL = "http://localhost:3000";
         try {
-            const res = await fetch(`${URL}/postagem`, {
+            const res = await fetch(`http://localhost:3000/postagem`, {
                 method: "POST",
                 credentials: "include",
                 body: dadosFormulario
@@ -242,6 +242,7 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
         }
         catch (error) {
             console.error(error);
+            console.log(error);
             alert("Erro no servidor");
         }
         ;

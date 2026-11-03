@@ -5,9 +5,9 @@ function carregarDestaque () {
     // FETCH
     try {
       
-        const URL: string = "";
+        const URL: string = "http://localhost:3000";
 
-        fetch("http://localhost:3000/todosOsAnuncios", {
+        fetch(`${URL}/todosOsAnuncios`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"

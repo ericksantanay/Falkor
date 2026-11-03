@@ -19,10 +19,10 @@ formularioLogin.addEventListener("submit", (carregamento) => {
            
         };
 
-        // const URL: string = "";
+        const URL: string = "http://localhost:3000";
 
         try {
-            fetch(`http://localhost:3000/login`, {
+            fetch(`${URL}/login`, {
                 method: "POST",
                 credentials: "include",
                 headers: {

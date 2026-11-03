@@ -2,11 +2,11 @@ const saidaDosAnuncios = document.getElementById('container-anuncios') as HTMLEl
 
 function carregarAnuncios() {
 
-    const URL: string = "";
+    const URL: string = "http://localhost:3000";
 
     try {
         
-        fetch("http://localhost:3000/todosOsAnuncios", {
+        fetch(`${URL}/todosOsAnuncios`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"

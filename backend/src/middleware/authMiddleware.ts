@@ -32,7 +32,4 @@ export function verificacaoDoToken(req: RequestUserId, res: Response, next: Next
     };
 
 
-
-
-
-}
+};
