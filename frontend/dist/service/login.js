@@ -36,6 +36,14 @@ formularioLogin.addEventListener("submit", (carregamento) => {
                     return alert("Usuario ou senha invalidos");
                 }
                 ;
+                // TESTAR DEPOIS
+                if (dados.mensagem === "Voce fez login na sua conta administrador") {
+                    alert("Voce fez login na sua conta administrador");
+                    setTimeout(() => {
+                        return window.location.replace("/frontend/src/pages/admin/admin.html");
+                    }, 1000);
+                }
+                ;
                 if (dados.mensagem === "Login feito com sucesso") {
                     alert("Login feito com sucesso");
                     setTimeout(() => {

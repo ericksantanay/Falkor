@@ -36,6 +36,6 @@ export async function loginService(dados: dadosLoginService) {
     return {
         token: token,
         refresh: refresh,
-        mensagem: "Login efetuado com sucesso"
+        usuario: usuario
     };
 };

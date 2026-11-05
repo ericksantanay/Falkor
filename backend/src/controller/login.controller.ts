@@ -13,7 +13,7 @@ export async function loginController(req: Request, res: Response) {
     try {
 
         // PEGANDO TOKEN DO SERVICE
-        const {token, refresh} = await loginService(req.body);
+        const {token, refresh, usuario} = await loginService(req.body);
         
         // COOKIES OPTIONS
         const cookieConfigAcesstoken: CookieOptions = {
@@ -35,7 +35,14 @@ export async function loginController(req: Request, res: Response) {
         
         res.cookie("refresh_Token", refresh, cookieConfigRefreshToken);
 
-        return res.status(201).json({mensagem: "Login feito com sucesso"});
+
+        if (usuario.role === "admin") {
+            return res.status(201).json({mensagem: "Voce fez login na sua conta administrador"});
+        };
+
+        if (usuario.role === "cliente") {
+            return res.status(201).json({mensagem: "Login feito com sucesso"});
+        };
 
     } catch (error) {
 
