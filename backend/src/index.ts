@@ -27,7 +27,7 @@ app.use(cookieParser()); // Configura o middleware para ler cookies (req.cookies
 
 // Cors
 app.use(cors({
-  origin: 'http://127.0.0.1:5500', 
+  origin: "http://127.0.0.1:5500", 
   credentials: true               
 })); 
 

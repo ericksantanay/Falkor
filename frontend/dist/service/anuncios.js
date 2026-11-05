@@ -1,9 +1,9 @@
 "use strict";
 const saidaDosAnuncios = document.getElementById('container-anuncios');
 function carregarAnuncios() {
-    const URL = "";
+    const URL = "http://127.0.0.1:3000";
     try {
-        fetch("http://localhost:3000/todosOsAnuncios", {
+        fetch(`${URL}/todosOsAnuncios`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"

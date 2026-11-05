@@ -12,9 +12,9 @@ formularioLogin.addEventListener("submit", (carregamento) => {
             return alert("Preencha os campos corretamente");
         }
         ;
-        // const URL: string = "";
+        const URL = "http://127.0.0.1:3000";
         try {
-            fetch(`http://localhost:3000/login`, {
+            fetch(`${URL}/login`, {
                 method: "POST",
                 credentials: "include",
                 headers: {

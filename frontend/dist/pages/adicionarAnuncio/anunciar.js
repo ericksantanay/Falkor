@@ -164,14 +164,16 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
         dadosFormulario.append("quilometragem", kmInteiroParaOBackend.toString());
         // ENVIO PARA O BACKEND
         // URL
-        const URL = "http://localhost:3000";
+        const URL = "http://127.0.0.1:3000";
         try {
-            const res = await fetch(`http://localhost:3000/postagem`, {
+            // Erro
+            const res = await fetch(`${URL}/postagem`, {
                 method: "POST",
                 credentials: "include",
                 body: dadosFormulario
             });
             const anunciar = await res.json();
+            console.log(anunciar);
             // TRATANDO AS RESPOSTAS DOS BACKEND
             if (anunciar.mensagem === "Os campos são obrigatorios para a postagem.") {
                 return alert("Os campos são obrigatorios para a postagem.");
@@ -231,7 +233,7 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
             ;
             // =======================================
             if (anunciar.mensagem === "Anuncio postado com sucesso. Aguade a analise.") {
-                return alert(`Anuncio postado com sucesso. Aguade a analise. ${anunciar.status}`);
+                return alert(`Anuncio postado com sucesso. Aguade a analise.`);
             }
             ;
             // OUTROS ERROS HTTP

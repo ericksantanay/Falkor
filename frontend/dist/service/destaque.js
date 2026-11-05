@@ -3,8 +3,8 @@ const destaqueCarregar = document.getElementById("container-destaques");
 function carregarDestaque() {
     // FETCH
     try {
-        const URL = "";
-        fetch("http://localhost:3000/todosOsAnuncios", {
+        const URL = "http://127.0.0.1:3000";
+        fetch(`${URL}/todosOsAnuncios`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json"

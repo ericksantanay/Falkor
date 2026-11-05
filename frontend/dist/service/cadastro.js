@@ -14,9 +14,9 @@ formularioCadastro.addEventListener("submit", (carregamento) => {
             return alert("Preencha os campos corretamente");
         }
         ;
-        const URL = "";
+        const URL = "http://127.0.0.1:3000";
         try {
-            fetch("http://localhost:3000/cadastro", {
+            fetch(`${URL}/cadastro`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

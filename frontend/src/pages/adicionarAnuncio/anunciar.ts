@@ -215,10 +215,11 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
         // ENVIO PARA O BACKEND
 
         // URL
-        const URL = "http://localhost:3000";
+        const URL = "http://127.0.0.1:3000";
 
         try {
 
+            // Erro
             const res = await fetch(`${URL}/postagem`, {
                 method: "POST",
                 credentials: "include",
@@ -228,8 +229,6 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
             const anunciar = await res.json();
 
             console.log(anunciar)
-
-            console.log("Res:", res);
 
             // TRATANDO AS RESPOSTAS DOS BACKEND
 
@@ -300,7 +299,7 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
             // =======================================
 
             if (anunciar.mensagem === "Anuncio postado com sucesso. Aguade a analise.") {
-                return alert(`Anuncio postado com sucesso. Aguade a analise. ${anunciar.status}`);
+                return alert(`Anuncio postado com sucesso. Aguade a analise.`);
             };
 
 

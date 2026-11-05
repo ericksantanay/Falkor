@@ -2,7 +2,7 @@ const saidaDosAnuncios = document.getElementById('container-anuncios') as HTMLEl
 
 function carregarAnuncios() {
 
-    const URL: string = "http://localhost:3000";
+    const URL: string = "http://127.0.0.1:3000";
 
     try {
         

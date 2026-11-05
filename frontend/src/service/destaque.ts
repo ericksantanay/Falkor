@@ -5,7 +5,7 @@ function carregarDestaque () {
     // FETCH
     try {
       
-        const URL: string = "http://localhost:3000";
+        const URL: string = "http://127.0.0.1:3000";
 
         fetch(`${URL}/todosOsAnuncios`, {
             method: "GET",
