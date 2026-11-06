@@ -126,4 +126,6 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 3. # POR O ICONE DE MENSAGEM! E COMEÇAR A FAZER O SISTEMA DE MENSAGEM, NO CASO O COMEÇO DO FRONTEND E DEPOIS O BACKEND
 
+4. # FAZER O PAINEL DE ADMINISTRADOR
+
 <!-- CARDS DOS ANUNCIOS -->        
