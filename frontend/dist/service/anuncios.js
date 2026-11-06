@@ -4,10 +4,7 @@ function carregarAnuncios() {
     const URL = "http://127.0.0.1:3000";
     try {
         fetch(`${URL}/todosOsAnuncios`, {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json"
-            }
+            method: "GET"
         })
             .then((res) => {
             if (res.status === 500) {

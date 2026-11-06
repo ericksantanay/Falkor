@@ -7,10 +7,7 @@ function carregarAnuncios() {
     try {
         
         fetch(`${URL}/todosOsAnuncios`, {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json"
-            }
+            method: "GET"
         })
         .then((res) => {
             

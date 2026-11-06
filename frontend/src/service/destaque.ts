@@ -8,10 +8,7 @@ function carregarDestaque () {
         const URL: string = "http://127.0.0.1:3000";
 
         fetch(`${URL}/todosOsAnuncios`, {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json"
-            }
+            method: "GET"
         })
         .then((res) => {
             

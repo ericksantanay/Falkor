@@ -16,6 +16,8 @@ import reprovarAnuncio from "./router/adminReprovarAnuncio.routes";
 import deletarAnuncio from "./router/deletarAnuncio.routes";
 import barraDePesquisa from "./router/barraDePesquisa.routes";
 import atualizarPost from "./router/atualizarAnuncio.routes";
+import verificarUsuario from "./router/verificarUsuarioLogado.routes";
+import verificarAdmin from "./router/verificarSeEAdmin.routes";
 
 // Dotoenv
 import "dotenv/config";
@@ -47,6 +49,8 @@ app.use(reprovarAnuncio);
 app.use(deletarAnuncio);
 app.use(barraDePesquisa);
 app.use(atualizarPost);
+app.use(verificarUsuario);
+app.use(verificarAdmin);
 
 const porta = 3000;
 
