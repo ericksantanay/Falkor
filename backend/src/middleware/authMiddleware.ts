@@ -28,7 +28,7 @@ export function verificacaoDoToken(req: RequestUserId, res: Response, next: Next
         next();
 
     } catch (error) {
-        return res.status(401).json({ error: 'Token inválido ou expirado' }); 
+        return res.status(401).json({ error: 'Token inválido ou expirado'}); 
     };
 
 

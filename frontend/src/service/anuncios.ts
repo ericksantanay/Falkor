@@ -19,8 +19,6 @@ function carregarAnuncios() {
         })
         .then((dados) => {
 
-            console.log(dados)
-
             dados.forEach((item:any) => {
 
                 saidaDosAnuncios.innerHTML += 

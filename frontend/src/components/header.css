@@ -68,6 +68,16 @@ header {
     color: var(--branco);
 }
 
+/* ICONE PERFIL */
+#container-conta {
+    display: none;
+}
+
+#icone-conta {
+    color: var(--branco);
+    font-size: 30px;
+}
+
 /* BOTÃO ENTRAR */
 #botao-entrar-desktop {
     text-decoration: none;
