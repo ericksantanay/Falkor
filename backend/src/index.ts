@@ -18,6 +18,7 @@ import barraDePesquisa from "./router/barraDePesquisa.routes";
 import atualizarPost from "./router/atualizarAnuncio.routes";
 import verificarUsuario from "./router/verificarUsuarioLogado.routes";
 import verificarAdmin from "./router/verificarSeEAdmin.routes";
+import mostrarConta from "./router/conta.routes";
 
 // Dotoenv
 import "dotenv/config";
@@ -51,6 +52,7 @@ app.use(barraDePesquisa);
 app.use(atualizarPost);
 app.use(verificarUsuario);
 app.use(verificarAdmin);
+app.use(mostrarConta);
 
 const porta = 3000;
 

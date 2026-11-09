@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "watch": "tsc --watch", 
-    "build": "tsc", 
+    "watch": "tsc --watch",
+    "build": "tsc",
     "start": "node dist/index.js"
   },
   "keywords": [],
@@ -13,7 +13,9 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "csstype": "^3.2.3",
     "live-server": "^1.2.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "undici-types": "^8.12.4"
   }
 }
