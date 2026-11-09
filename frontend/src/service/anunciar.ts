@@ -1,3 +1,4 @@
+import { apiFetch } from "./refresh";
 
 // 1. FUNÇÃO DE FORMATAÇÃO VISUAL (R$)
 function formatarMoeda(input: HTMLInputElement): void {
@@ -213,16 +214,11 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
 
 
         // ENVIO PARA O BACKEND
-
-        // URL
-        const URL = "http://127.0.0.1:3000";
-
         try {
 
             // Erro
-            const res = await fetch(`${URL}/postagem`, {
+            const res = await apiFetch("/postagem", {
                 method: "POST",
-                credentials: "include",
                 body: dadosFormulario
             });
 

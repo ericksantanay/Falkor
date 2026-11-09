@@ -1,4 +1,4 @@
-"use strict";
+import { apiFetch } from "./refresh";
 // 1. FUNÇÃO DE FORMATAÇÃO VISUAL (R$)
 function formatarMoeda(input) {
     let valorLimpo = input.value.replace(/\D/g, "");
@@ -163,13 +163,10 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
         dadosFormulario.append("anoModelo", anoModeloParaBackend.toString());
         dadosFormulario.append("quilometragem", kmInteiroParaOBackend.toString());
         // ENVIO PARA O BACKEND
-        // URL
-        const URL = "http://127.0.0.1:3000";
         try {
             // Erro
-            const res = await fetch(`${URL}/postagem`, {
+            const res = await apiFetch("/postagem", {
                 method: "POST",
-                credentials: "include",
                 body: dadosFormulario
             });
             const anunciar = await res.json();

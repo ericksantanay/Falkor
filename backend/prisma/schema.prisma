@@ -16,6 +16,7 @@ model usuarios {
 
   anuncios   anuncioDosVeiculos[]
   favorito  favoritarAnuncio[]
+  refreshTokens refreshTokenSession[]
 }
 
 model anuncioDosVeiculos {
@@ -49,4 +50,23 @@ model favoritarAnuncio {
   anuncio           anuncioDosVeiculos @relation(fields: [anuncioId], references: [id])
 
   @@unique([userId, anuncioId])
+}
+
+model refreshTokenSession {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId        String   @db.ObjectId
+  usuario       usuarios @relation(fields: [userId], references: [id])
+
+  familyId      String
+  jti           String   @unique
+  tokenHash     String
+
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  replacedByJti String?
+
+  createdAt     DateTime @default(now())
+
+  @@index([userId])
+  @@index([familyId])
 }

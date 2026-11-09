@@ -14,27 +14,26 @@ export async function loginController(req: Request, res: Response) {
 
         // PEGANDO TOKEN DO SERVICE
         const {token, refresh, usuario} = await loginService(req.body);
-        
+
         // COOKIES OPTIONS
         const cookieConfigAcesstoken: CookieOptions = {
-            httpOnly: true, //JavaScript não pode acessar esse cookie
-            secure: false, // Quando for para producao deixar true!
-            sameSite: "lax", // Protege contra ataques CSRF
-            maxAge: 10 * 60 * 1000 // 10 minutos
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            maxAge: 10 * 60 * 1000
         };
 
         const cookieConfigRefreshToken: CookieOptions = {
-            httpOnly: true, //JavaScript não pode acessar esse cookie
-            secure: false, // Quando for para producao deixar true!
-            sameSite: "lax", // Protege contra ataques CSRF
-            maxAge: 7 * 24 * 60 * 60 * 1000, // 7 dias
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            maxAge: 7 * 24 * 60 * 60 * 1000,
         };
 
         // CRIANDO TOKENS
         res.cookie("acess_Token", token, cookieConfigAcesstoken);
-        
-        res.cookie("refresh_Token", refresh, cookieConfigRefreshToken);
 
+        res.cookie("refresh_Token", refresh, cookieConfigRefreshToken);
 
         if (usuario.role === "admin") {
             return res.status(201).json({mensagem: "Voce fez login na sua conta administrador"});
@@ -43,6 +42,8 @@ export async function loginController(req: Request, res: Response) {
         if (usuario.role === "cliente") {
             return res.status(201).json({mensagem: "Login feito com sucesso"});
         };
+
+        return res.status(403).json({mensagem: "Tipo de usuario não autorizado"});
 
     } catch (error) {
 
