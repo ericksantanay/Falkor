@@ -1,7 +1,7 @@
 "use strict";
 function verificarUsuario() {
-    const URL = "http://127.0.0.1:3000";
     try {
+        const URL = "http://127.0.0.1:3000";
         fetch(`${URL}/verificarUsuario`, {
             method: "GET",
             credentials: "include"
@@ -14,6 +14,7 @@ function verificarUsuario() {
             return res.json();
         })
             .then((dados) => {
+            console.log(dados);
             if (dados.mensagem === "Acesso negado, token não fornecido.") {
                 alert("Acesso negado, token não fornecido.");
                 setTimeout(() => {
@@ -33,6 +34,7 @@ function verificarUsuario() {
         });
     }
     catch (error) {
+        console.log(error);
         return alert("Erro no servidor");
     }
     ;

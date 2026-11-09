@@ -1,4 +1,4 @@
-import { apiFetch } from "./refresh";
+import { apiFetch } from "./refresh.js";
 // 1. FUNÇÃO DE FORMATAÇÃO VISUAL (R$)
 function formatarMoeda(input) {
     let valorLimpo = input.value.replace(/\D/g, "");
@@ -167,6 +167,7 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
             // Erro
             const res = await apiFetch("/postagem", {
                 method: "POST",
+                credentials: "include",
                 body: dadosFormulario
             });
             const anunciar = await res.json();
