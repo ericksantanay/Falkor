@@ -24,7 +24,7 @@
 
                 <input type="text" name="barra-de-pesquisa" id="barra-de-pesquisa" placeholder="Ex:  Honda Civic 2020, São Paulo, automático, 30 mil...">
                     
-                <button type="submit" id="btn-lupa">
+                <button id="btn-lupa">
                     <span class="material-symbols-outlined" id="icone-lupa-de-pesquisa">search</span>
                 </button>
                     
@@ -79,11 +79,20 @@
 
                 <input type="text" name="barra-de-pesquisa-mobile" id="barra-de-pesquisa-mobile" placeholder="Ex:  Honda Civic 2020, São Paulo, automático, 30 mil...">
                     
-                <button type="submit" id="btn-lupa">
+                <button id="btn-lupa-mobile">
                     <span class="material-symbols-outlined" id="icone-lupa-de-pesquisa">search</span>
                 </button>
                     
             </div>
+
+        </section>
+
+        <!-- RESULTADOS DA BARRA DE PESQUISA -->
+        <section id="secao-barra-resultados-da-pesquisa">
+                <!-- h1 Resultado da pesquisa -->
+            <article id="container-resultado-da-pesquisa">
+                
+            </article>
 
         </section>
         
@@ -101,7 +110,8 @@
 
     
     <script src="../../../dist/service/anuncios.js"></script>
-    <script src="../../../dist/pages/anuncios/mostrarPainelAdicionarAnuncio.js"></script>
+    
+    <script src="../../../dist/service/barraDePesquisa.js"></script>
 
 </body>
 </html>

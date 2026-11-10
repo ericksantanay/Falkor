@@ -1,0 +1,15 @@
+#secao-barra-resultados-da-pesquisa {
+    width: 100%;
+    display: flex;
+    padding-left: 32px;
+    padding-right: 32px;
+    margin-bottom: 50px;
+}
+
+#container-resultado-da-pesquisa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 64px;
+    display: none;
+}

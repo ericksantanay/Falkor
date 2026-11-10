@@ -139,3 +139,5 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 1. NA HORA DE LISTAR OS ANUNCIOS O VALOR ESTA SAINDO ERRADO!
 
 2. POR UM BOTÃO NO PAINEL DE LOGIN PARA O USUARIO CONSEGUIR VOLTAR PARA I INICIO 
+
+3. QUANDO EU HOSPEDAR O BACKEND, NOS ANUNCIOS QUE CARREGAM A IMAGEM EU TENHO QUE MUDAR PARA O SERVIDOR BACKEND exemplo > <img class="imagem-do-anuncio" src="http://localhost:3000/upload/${item.imagem}" alt="Imagem do anuncio">

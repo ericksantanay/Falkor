@@ -38,7 +38,7 @@ header {
 }
 
 /* BOTAO AONDE ESTA O ICONE DA LUPA */
-#btn-lupa {
+#btn-lupa, #btn-lupa-mobile {
     padding: 6.9px;
     background-color: var(--vermelho);
     color: var(--branco);
