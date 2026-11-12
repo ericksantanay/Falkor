@@ -31,7 +31,7 @@ export async function deletarAnuncioController(req: RequestUserId, res: Response
 
         // TRATAMENTO DE ERROS
         if (error instanceof Error && error.message === "ANUNCIO_NAO_ENCONTRADO") {
-            return res.status(404). json({
+            return res.status(404).json({
                 codigo: "ANUNCIO_NAO_ENCONTRADO",
                 mensagem: "Anuncio não encontrado"
             });
