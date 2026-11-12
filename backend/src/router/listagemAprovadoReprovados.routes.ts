@@ -5,6 +5,6 @@ import {listagemAnunciosAprovadosController} from "../controller/listagemAprovad
 
 const router = Router();
 
-router.get("/anunciosAprovados", verificacaoDoToken, verificarRole, listagemAnunciosAprovadosController);
+router.get("/anunciosListagem", verificacaoDoToken, verificarRole, listagemAnunciosAprovadosController);
 
 export default router;
