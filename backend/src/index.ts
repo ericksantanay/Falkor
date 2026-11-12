@@ -19,6 +19,7 @@ import atualizarPost from "./router/atualizarAnuncio.routes";
 import verificarUsuario from "./router/verificarUsuarioLogado.routes";
 import verificarAdmin from "./router/verificarSeEAdmin.routes";
 import mostrarConta from "./router/conta.routes";
+import anunciosListagem from "./router/listagemAprovadoReprovados.routes";
 
 // Dotoenv
 import "dotenv/config";
@@ -53,6 +54,7 @@ app.use(atualizarPost);
 app.use(verificarUsuario);
 app.use(verificarAdmin);
 app.use(mostrarConta);
+app.use(anunciosListagem);
 
 const porta = 3000;
 
