@@ -140,6 +140,10 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 5. # FAZER O PAINEL DO USUARIO
 <!-- CARDS DOS ANUNCIOS -->   
 
+## POR O ATUALIZADO QUANDO EU APROVAR UM ANUNCIO PARA ELE APARECER AUTOMATICAMENTE QUANDO EU APROVAR
+
+
+
 
 <!-- COISAS PARA ARRUMAR -->
 
