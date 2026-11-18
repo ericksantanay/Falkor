@@ -8,7 +8,7 @@ type Id = {
 
 export async function verificarRole(req: Request, res: Response, next: NextFunction) {
 
-    const acess_Token_Middleware = req.cookies.acessToken;
+    const acess_Token_Middleware = req.cookies.acess_Token;
 
     if (!acess_Token_Middleware) {
         return res.status(401).json({mensagem: "Acesso negado, token não fornecido."});

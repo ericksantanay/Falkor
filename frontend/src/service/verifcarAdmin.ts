@@ -64,11 +64,6 @@ function verificarAdmin() {
                 return;
             };
 
-            // /frontend/index.html
-
-            // /frontend/src/pages/login/login.html
-            
-
         });
 
     } catch (error) {

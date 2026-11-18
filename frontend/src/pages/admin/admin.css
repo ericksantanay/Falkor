@@ -25,14 +25,99 @@
 }
 
 .card-pendente {
+    border: 1px solid #3b234a32;
+    background-color: #3b234a2e;
+    box-shadow: 0px 5px 0px #3b234a;
+}
+
+#icone-pendente, #icone-aprovados, #icone-recusados {
+    padding: 10px;
+    font-size: 30px;
+    color: var(--branco); 
+}
+
+#icone-pendente {
+    border-radius: 50px;
+    background-color: #3b234a;
+}
+
+#icone-aprovados {
+    border-radius: 50px;
+    background-color: #0A8967;
+}
+
+#icone-recusados {
+    border-radius: 50px;
+    background-color: #da1a29; 
+}
+
+.card-aprovados {
     border: 1px solid #0a896721;
     background-color: #0a896721;
     box-shadow: 0px 5px 0px #0A8967;
 }
 
+.card-recusados {
+    border: 1px solid #da1a2a27;
+    background-color: #da1a2a27;
+    box-shadow: 0px 5px 0px #da1a29;
+}
+
+.container-quantidades {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#quantidade-recusados, #quantidade-aprovados, #quantidade-pendentes {
+    font-weight: bold;
+}
+
+#titulo-pendente, #titulo-aprovados, #titulo-recusados {
+    font-weight: bold;
+}
+
+#titulo-pendente {
+    color: #3b234a;
+}
+
+#titulo-aprovados {
+    color: #0A8967;
+}
+
+#titulo-recusados {
+    color: #da1a29;
+}
+
+/* ################## */
 #container-anuncios {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
     margin-top: 64px;
+}
+
+/* Botão */
+.container-botao {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.botao-aprovar, .botao-reprovar {
+    padding: 10px 20px;
+    border: none;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    color: var(--branco);
+}
+
+.botao-aprovar {
+    
+    background-color: #0A8967;
+}
+
+.botao-reprovar{
+    background-color: #da1a29;
 }
