@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Central</title>
     <link rel="stylesheet" href="import.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon" />
 </head>
 <body>
     
@@ -38,13 +39,147 @@
 
                 <div class="card-pendente">
 
+                    <span class="material-symbols-outlined" id="icone-pendente">schedule</span>
+
                     <div class="container-icone-cards">
+                        <h2 id="quantidade-pendentes">0</h2>
+                        <p id="titulo-pendente">Pendente</p>
+                    </div>
+
+                    
+                </div>
+
+                <!-- ###################### -->
+
+                <div class="card-aprovados">
+
+                    <span class="material-symbols-outlined" id="icone-aprovados">check</span>
+
+                    <div class="container-icone-cards">
+                        <h2 id="quantidade-aprovados">0</h2>
+                        <p id="titulo-aprovados">Aprovados</p>
+                    </div>
+
+                    
+
+                </div>
+
+                <!-- ###################### -->
+
+                <div class="card-recusados">
+
+                     <span class="material-symbols-outlined" id="icone-recusados">close</span>
+
+                    <div class="container-icone-cards">
+                        <h2 id="quantidade-recusados">0</h2>
+                        <p id="titulo-recusados">Aprovados</p>
+                    </div>
+
+                    
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <section id="secao-anuncios-pendentes">
+            
+            <article id="container-anuncios">
+
+                <div class="anuncios-em-destaque" data-id="${item.id}">
+
+                    <div class="container-imagem-do-anuncio">
+                        <img class="imagem-do-anuncio" src="../../assets/img/Carro esportivo(R).png" alt="Imagem do anuncio">
+
+                        <div class="salvar-anuncio-e-destaque">
+
+                            <div class="salvar-anuncio">
+                                <span class="material-symbols-outlined" onclick="${item.id}">bookmark</span>
+                            </div>
+
+                        </div>
 
                     </div>
 
-                    <h2 id="quantidade-pendentes"></h2>
-                    <p id="titulo-pendente">Pendente</p>
+                    <!-- descrição do anuncio -->
+                    <div class="descricao-anuncio">
+
+                        <div class="container-titulo-do-anuncio">
+                            <h3>${item.modelo}</h3>
+                        </div>
+
+                        <div class="container-informacoes-do-anuncio">
+
+                            <div class="div-com-as-informacoes-dos-anuncios">
+                                <p class="titulo-informacoes-dos-anuncios">Fabricação</p>
+                                <p class="informacao-anuncio">${item.anoFabricacao}</p>
+                            </div>
+
+                            <div class="div-com-as-informacoes-dos-anuncios">
+                                <p class="titulo-informacoes-dos-anuncios">Modelo</p>
+                                <p class="informacao-anuncio">${item.anoModelo}</p>
+                            </div>
+
+                            <div class="div-com-as-informacoes-dos-anuncios">
+                                <p class="titulo-informacoes-dos-anuncios">Cor</p>
+                                <p class="informacao-anuncio">${item.cor}</p>
+                            </div>
+
+                            <div class="div-com-as-informacoes-dos-anuncios">
+                                <p class="titulo-informacoes-dos-anuncios">Quilometragem</p>
+                                <p class="informacao-anuncio">${item.quilometragem.toLocaleString('pt-BR')}km</p>
+                            </div>
+
+                            <div class="div-com-as-informacoes-dos-anuncios">
+                                <p class="titulo-informacoes-dos-anuncios">Combustível</p>
+                                <p class="informacao-anuncio">${item.combustivel}</p>
+                            </div>
+
+                            <div class="div-com-as-informacoes-dos-anuncios">
+                                <p class="titulo-informacoes-dos-anuncios">Câmbio</p>
+                                <p class="informacao-anuncio">${item.cambio}</p>
+                            </div>
+
+                        </div>
+
+                        <div class="container-estado">
+
+                            <div class="container-icone-localizacao">
+                                <span class="material-symbols-outlined">location_on</span>
+                            </div>
+
+                            <div>
+                                <p class="titulo-informacoes-dos-anuncios">Estado </p>
+                                <p class="estado">${item.estado}</p>
+                            </div>
+
+                        </div>
+
+                        <div class="container-preco">
+                            <h2 class="preco">${item.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL'})}</h2>
+                        </div>
+
+                        <div class="container-botao">
+
+                            <button class="botao-aprovar" onclick="aprovar('${item.id}')">
+                                Aprovar
+                            </button>
+
+                            <button class="botao-reprovar" onclick="reprovar('${item.id}')">
+                                Reprovar
+                            </button>
+
+                        </div>  
+
+                    </div>
+
                 </div>
+
+
+
+
 
             </article>
 

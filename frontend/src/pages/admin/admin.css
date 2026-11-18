@@ -1,0 +1,38 @@
+#secao-anuncios-pendentes, #secao-1 {
+    width: 100%;
+    padding-left: 32px;
+    padding-right: 32px;
+    padding-bottom: 40px;
+    padding-top: 20px;
+}
+
+#container-status-dos-anuncios {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* CARDS COM OS NUMEROS DE QUANTIDADE DE ANUNCIOS */
+.card-pendente, .card-aprovados, .card-recusados {
+    width: 300px;
+    height: 100px;
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-pendente {
+    border: 1px solid #0a896721;
+    background-color: #0a896721;
+    box-shadow: 0px 5px 0px #0A8967;
+}
+
+#container-anuncios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 64px;
+}
