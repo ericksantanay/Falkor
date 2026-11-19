@@ -313,4 +313,6 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
 
     };
 
+    carregarAnunciosPendentesAdmin();
+
 });
