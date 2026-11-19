@@ -246,6 +246,7 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
             alert("Erro no servidor");
         }
         ;
+        carregarAnunciosPendentesAdmin();
     }
     ;
 });

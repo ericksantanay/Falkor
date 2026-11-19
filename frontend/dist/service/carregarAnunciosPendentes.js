@@ -12,7 +12,10 @@ async function carregarAnunciosPendentesAdmin() {
     }
     ;
     const dados = await res.json();
-    console.log(dados);
+    if (dados.mensagem === "Sem anuncios pendentes") {
+        return alert("Sem anuncios pendentes");
+    }
+    ;
     dados.forEach((item) => {
         saidaDosAnunciosPendentes.innerHTML +=
             `
