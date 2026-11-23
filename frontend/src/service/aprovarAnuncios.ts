@@ -2,11 +2,9 @@ import { apiFetch } from "./refresh.js";
 
 async function aprovar(id: string) {
 
-    const URL: string = "http://127.0.0.1:3000";
-
     try {
     
-        const res = await apiFetch(`${URL}/aprovarPostagem/${id}`, {
+        const res = await apiFetch(`/aprovarPostagem/${id}`, {
         method: "PATCH"
         });
 
@@ -31,7 +29,8 @@ async function aprovar(id: string) {
     };
 
 
-    anunciosAprovados()
-    anunciosReprovados()
-    carregarAnuncios()
+    anunciosAprovados();
+    anunciosReprovados();
+    carregarAnuncios();
 };
+(window as any).aprovar = aprovar;

@@ -2,11 +2,9 @@ import { apiFetch } from "./refresh.js";
 
 async function reprovar(id: string) {
 
-    const URL: string = "http://127.0.0.1:3000";
-
     try {
       
-        const res = await apiFetch(`${URL}/reprovarAnuncio/${id}`, {
+        const res = await apiFetch(`/reprovarAnuncio/${id}`, {
             method: "PATCH"
         })
 
@@ -29,4 +27,10 @@ async function reprovar(id: string) {
         return alert("Erro no servidor");
     };
 
+    anunciosAprovados();
+    anunciosReprovados();
+    carregarAnuncios();
+
 };
+
+(window as any).reprovar = reprovar;
