@@ -1,8 +1,8 @@
 import { apiFetch } from "./refresh.js";
 async function aprovar(id) {
-    const URL = "http://127.0.0.1:3000";
+    const card = document.getElementById(`anuncios-em-destaque-${id}`);
     try {
-        const res = await apiFetch(`${URL}/aprovarPostagem/${id}`, {
+        const res = await apiFetch(`/aprovarPostagem/${id}`, {
             method: "PATCH"
         });
         if (!res.ok) {
@@ -16,16 +16,23 @@ async function aprovar(id) {
         }
         ;
         if (dados.mensagem === "Anuncio aprovado com sucesso") {
-            return alert("Anuncio aprovado com sucesso");
+            alert("Anuncio aprovado com sucesso");
+        }
+        ;
+        if (card) {
+            return card.remove();
         }
         ;
     }
     catch (error) {
-        return alert("Erro no servidor");
+        alert("Erro no servidor");
     }
     ;
-    anunciosAprovados();
-    anunciosReprovados();
-    carregarAnuncios();
+    await Promise.all([
+        anunciosAprovados(),
+        anunciosReprovados(),
+        carregarAnuncios(),
+    ]);
 }
 ;
+window.aprovar = aprovar;

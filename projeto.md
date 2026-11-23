@@ -128,6 +128,37 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 
 
+
+
+
+
+# ######################################################
+                    HOJE
+# ######################################################
+
+1. arrumar o refresh token que nao esta dando certo, quando passa os 10 minutos ele da erro e da nao autorizado.
+2. arrumar o reprovar anununcios.
+3. arrumar os erros que estao dando no admin quando nao ha nem um anuncio pendente.
+4. arrumar o remove do aprovar e reprovar anuncios do admin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- HOJE -->
 1. # POR UM HTML COM ICONE DE SEM IMAGEM E O NOME DO USUARIO E O ENTRAR RECEBE DISPLAY NONE ISSO IRA ACONTECER QUANDO O USUARIO FIZER LOGIN =
 

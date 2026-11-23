@@ -2,6 +2,8 @@ import { apiFetch } from "./refresh.js";
 
 async function reprovar(id: string) {
 
+    const card = document.getElementById(`anuncios-em-destaque-${id}`);
+
     try {
       
         const res = await apiFetch(`/reprovarAnuncio/${id}`, {
@@ -20,16 +22,22 @@ async function reprovar(id: string) {
         };
 
         if (dados.mensagem === "Anuncio reprovado com sucesso") {
-            return alert("Anuncio reprovado com sucesso");
+            alert("Anuncio reprovado com sucesso");
+        };
+
+        if (card) {
+            return card.remove();
         };
         
     } catch (error) {
-        return alert("Erro no servidor");
+        alert("Erro no servidor");
     };
 
-    anunciosAprovados();
-    anunciosReprovados();
-    carregarAnuncios();
+    await Promise.all([
+        anunciosAprovados(),
+        anunciosReprovados(),
+        carregarAnuncios(),
+    ]);
 
 };
 
