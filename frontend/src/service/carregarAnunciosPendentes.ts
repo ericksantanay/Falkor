@@ -1,5 +1,8 @@
 const saidaDosAnunciosPendentes = document.getElementById("container-anuncios") as HTMLElement;
 
+const mensagemDoAnuncios = document.getElementById("mensagem-anuncio") as HTMLElement;
+
+
 async function carregarAnunciosPendentesAdmin() {
 
     saidaDosAnunciosPendentes.innerHTML = "";
@@ -11,14 +14,17 @@ async function carregarAnunciosPendentesAdmin() {
         credentials: "include"
     });
 
-    if (!res.ok) {
-        throw new Error("Erro ao carregar os anúncios");
+    if (res.status === 500) {
+        throw new Error("Erro interno do servidor");
     };
 
     const dados = await res.json();
 
+
     if (dados.mensagem === "Sem anuncios pendentes") {
-        return alert("Sem anuncios pendentes");
+        return mensagemDoAnuncios.style.display = "block";
+    }else {
+        mensagemDoAnuncios.style.display = "none";
     };
 
     dados.forEach((item: any ) => {

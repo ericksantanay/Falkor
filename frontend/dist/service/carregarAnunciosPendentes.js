@@ -1,5 +1,6 @@
 "use strict";
 const saidaDosAnunciosPendentes = document.getElementById("container-anuncios");
+const mensagemDoAnuncios = document.getElementById("mensagem-anuncio");
 async function carregarAnunciosPendentesAdmin() {
     saidaDosAnunciosPendentes.innerHTML = "";
     const URL = "http://127.0.0.1:3000";
@@ -7,13 +8,16 @@ async function carregarAnunciosPendentesAdmin() {
         method: "GET",
         credentials: "include"
     });
-    if (!res.ok) {
-        throw new Error("Erro ao carregar os anúncios");
+    if (res.status === 500) {
+        throw new Error("Erro interno do servidor");
     }
     ;
     const dados = await res.json();
     if (dados.mensagem === "Sem anuncios pendentes") {
-        return alert("Sem anuncios pendentes");
+        return mensagemDoAnuncios.style.display = "block";
+    }
+    else {
+        mensagemDoAnuncios.style.display = "none";
     }
     ;
     dados.forEach((item) => {
