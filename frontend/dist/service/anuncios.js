@@ -110,3 +110,6 @@ async function carregarAnuncios() {
 ;
 // CARREGANDO OS ANUNCIOS
 carregarAnuncios();
+setInterval(() => {
+    carregarAnuncios();
+}, 5000);

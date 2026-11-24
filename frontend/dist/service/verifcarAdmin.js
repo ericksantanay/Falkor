@@ -56,3 +56,6 @@ function verificarAdmin() {
 }
 ;
 verificarAdmin();
+setInterval(() => {
+    verificarAdmin();
+}, 5000);
