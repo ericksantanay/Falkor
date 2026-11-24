@@ -1,8 +1,10 @@
 import { apiFetch } from "./refresh.js";
+import {anunciosReprovados} from "./anunciosReprovados.js";
+import {anunciosAprovados} from "./anunciosAprovados.js";
 
 async function reprovar(id: string) {
 
-    const card = document.getElementById(`anuncios-em-destaque-${id}`);
+    // const card = document.getElementById(`anuncios-em-destaque-${id}`);
 
     try {
       
@@ -25,9 +27,9 @@ async function reprovar(id: string) {
             alert("Anuncio reprovado com sucesso");
         };
 
-        if (card) {
-            return card.remove();
-        };
+        // if (card) {
+        //     card.remove();
+        // };
         
     } catch (error) {
         alert("Erro no servidor");
@@ -36,7 +38,7 @@ async function reprovar(id: string) {
     await Promise.all([
         anunciosAprovados(),
         anunciosReprovados(),
-        carregarAnuncios(),
+        carregarAnunciosPendentesAdmin(),
     ]);
 
 };

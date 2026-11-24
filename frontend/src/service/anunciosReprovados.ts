@@ -1,6 +1,6 @@
 let anunciosReprovadosSaida = document.getElementById("quantidade-recusados") as HTMLElement;
 
-async function anunciosReprovados() {
+export async function anunciosReprovados() {
 
     const URL: string = "http://127.0.0.1:3000";
 

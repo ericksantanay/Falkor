@@ -1,6 +1,6 @@
 let saidaAnunciosAprovados = document.getElementById('quantidade-aprovados') as HTMLElement;
 
-async function anunciosAprovados() {
+export async function anunciosAprovados() {
 
 
     const URL: string = "http://127.0.0.1:3000";

@@ -138,7 +138,6 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 1. arrumar o refresh token que nao esta dando certo, quando passa os 10 minutos ele da erro e da nao autorizado.
 2. arrumar o reprovar anununcios.
-3. arrumar os erros que estao dando no admin quando nao ha nem um anuncio pendente.
 4. arrumar o remove do aprovar e reprovar anuncios do admin
 
 

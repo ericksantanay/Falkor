@@ -1,6 +1,5 @@
-"use strict";
 let anunciosReprovadosSaida = document.getElementById("quantidade-recusados");
-async function anunciosReprovados() {
+export async function anunciosReprovados() {
     const URL = "http://127.0.0.1:3000";
     const res = await fetch(`${URL}/anunciosListagem`, {
         method: "GET",
