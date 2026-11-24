@@ -2,7 +2,6 @@ import { apiFetch } from "./refresh.js";
 import {anunciosReprovados} from "./anunciosReprovados.js";
 import {anunciosAprovados} from "./anunciosAprovados.js";
 
-
 async function aprovar(id: string) {
 
     // const card = document.getElementById(`anuncios-em-destaque-${id}`);

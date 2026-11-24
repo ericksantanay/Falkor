@@ -1,4 +1,3 @@
-
 const saidaDosAnuncios = document.getElementById('container-anuncios') as HTMLElement;
 
 async function carregarAnuncios() {
@@ -118,3 +117,7 @@ async function carregarAnuncios() {
 
 // CARREGANDO OS ANUNCIOS
 carregarAnuncios();
+
+setInterval(() => {
+    carregarAnuncios();
+}, 5000);
