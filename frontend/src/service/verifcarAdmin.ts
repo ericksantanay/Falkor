@@ -1,9 +1,11 @@
+import { apiFetch } from "./refresh.js";
+
 function verificarAdmin() {
 
     const URL: string = "http://127.0.0.1:3000";
 
     try {
-        fetch(`${URL}/verificarAdmin`, {
+        apiFetch(`${URL}/verificarAdmin`, {
             method: "GET",
             credentials: "include"
         })

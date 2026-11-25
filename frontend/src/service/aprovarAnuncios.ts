@@ -4,15 +4,13 @@ import {anunciosAprovados} from "./anunciosAprovados.js";
 
 async function aprovar(id: string) {
 
-    // const card = document.getElementById(`anuncios-em-destaque-${id}`);
-
     try {
     
         const res = await apiFetch(`/aprovarPostagem/${id}`, {
         method: "PATCH"
         });
 
-        if (!res.ok) {
+        if (res.status === 500) {
             throw new Error("Erro ao carregar os anúncios");
         };
 
@@ -27,10 +25,6 @@ async function aprovar(id: string) {
         if (dados.mensagem === "Anuncio aprovado com sucesso") {
             alert("Anuncio aprovado com sucesso");
         };
-
-        // if (card) {
-        //     return card.remove();
-        // };
         
     } catch (error) {
         alert("Erro no servidor");

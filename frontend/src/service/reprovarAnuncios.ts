@@ -4,8 +4,6 @@ import {anunciosAprovados} from "./anunciosAprovados.js";
 
 async function reprovar(id: string) {
 
-    // const card = document.getElementById(`anuncios-em-destaque-${id}`);
-
     try {
       
         const res = await apiFetch(`/reprovarAnuncio/${id}`, {
@@ -26,10 +24,6 @@ async function reprovar(id: string) {
         if (dados.mensagem === "Anuncio reprovado com sucesso") {
             alert("Anuncio reprovado com sucesso");
         };
-
-        // if (card) {
-        //     card.remove();
-        // };
         
     } catch (error) {
         alert("Erro no servidor");

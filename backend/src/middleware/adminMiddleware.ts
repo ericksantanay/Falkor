@@ -38,7 +38,7 @@ export async function verificarRole(req: Request, res: Response, next: NextFunct
         next();
         
     } catch (error) {
-        return res.status(401).json({ error: 'Token inválido ou expirado' });
+        return res.status(401).json({ mensagem: 'Token inválido ou expirado' });
     };
 
 };

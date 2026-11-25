@@ -20,6 +20,7 @@ import verificarUsuario from "./router/verificarUsuarioLogado.routes";
 import verificarAdmin from "./router/verificarSeEAdmin.routes";
 import mostrarConta from "./router/conta.routes";
 import anunciosListagem from "./router/listagemAprovadoReprovados.routes";
+import refresh from "./router/refreshToken.routes";
 
 // Dotoenv
 import "dotenv/config";
@@ -42,6 +43,7 @@ app.use("/upload", express.static("upload"));
 // conectando as rotas no servidor
 app.use(cadastrousuario);
 app.use(login);
+app.use(refresh);
 app.use(anuncioDoVeiculo);
 app.use(todosOsAnuncios);
 app.use(listagemAnunciosPendentes);
@@ -55,6 +57,7 @@ app.use(verificarUsuario);
 app.use(verificarAdmin);
 app.use(mostrarConta);
 app.use(anunciosListagem);
+
 
 const porta = 3000;
 
