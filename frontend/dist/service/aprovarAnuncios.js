@@ -1,9 +1,9 @@
-import { apiFetch } from "./refresh.js";
+// import { apiFetch } from "./refresh.js";
 import { anunciosReprovados } from "./anunciosReprovados.js";
 import { anunciosAprovados } from "./anunciosAprovados.js";
 async function aprovar(id) {
     try {
-        const res = await apiFetch(`/aprovarPostagem/${id}`, {
+        const res = await fetch(`/aprovarPostagem/${id}`, {
             method: "PATCH"
         });
         if (res.status === 500) {

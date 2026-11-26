@@ -2,7 +2,6 @@ let saidaAnunciosAprovados = document.getElementById('quantidade-aprovados') as 
 
 export async function anunciosAprovados() {
 
-
     const URL: string = "http://127.0.0.1:3000";
 
     const res = await fetch(`${URL}/anunciosListagem`, {
@@ -20,6 +19,6 @@ export async function anunciosAprovados() {
         return saidaAnunciosAprovados.innerText = "0";
     };
 
-    saidaAnunciosAprovados.innerText = `${dados.aprovados}`
+    saidaAnunciosAprovados.innerText = `${dados.aprovados}`;
 };
 anunciosAprovados();

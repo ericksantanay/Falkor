@@ -33,7 +33,7 @@ export async function loginService(dados: dadosLoginService) {
     const familyId = crypto.randomUUID();
     const jti = crypto.randomUUID();
 
-    const token = jwt.sign({id: usuario.id}, process.env.JWT_SECRET ?? "", {expiresIn:"10m"});
+    const token = jwt.sign({id: usuario.id}, process.env.JWT_SECRET ?? "", {expiresIn:"15s"});
 
     const refresh = jwt.sign({id: usuario.id, jti: jti, familyId: familyId}, process.env.REFRESH_SECRET ?? "", {expiresIn: "7d"});
 
