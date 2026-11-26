@@ -40,15 +40,47 @@ export async function refreshTokenController(req: Request, res: Response) {
     } catch (error) {
 
         if (error instanceof Error && error.message === "REFRESH_TOKEN_REUTILIZADO") {
-            res.clearCookie("acess_Token");
-            res.clearCookie("refresh_Token");
-            return res.status(401).json({codigo: "REFRESH_TOKEN_REUTILIZADO", mensagem: "Sessão revogada. Faça login novamente."});
+
+            res.clearCookie("acess_Token", {
+                httpOnly: true,
+                secure: false,
+                sameSite: "lax"
+            });
+
+            res.clearCookie("refresh_Token", {
+                httpOnly: true,
+                secure: false,
+                sameSite: "lax"
+            });
+
+            return res.status(401).json({
+                codigo: "REFRESH_TOKEN_REUTILIZADO",
+                mensagem: "Sessão revogada. Faça login novamente."
+            });
         };
 
-        if (error instanceof Error && (error.message === "TOKEN_INVALIDO" || error.message === "TOKEN_EXPIRADO" || error.name === "TokenExpiredError" || error.name === "JsonWebTokenError")) {
-            res.clearCookie("acess_Token");
-            res.clearCookie("refresh_Token");
-            return res.status(401).json({mensagem: "Refresh Token inválido ou expirado."});
+        if (error instanceof Error && (
+                error.message === "TOKEN_INVALIDO" ||
+                error.message === "TOKEN_EXPIRADO" ||
+                error.name === "TokenExpiredError" ||
+                error.name === "JsonWebTokenError"
+            )) {
+
+            res.clearCookie("acess_Token", {
+                httpOnly: true,
+                secure: false,
+                sameSite: "lax"
+            });
+
+            res.clearCookie("refresh_Token", {
+                httpOnly: true,
+                secure: false,
+                sameSite: "lax"
+            });
+
+            return res.status(401).json({
+                mensagem: "Refresh Token inválido ou expirado."
+            });
         };
 
         return res.status(500).json({mensagem: "Erro no servidor"});

@@ -1,43 +1,50 @@
 const URL_API = "http://127.0.0.1:3000";
 let refreshEmAndamento = null;
-// FUNÇÃO PARA RENOVAR OS TOKENS
+// RENOVAR TOKENS
 async function renovarTokens() {
     if (!refreshEmAndamento) {
-        refreshEmAndamento = fetch(`${URL_API}/refresh`, {
-            method: "POST",
-            credentials: "include"
-        })
-            .then((res) => res.ok)
-            .catch(() => false)
-            .finally(() => {
+        refreshEmAndamento = (async () => {
+            try {
+                const res = await fetch(`${URL_API}/refresh`, {
+                    method: "POST",
+                    credentials: "include"
+                });
+                return res.ok;
+            }
+            catch (error) {
+                console.error("Erro ao renovar tokens:", error);
+                return false;
+            }
+        })().finally(() => {
             refreshEmAndamento = null;
         });
     }
-    ;
     return refreshEmAndamento;
 }
-;
-// FUNÇÃO CENTRAL DE REQUISIÇÕES
+// REQUISIÇÕES CENTRALIZADAS
 export async function apiFetch(rota, opcoes = {}) {
-    const res = await fetch(`${URL_API}${rota}`, {
+    const fazerRequisicao = () => fetch(`${URL_API}${rota}`, {
         ...opcoes,
         credentials: "include"
     });
-    // VERIFICANDO SE PRECISA RENOVAR O TOKEN
+    // PRIMEIRA REQUISIÇÃO
+    const res = await fazerRequisicao();
+    // NÃO PRECISA RENOVAR
     if (res.status !== 401 || rota === "/login" || rota === "/refresh") {
         return res;
     }
-    ;
-    // TENTANDO RENOVAR OS TOKENS
+    // TENTAR RENOVAR
     const renovacao = await renovarTokens();
     if (!renovacao) {
+        window.location.replace("/frontend/index.html");
         return res;
     }
-    ;
-    // REPETINDO A REQUISIÇÃO ORIGINAL
-    return await fetch(`${URL_API}${rota}`, {
-        ...opcoes,
-        credentials: "include"
-    });
+    // REPETIR REQUISIÇÃO ORIGINAL
+    const novaResposta = await fazerRequisicao();
+    // SE CONTINUAR 401, A SESSÃO NÃO FOI RECUPERADA
+    if (novaResposta.status === 401) {
+        window.location.replace("/frontend/index.html");
+    }
+    return novaResposta;
 }
 ;
