@@ -1,10 +1,12 @@
+import { apiFetch } from "./refresh.js";
+
 let saidaAnunciosAprovados = document.getElementById('quantidade-aprovados') as HTMLElement;
 
 export async function anunciosAprovados() {
 
     const URL: string = "http://127.0.0.1:3000";
 
-    const res = await fetch(`${URL}/anunciosListagem`, {
+    const res = await apiFetch(`/anunciosListagem`, {
         method: "GET",
         credentials: "include"
     })

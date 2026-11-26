@@ -1,9 +1,10 @@
-// import { apiFetch } from "./refresh.js";
+import { apiFetch } from "./refresh.js";
 import { anunciosReprovados } from "./anunciosReprovados.js";
 import { anunciosAprovados } from "./anunciosAprovados.js";
+import { carregarAnunciosPendentesAdmin } from "./carregarAnunciosPendentes.js";
 async function aprovar(id) {
     try {
-        const res = await fetch(`/aprovarPostagem/${id}`, {
+        const res = await apiFetch(`/aprovarPostagem/${id}`, {
             method: "PATCH"
         });
         if (res.status === 500) {

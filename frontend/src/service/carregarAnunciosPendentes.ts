@@ -1,15 +1,15 @@
+import { apiFetch } from "./refresh.js";
+
 const saidaDosAnunciosPendentes = document.getElementById("container-anuncios") as HTMLElement;
 
 const mensagemDoAnuncios = document.getElementById("mensagem-anuncio") as HTMLElement;
 
 
-async function carregarAnunciosPendentesAdmin() {
+export async function carregarAnunciosPendentesAdmin() {
 
     saidaDosAnunciosPendentes.innerHTML = "";
 
-    const URL: string = "http://127.0.0.1:3000"; 
-
-    const res = await fetch(`${URL}/listagemAnunciosPendentes`, {
+    const res = await apiFetch(`/listagemAnunciosPendentes`, {
         method: "GET",
         credentials: "include"
     });

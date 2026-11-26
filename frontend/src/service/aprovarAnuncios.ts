@@ -1,6 +1,7 @@
 import { apiFetch } from "./refresh.js";
 import {anunciosReprovados} from "./anunciosReprovados.js";
 import {anunciosAprovados} from "./anunciosAprovados.js";
+import {carregarAnunciosPendentesAdmin} from "./carregarAnunciosPendentes.js";
 
 async function aprovar(id: string) {
 

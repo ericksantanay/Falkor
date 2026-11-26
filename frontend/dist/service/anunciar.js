@@ -1,4 +1,5 @@
 import { apiFetch } from "./refresh.js";
+import { carregarAnunciosPendentesAdmin } from "./carregarAnunciosPendentes.js";
 // 1. FUNÇÃO DE FORMATAÇÃO VISUAL (R$)
 function formatarMoeda(input) {
     let valorLimpo = input.value.replace(/\D/g, "");

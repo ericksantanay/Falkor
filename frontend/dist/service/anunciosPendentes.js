@@ -1,9 +1,8 @@
-"use strict";
+import { apiFetch } from "./refresh.js";
 let saidaAnuncioPendente = document.getElementById("quantidade-pendentes");
 async function listarAnunciosPendentes() {
     try {
-        const URL = "http://127.0.0.1:3000";
-        const res = await fetch(`${URL}/anunciosListagem`, {
+        const res = await apiFetch(`/anunciosListagem`, {
             method: "GET",
             credentials: "include"
         });
