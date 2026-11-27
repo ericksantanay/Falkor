@@ -120,8 +120,10 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 
 
-
-
+# ######################################################
+                        HOJE
+# ######################################################
+1. Terminar o carregar favoritos
 
 
 
