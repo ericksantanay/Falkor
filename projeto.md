@@ -138,6 +138,8 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 1. Fazer o favorito (BACKEND)
 2. Fazer o refresh token dos usuarios! 
+3. Perfil do usuario para ele ver os anuncios que ele postou e poder deletar ou editar.
+4. Listar os anuncios individuais dos usuarios.
 
 
 
