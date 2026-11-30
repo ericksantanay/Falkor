@@ -112,7 +112,8 @@ main {
 #logar-com-google {
     width: 32px;
     text-align: center;
-    cursor: pointer;
+    cursor: not-allowed;
+    color: #797979;
 }
 
 .container-elementos-login-termos {

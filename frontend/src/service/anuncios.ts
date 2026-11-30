@@ -30,7 +30,7 @@ async function carregarAnuncios() {
                         <div class="salvar-anuncio-e-destaque">
 
                             <div class="salvar-anuncio">
-                                <span class="material-symbols-outlined" onclick="${item.id}">bookmark</span>
+                                <span class="material-symbols-outlined" onclick="favoritarAnuncio('${item.id}')">bookmark</span>
                             </div>
 
                         </div>
