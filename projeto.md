@@ -56,10 +56,10 @@ bom agora no momento tou fazendo a parte do prisma para dar continuação, ai pa
 .BUSCADOR (BARRA DE PESQUISA) ✔
 
 # 11 
-.FAVORITAR UMA POSRTAGEM(INDIVIDUAL!)
+.FAVORITAR UMA POSRTAGEM(INDIVIDUAL!) ✔
 
 # 12
-LISTAR FAVORITOS(INDIVIDUAL!)
+LISTAR FAVORITOS(INDIVIDUAL!) ✔
 
 # 13
 .CADA ANUNCIO VAI TER UM ICONE PARA ENTRAR EM CONTATO E O CLIENTE CONVERSAR COM O VENDEDOR ✔
@@ -120,14 +120,6 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 
 
-# ######################################################
-                        HOJE
-# ######################################################
-1. Terminar o carregar favoritos
-
-
-
-
 
 
 
@@ -138,7 +130,7 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
                         Amanha
 # ######################################################
 
-1. Fazer o favorito (BACKEND)
+1. Fazer o favorito (FRONTEND) 
 2. Fazer o refresh token dos usuarios! 
 3. Perfil do usuario para ele ver os anuncios que ele postou e poder deletar ou editar.
 4. Listar os anuncios individuais dos usuarios.

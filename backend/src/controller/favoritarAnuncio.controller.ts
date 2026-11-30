@@ -36,10 +36,10 @@ export async function favoritarAnuncioController(req: RequestUserId, res: Respon
         };
 
         // ===============================
-        if (error instanceof Error && error.message === "ERRO_AO_SALVAR_UM_ANUNCIO") {
+        if (error instanceof Error && error.message === "ESSE_ANUNCIO_JA_ESTA_FAVORITADO") {
             return res.status(409).json({
-                code: "ERRO_AO_SALVAR_UM_ANUNCIO",
-                mensagem: "Erro ao salvar um anuncio"
+                code: "ESSE_ANUNCIO_JA_ESTA_FAVORITADO",
+                mensagem: "Esse anuncio ja esta favoritado"
             });
         };
 

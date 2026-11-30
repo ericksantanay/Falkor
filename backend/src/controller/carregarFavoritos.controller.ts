@@ -15,12 +15,18 @@ export async function listarAnunciosFavoritadosController(req: RequestUserId, re
 
     try {
 
-        await listarAnunciosFavoritadosService(userId);
+        const {listagemDosFavoritos} = await listarAnunciosFavoritadosService(userId);
 
-        return res.status(200).json({mensagem: "Anuncios carregados com sucesso"});
+        return res.status(200).json({mensagem: "Anuncios carregados com sucesso", listagemDosFavoritos});
         
     } catch (error) {
-      
+
+        if (error instanceof Error && error.message === "VOCE_NAO_TEM_NEM_UM_ANUNCIO_FAVORITADO") {
+            return res.status(409).json({
+                codigo: "VOCE_NAO_TEM_NEM_UM_ANUNCIO_FAVORITADO",
+                mensagem: "Voce nao tem nem um anuncio favoritado"
+            });
+        };
 
         return res.status(500).json({mensagem: "Erro no servidor"});
     };
