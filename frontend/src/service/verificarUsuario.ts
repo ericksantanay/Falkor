@@ -4,7 +4,7 @@ async function verificarUsuario() {
 
     try {
         
-        const res = await apiFetch(`$/verificarUsuario`, {
+        const res = await apiFetch(`/verificarUsuario`, {
             method: "GET",
             credentials: "include"
         })

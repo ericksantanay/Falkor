@@ -126,3 +126,7 @@ export async function carregarAnunciosPendentesAdmin() {
 
 };
 carregarAnunciosPendentesAdmin();
+
+setInterval(() => {
+    carregarAnunciosPendentesAdmin();
+}, 10000);

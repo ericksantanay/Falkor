@@ -129,6 +129,8 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 # ######################################################
                         Amanha
 # ######################################################
+01. FAZER O DESFAVORITAR
+
 
 1. Fazer o favorito (FRONTEND) 
 2. Fazer o refresh token dos usuarios! 

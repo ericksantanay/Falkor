@@ -8,7 +8,7 @@ async function aprovar(id: string) {
     try {
     
         const res = await apiFetch(`/aprovarPostagem/${id}`, {
-        method: "PATCH"
+            method: "PATCH"
         });
 
         if (res.status === 500) {

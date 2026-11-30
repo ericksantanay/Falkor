@@ -30,20 +30,22 @@
                     
             </div>
 
-            <!-- DIV FAVORITOS/BOTÃO ENTRAR PARA PC -->
-             <div id="container-favoritos-e-botao-entrar">
+            <div id="container-favoritos-e-botao-entrar">
 
                 <div id="container-favoritos">
-                    <span class="material-symbols-outlined" id="icone-favoritos">bookmark</span>
+                    <a href="src/pages/AnunciosFavoritos/favoritos.html"><span class="material-symbols-outlined" id="icone-favoritos">bookmark</span></a>
+                </div>
+
+                <!-- ICONE -->
+                <div id="container-conta">
+                    <a href="/frontend/src/pages/paginaUsuario/usuario.html"><span class="material-symbols-outlined" id="icone-conta">account_circle</span></a>
                 </div>
 
                 <div id="container-botao-entrar-desktop">
-                    
-                    
                     <a href="/frontend/src/pages/login/login.html" id="botao-entrar-desktop">Entrar</a>
                 </div>
 
-             </div>
+            </div>
 
         </nav>
 
@@ -110,8 +112,9 @@
 
     
     <script src="../../../dist/service/anuncios.js"></script>
-    
+    <script src="../../../dist/service/mostrarPerfil.js"></script>
     <script src="../../../dist/service/barraDePesquisa.js"></script>
+    <script type="module" src="../../../dist/service/favoritarAnuncio.js"></script>
 
 </body>
 </html>

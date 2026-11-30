@@ -1,5 +1,4 @@
 import { apiFetch } from "./refresh.js";
-import { carregarAnunciosPendentesAdmin } from "./carregarAnunciosPendentes.js";
 // 1. FUNÇÃO DE FORMATAÇÃO VISUAL (R$)
 function formatarMoeda(input) {
     let valorLimpo = input.value.replace(/\D/g, "");
@@ -247,7 +246,6 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
             alert("Erro no servidor");
         }
         ;
-        carregarAnunciosPendentesAdmin();
     }
     ;
 });
