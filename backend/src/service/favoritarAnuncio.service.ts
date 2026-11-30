@@ -20,7 +20,7 @@ export async function favoritarAnuncioService(userId: string, idDoAnuncio: strin
     });
 
     if (favoritados) {
-        throw new Error("ERRO_AO_SALVAR_UM_ANUNCIO");
+        throw new Error("ESSE_ANUNCIO_JA_ESTA_FAVORITADO");
     };
 
     const anuncioFavoritado = await prisma.favoritarAnuncio.create({

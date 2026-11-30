@@ -22,6 +22,7 @@ import mostrarConta from "./router/conta.routes";
 import anunciosListagem from "./router/listagemAprovadoReprovados.routes";
 import refresh from "./router/refreshToken.routes";
 import favoritarAnuncio from "./router/favoritarAnuncio.routes";
+import listarFavoritos from "./router/carregarFavoritos.routes";
 
 // Dotoenv
 import "dotenv/config";
@@ -59,7 +60,7 @@ app.use(verificarAdmin);
 app.use(mostrarConta);
 app.use(anunciosListagem);
 app.use(favoritarAnuncio);
-
+app.use(listarFavoritos);
 
 const porta = 3000;
 
