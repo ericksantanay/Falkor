@@ -1,45 +1,40 @@
-function verificarUsuario() {
+import { apiFetch } from "./refresh.js";
+
+async function verificarUsuario() {
 
     try {
-        const URL: string = "http://127.0.0.1:3000";
         
-        fetch(`${URL}/verificarUsuario`, {
+        const res = await apiFetch(`$/verificarUsuario`, {
             method: "GET",
             credentials: "include"
         })
-        .then((res) => {
-            if (res.status === 500) {
-                throw new Error("Erro interno do servidor");
-            };
+        
+        if (res.status === 500) {
+            throw new Error("Erro interno do servidor");
+        };
 
-            return res.json();
-        })
-        .then((dados) => {
+        const dados = await res.json();
 
-            console.log(dados);
+        if (dados.mensagem === "Acesso negado, token não fornecido.") {
+            alert("Faça Login ou cadastre-se");
+            
+            setTimeout(() => {
+                window.location.replace("/frontend/src/pages/login/login.html");
+            }, 1000);
 
-            if (dados.mensagem === "Acesso negado, token não fornecido.") {
-                alert("Acesso negado, token não fornecido.");
-                
-                setTimeout(() => {
-                    window.location.replace("/frontend/src/pages/login/login.html");
-                }, 1000);
+            return;
+        };
 
-                return;
-            };
+        if (dados.mensagem === "Token inválido ou expirado") {
 
-            if (dados.mensagem === "Token inválido ou expirado") {
+            alert("Faça Login ou cadastre-se");
 
-                alert("Token inválido ou expirado");
+            setTimeout(() => {
+                window.location.replace("/frontend/src/pages/login/login.html");
+            }, 1000);
 
-                setTimeout(() => {
-                    window.location.replace("/frontend/src/pages/login/login.html");
-                }, 1000);
-
-                return;
-            };
-
-        });
+            return;
+        };
 
     } catch (error) {
         console.log(error)
@@ -47,3 +42,7 @@ function verificarUsuario() {
     };
 };
 verificarUsuario();
+
+setInterval(() => {
+    verificarUsuario();
+}, 60 * 1000);
