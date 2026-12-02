@@ -4,6 +4,7 @@ const avisoSemFavoritos = document.getElementById("semaAnuncios") as HTMLElement
 
 const anunciosFavoritadosAparecer = document.getElementById("container-anuncios") as HTMLElement;
 
+
 async function anunciosFavoritados() {
 
     anunciosFavoritadosAparecer.innerHTML = "";
@@ -35,7 +36,6 @@ async function anunciosFavoritados() {
         dados.forEach((item: any) => {
             
             anunciosFavoritadosAparecer.innerHTML += `
-
                 <div class="anuncios-em-destaque" data-id="${item.id}">
 
                     <div class="container-imagem-do-anuncio">
@@ -119,14 +119,18 @@ async function anunciosFavoritados() {
                     </div>
 
                 </div>
-
-            `
+            `;
         });
 
     } catch (error) {
-
+        console.log(error)
         return alert("Erro no servidor");
     };
 
 };
-(window as any).anunciosFavoritados = anunciosFavoritados;
+anunciosFavoritados();
+
+
+
+
+// Consertar os favoritos!
