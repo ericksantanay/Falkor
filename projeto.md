@@ -132,6 +132,10 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 01. FAZER O DESFAVORITAR
 02. MUDAR O HEADER NO FAVORITOS
 
+#===
+O REFRESH TOKEN DOS USUARIOS SERA MEIO DIFERENTE, PORQUE TEM PAGINAS QUE O USUARIO NAO VAI PRECISAR ESTAR LOGADO
+#===
+
 1. Fazer o favorito (FRONTEND) 
 2. Fazer o refresh token dos usuarios! 
 3. Perfil do usuario para ele ver os anuncios que ele postou e poder deletar ou editar.

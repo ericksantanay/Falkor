@@ -1,0 +1,10 @@
+#semaAnuncios {
+    text-align: center;
+    margin-top: 30px;
+    display: none;
+}
+
+#secao-de-favoritos {
+    padding-left: 32px;
+    padding-right: 32px;
+}
