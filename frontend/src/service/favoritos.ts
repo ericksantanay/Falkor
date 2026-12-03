@@ -1,11 +1,11 @@
 import {apiFetch} from "./refresh.js"
 
-const avisoSemFavoritos = document.getElementById("semaAnuncios") as HTMLElement;
+const avisoSemFavoritos = document.getElementById("semAnuncios") as HTMLElement;
 
 const anunciosFavoritadosAparecer = document.getElementById("container-anuncios") as HTMLElement;
 
 
-async function anunciosFavoritados() {
+export async function anunciosFavoritados() {
 
     anunciosFavoritadosAparecer.innerHTML = "";
 
@@ -13,6 +13,10 @@ async function anunciosFavoritados() {
         const res = await apiFetch("/listarFavoritos", {
             method: "GET"
         });
+
+        if (res.status === 401) {
+            return window.location.replace("/frontend/src/pages/login/login.html");
+        };
 
         if (res.status === 500) {
             throw new Error("Erro ao carregar favoritos");    
@@ -22,18 +26,18 @@ async function anunciosFavoritados() {
 
         console.log(dados);
 
-        if (dados.mensagem === "Usuario não autenticado") {
-            return window.location.replace("");
-        };
-
-
         if (dados.mensagem === "Voce nao tem nem um anuncio favoritado") {
-            return avisoSemFavoritos.style.display  = "block";
+            avisoSemFavoritos.style.display = "block";
+            return;
         }else {
-            avisoSemFavoritos.style.display  = "none";
+            avisoSemFavoritos.style.display = "none";
         };
 
         dados.forEach((item: any) => {
+
+            const quilometragem = Number(item.quilometragem ?? 0);
+
+            const valor = Number(item.valor ?? 0);
             
             anunciosFavoritadosAparecer.innerHTML += `
                 <div class="anuncios-em-destaque" data-id="${item.id}">
@@ -51,7 +55,6 @@ async function anunciosFavoritados() {
 
                     </div>
 
-                    <!-- descrição do anuncio -->
                     <div class="descricao-anuncio">
 
                         <div class="container-titulo-do-anuncio">
@@ -77,7 +80,7 @@ async function anunciosFavoritados() {
 
                             <div class="div-com-as-informacoes-dos-anuncios">
                                 <p class="titulo-informacoes-dos-anuncios">Quilometragem</p>
-                                <p class="informacao-anuncio">${item.quilometragem.toLocaleString('pt-BR')}km</p>
+                                <p class="informacao-anuncio">${quilometragem.toLocaleString('pt-BR')}km</p>
                             </div>
 
                             <div class="div-com-as-informacoes-dos-anuncios">
@@ -106,7 +109,7 @@ async function anunciosFavoritados() {
                         </div>
 
                         <div class="container-preco">
-                            <h2 class="preco">${item.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL'})}</h2>
+                            <h2 class="preco">${valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL'})}</h2>
                         </div>
 
                         <div class="container-chamada-para-conversa">
@@ -123,14 +126,10 @@ async function anunciosFavoritados() {
         });
 
     } catch (error) {
-        console.log(error)
-        return alert("Erro no servidor");
+        console.log(error);
+        alert("Erro no servidor");
     };
 
 };
+
 anunciosFavoritados();
-
-
-
-
-// Consertar os favoritos!

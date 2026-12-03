@@ -1,4 +1,5 @@
 import { apiFetch } from "./refresh.js";
+import { anunciosFavoritados } from "./favoritos.js";
 async function favoritarAnuncio(id) {
     try {
         const res = await apiFetch(`/favoritarAnuncio/${id}`, {
@@ -26,13 +27,15 @@ async function favoritarAnuncio(id) {
             return alert("Esse anuncio não existe");
         }
         ;
-        if (dados.mensagem === "Esse anuncio ja esta favoritado") {
-            return alert("Esse anuncio ja esta favoritado");
+        if (dados.mensagem === "Anuncio favoritado com sucesso") {
+            alert("Anuncio favoritado com sucesso");
         }
         ;
-        if (dados.mensagem === "Anuncio favoritado com sucesso") {
-            return alert("Anuncio favoritado com sucesso");
+        if (dados.mensagem === "Anuncio desfavoritado com sucesso") {
+            alert("Anuncio desfavoritado com sucesso");
         }
+        ;
+        await anunciosFavoritados();
     }
     catch (error) {
         return alert("Erro no servidor");

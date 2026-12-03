@@ -21,9 +21,9 @@ export async function favoritarAnuncioController(req: RequestUserId, res: Respon
 
     try {
 
-        await favoritarAnuncioService(userId, idDoAnuncio);
-       
-        res.status(201).json({mensagem: "Anuncio favoritado com sucesso"});
+        const resultado = await favoritarAnuncioService(userId, idDoAnuncio);
+
+        return res.status(200).json(resultado);
         
     } catch (error) {
     
@@ -32,14 +32,6 @@ export async function favoritarAnuncioController(req: RequestUserId, res: Respon
             return res.status(404).json({
                 codigo: "ESSE_ANUNCIO_NÃO_EXISTE",
                 mensagem: "Esse anuncio não existe"
-            });
-        };
-
-        // ===============================
-        if (error instanceof Error && error.message === "ESSE_ANUNCIO_JA_ESTA_FAVORITADO") {
-            return res.status(409).json({
-                code: "ESSE_ANUNCIO_JA_ESTA_FAVORITADO",
-                mensagem: "Esse anuncio ja esta favoritado"
             });
         };
 

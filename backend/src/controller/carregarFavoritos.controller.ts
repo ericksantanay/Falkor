@@ -15,9 +15,9 @@ export async function listarAnunciosFavoritadosController(req: RequestUserId, re
 
     try {
 
-        const {listagemDosFavoritos} = await listarAnunciosFavoritadosService(userId);
+        const {result} = await listarAnunciosFavoritadosService(userId);
 
-        return res.status(200).json(listagemDosFavoritos);
+        return res.status(200).json(result);
         
     } catch (error) {
 

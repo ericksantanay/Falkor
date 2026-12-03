@@ -1,12 +1,13 @@
 import prisma from "../lib/pisma";
 
 export async function listarAnunciosFavoritadosService(userId: string) {
+
     const listagemDosFavoritos = await prisma.favoritarAnuncio.findMany({
         where: {
-          userId: userId,
+            userId: userId,
         },
         select: {
-          anuncio: true,
+            anuncio: true,
         },
     });
 
@@ -14,5 +15,8 @@ export async function listarAnunciosFavoritadosService(userId: string) {
         throw new Error("VOCE_NAO_TEM_NEM_UM_ANUNCIO_FAVORITADO");
     };
 
-    return { listagemDosFavoritos };
+    const result = listagemDosFavoritos.map((item) => item.anuncio);
+
+    return {result};
+
 };

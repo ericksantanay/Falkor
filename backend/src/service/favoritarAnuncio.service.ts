@@ -20,10 +20,23 @@ export async function favoritarAnuncioService(userId: string, idDoAnuncio: strin
     });
 
     if (favoritados) {
-        throw new Error("ESSE_ANUNCIO_JA_ESTA_FAVORITADO");
+
+        await prisma.favoritarAnuncio.delete({
+
+            where: {
+                
+                userId_anuncioId: {
+                    userId: userId,
+                    anuncioId: idDoAnuncio
+                }
+                
+            }
+        });
+
+        return { mensagem: "Anuncio desfavoritado com sucesso" };
     };
 
-    const anuncioFavoritado = await prisma.favoritarAnuncio.create({
+    await prisma.favoritarAnuncio.create({
         data: {
             usuario: {
                 connect: {
@@ -39,6 +52,6 @@ export async function favoritarAnuncioService(userId: string, idDoAnuncio: strin
         }
     });
 
-    return {anuncioFavoritado};
+    return { mensagem: "Anuncio favoritado com sucesso" };
 
 };
