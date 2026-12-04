@@ -39,9 +39,9 @@ async function favoritarAnuncio(id: string) {
 
         if (dados.mensagem === "Anuncio desfavoritado com sucesso") {
             alert("Anuncio desfavoritado com sucesso");
-        }
-
-        await anunciosFavoritados();
+            await anunciosFavoritados();
+            return;
+        };
 
         
     } catch (error) {

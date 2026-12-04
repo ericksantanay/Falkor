@@ -129,9 +129,6 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 # ######################################################
                         Amanha
 # ######################################################
-01. FAZER O DESFAVORITAR
-02. MUDAR O HEADER NO FAVORITOS
-
 #===
 O REFRESH TOKEN DOS USUARIOS SERA MEIO DIFERENTE, PORQUE TEM PAGINAS QUE O USUARIO NAO VAI PRECISAR ESTAR LOGADO
 #===
@@ -142,11 +139,6 @@ O REFRESH TOKEN DOS USUARIOS SERA MEIO DIFERENTE, PORQUE TEM PAGINAS QUE O USUAR
 4. Listar os anuncios individuais dos usuarios.
 
 
-
-
-
-hOJE RESOLVER O ERRO DO FAVORITAR!
-(iMPORTAÇÃO!)
 
 
 

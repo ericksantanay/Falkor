@@ -2,6 +2,10 @@ import { apiFetch } from "./refresh.js";
 const avisoSemFavoritos = document.getElementById("semAnuncios");
 const anunciosFavoritadosAparecer = document.getElementById("container-anuncios");
 export async function anunciosFavoritados() {
+    if (!avisoSemFavoritos || !anunciosFavoritadosAparecer) {
+        return;
+    }
+    ;
     anunciosFavoritadosAparecer.innerHTML = "";
     try {
         const res = await apiFetch("/listarFavoritos", {
@@ -121,4 +125,7 @@ export async function anunciosFavoritados() {
     ;
 }
 ;
-anunciosFavoritados();
+if (avisoSemFavoritos && anunciosFavoritadosAparecer) {
+    anunciosFavoritados();
+}
+;
