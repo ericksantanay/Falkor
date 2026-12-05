@@ -4,10 +4,183 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil de usuario</title>
+    <link rel="shortcut icon" href="../../assets/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="import.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon" />
 </head>
 <body>
 
-    <h1>Ola Mundo</h1>
+    <!-- HEADER -->
+    <header>
+
+        <nav id="navegacao-desktop">
+
+            <div id="container-da-logo">
+                <img src="../../assets/img/logo falkor.svg" alt="Logo Falkor">
+            </div>
+
+            <a href="/frontend/index.html" class="voltar">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Voltar ao início
+            </a>
+            
+        </nav>
+
+        
+
+    </header>
+
+
+    <main class="painel">
+
+        <!-- BARRA LATERAL -->
+
+        <aside class="sidebar">
+
+            <div class="perfil-resumo">
+
+                <div class="avatar">
+                    <span class="material-symbols-outlined">person</span>
+                </div>
+
+                <div class="perfil-info">
+                    <h3>Minha conta</h3>
+                    <p>Gerencie seus anúncios</p>
+                </div>
+
+            </div>
+
+
+            <div class="linha"></div>
+
+
+            <nav class="menu">
+
+                <p class="menu-titulo">GERENCIAMENTO</p>
+
+                <button class="menu-item ativo" data-section="meus-anuncios">
+
+                    <span class="material-symbols-outlined">directions_car</span>
+                    <span>Meus anúncios</span>
+
+                </button>
+
+
+                <button class="menu-item" data-section="editar-anuncio">
+
+                    <span class="material-symbols-outlined">edit</span>
+                    <span>Editar anúncio</span>
+
+                </button>
+
+
+                <button class="menu-item" data-section="excluir-anuncio">
+
+                    <span class="material-symbols-outlined">delete</span>
+                    <span>Excluir anúncio</span>
+
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-footer">
+                <div>
+                    <img id="logo-falkor-user" src="../../assets/img/logo falkor.svg" alt="Foto Falkor">
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <section class="conteudo">
+
+
+            <!-- MEUS ANÚNCIOS -->
+
+            <div class="secao ativa" id="meus-anuncios">
+
+                <div class="secao-cabecalho">
+                    <div>
+                        <span class="subtitulo">GERENCIAMENTO</span>
+                        <h1>Meus anúncios</h1>
+                        <p>Acompanhe e gerencie seus veículos anunciados.</p>
+                    </div>
+
+                    <a
+                        href="/frontend/src/pages/adicionarAnuncio/adicionarAnuncio.html"
+                        class="botao-adicionar-anuncio"
+                        title="Adicionar anúncio"
+                    >
+                        <span class="material-symbols-outlined icone-carro">
+                            directions_car
+                        </span>
+
+                        <span class="sinal-mais">+</span>
+                    </a>
+                </div>
+
+                <div class="area-conteudo" id="container-meus-anuncios">
+                    <!-- Sua listagem de anúncios ficará aqui -->
+                </div>
+
+            </div>
+
+
+            <!-- EDITAR ANÚNCIO -->
+
+            <div class="secao" id="editar-anuncio">
+
+                <div class="secao-cabecalho">
+                    <div>
+                        <span class="subtitulo">GERENCIAMENTO</span>
+                        <h1>Seção editar</h1>
+                        <p>Edite as informações dos seus anúncios.</p>
+                    </div>
+
+                    <span class="material-symbols-outlined icone-cabecalho">
+                        edit
+                    </span>
+                </div>
+
+                <div class="area-conteudo" id="container-editar-anuncio">
+                    <!-- Sua lógica de edição ficará aqui -->
+                </div>
+
+            </div>
+
+
+            <!-- EXCLUIR ANÚNCIO -->
+
+            <div class="secao" id="excluir-anuncio">
+
+                <div class="secao-cabecalho">
+                    <div>
+                        <span class="subtitulo">GERENCIAMENTO</span>
+                        <h1>Seção excluir</h1>
+                        <p>Gerencie a exclusão dos seus anúncios.</p>
+                    </div>
+
+                    <span class="material-symbols-outlined icone-cabecalho">
+                        delete
+                    </span>
+                </div>
+
+                <div class="area-conteudo" id="container-excluir-anuncio">
+                    <!-- Sua lógica de exclusão ficará aqui -->
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
     
+    <script src="../../../dist/pages/paginaUsuario/usuario.js"></script>
+
 </body>
 </html>

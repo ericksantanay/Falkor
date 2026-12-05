@@ -75,6 +75,8 @@ LISTAR FAVORITOS(INDIVIDUAL!) ✔
 
 
 
+
+
 # PARTE DE SEGURANÇA
 
 PROTEJER O SITE DE ATAQUE SLQINJECTION NO CASO NO MEU BUSCADOR QUE EU VOU TER NA PARTE DE CADASTRO DAS POSTAGENS ETC, 
@@ -102,10 +104,6 @@ Tentativas de login	Aplicar limites de requisições para dificultar ataques aut
 
 APLICAR UM ROLE PARA OS USUARIOS, COM ISSO SERIA MAIS UMA CAMADA PARA QUE OS USUARIOS NAO ENTREM COM AS URLS EXPOSTAS
 
-<!-- API DO IBGE -->
-
-Fazer o backend de anuncios aprovados e anuncios reprovados 
-
 
 
 
@@ -127,13 +125,8 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 
 # ######################################################
-                        Amanha
+                        Hoje
 # ######################################################
-#===
-O REFRESH TOKEN DOS USUARIOS SERA MEIO DIFERENTE, PORQUE TEM PAGINAS QUE O USUARIO NAO VAI PRECISAR ESTAR LOGADO
-#===
-
-2. Fazer o refresh token dos usuarios! 
 3. Perfil do usuario para ele ver os anuncios que ele postou e poder deletar ou editar.
 4. Listar os anuncios individuais dos usuarios.
 
@@ -159,14 +152,9 @@ O REFRESH TOKEN DOS USUARIOS SERA MEIO DIFERENTE, PORQUE TEM PAGINAS QUE O USUAR
 
 3. # POR O ICONE DE MENSAGEM! E COMEÇAR A FAZER O SISTEMA DE MENSAGEM, NO CASO O COMEÇO DO FRONTEND E DEPOIS O BACKEND
 
-4. # FAZER O PAINEL DE ADMINISTRADOR
-
 5. # FAZER O PAINEL DO USUARIO
 <!-- CARDS DOS ANUNCIOS -->   
 
-## POR O ATUALIZADO QUANDO EU APROVAR UM ANUNCIO PARA ELE APARECER AUTOMATICAMENTE QUANDO EU APROVAR✔
-
-CONSERTAR O ERRO QUE ESTA DANDO AO CARREGAR O ANUNCIOS PENDENTES PARA O ADMIN x
 
 
 

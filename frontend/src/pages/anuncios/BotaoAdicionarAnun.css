@@ -21,32 +21,3 @@
     padding: 5px 20px;
     border-radius: 30px;
 }
-
-#anunciar-veiculo {
-    text-decoration: none;
-    padding: 8px 27px;
-    background: var(--preto);
-    border-radius: 20px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    transition: .3s ease-in-out;
-}
-
-#anunciar-veiculo:hover {
-    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.658);
-}
-
-/* BOTÃO */
-#anunciar-veiculo > span, #anunciar-veiculo > p {
-    color: var(--branco);
-}
-
-#anunciar-veiculo > span {
-    font-size: 22px;
-}
-
-#anunciar-veiculo > p {
-    font-size: 17px;
-}
