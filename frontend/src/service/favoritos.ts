@@ -113,7 +113,7 @@ export async function anunciosFavoritados() {
                         </div>
 
                         <div class="container-preco">
-                            <h2 class="preco">${valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL'})}</h2>
+                            <h2 class="preco">${item.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL'})}</h2>
                         </div>
 
                         <div class="container-chamada-para-conversa">
