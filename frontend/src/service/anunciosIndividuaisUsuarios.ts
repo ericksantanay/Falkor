@@ -22,6 +22,10 @@ async function carregarAnunciosIndividuais() {
             return window.location.replace("/frontend/src/pages/login/login.html");
         };
 
+        if (res.status === 500) {
+            throw new Error("Erro ao carregar anuncios");
+        };
+
         const anuncios = await res.json();
 
         console.log(anuncios);

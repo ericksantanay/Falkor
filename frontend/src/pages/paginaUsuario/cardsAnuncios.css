@@ -137,7 +137,10 @@
 
 /* PREÇO */
 .container-preco {
+    padding-bottom: 10px;
+    padding-top: 10px;
     margin-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
 }
 
 .preco {
@@ -146,30 +149,30 @@
     font-weight: 700;
 }
 
-/* BOTÃO CONVERSAR */
-.botao-conversar {
-    padding: 12px;
+/* BOTÃO EXCLUIR */
+.container-delete-de-anuncio {
+    padding-top: 5px;
+    text-align: center;
+}
+
+.container-delete-de-anuncio > button {
+    text-align: center;
     width: 100%;
+    padding: 6px;
+    border-radius: 5px;
+    border: none;
+    font-weight: 500;
     cursor: pointer;
     background-color: var(--vermelho);
-    border: none;
-    border-radius: 10px;
     color: var(--branco);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    font-size: 16px;
     transition: .3s ease-in-out;
 }
 
-.botao-conversar:hover {
-    background-color: #a50303;
+.container-delete-de-anuncio > button:hover {
+    background-color: #ac131e;
+    color: #e1dfdf;
 }
 
-.botao-conversar > span {
-    font-size: 20px;
-}
 
 /* VERSÃO MOBILE */
 @media screen and (max-width: 992px) {
