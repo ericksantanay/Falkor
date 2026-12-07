@@ -1,0 +1,4 @@
+
+function editarAnuncio(id: string) {
+
+};
