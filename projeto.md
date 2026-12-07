@@ -127,8 +127,7 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 # ######################################################
                         Hoje
 # ######################################################
-3. Perfil do usuario para ele ver os anuncios que ele postou e poder deletar ou editar.
-4. Usuario deletar o seu propio anuncio!
+1. Usuario editar o seu propio anuncio
 
 
 
