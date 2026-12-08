@@ -38,7 +38,7 @@ Eu tambem tenho que por a parte do update para o admin reprovar! ✔
 
 # 
 .Usuario ver o anuncio
-bom agora no momento tou fazendo a parte do prisma para dar continuação, ai para eu nao cometer o erro que eu cometi em um projeto passado que depois me deu problema eu ja vou aplicar tudo certinho desde de agora!, primeiro sobre a postagem, os usuarios podem favoritar algum anuncio e com isso eu vou ter que fazer mutio relacionamentos de dados, eu nao é so o favorito tem a parte de chat ao vivo, no caso eu vou fazer o seguinte o usuario gostou do carro de tal anuncio ele clica no anuncio, ai tera os dados do carro etc embaixo tera um botao de conversar ai o usuario que quer comprar pega e manda mensagem para o vendedor de anuncio, mas essa parte nao vai contecer agora eu so nao posso esquecer dela quando eu for usar
+bom agora no momento tou fazendo a parte do prisma para dar continuação, ai para eu nao cometer o erro que eu cometi em um projeto passado que depois me deu problema eu ja vou aplicar tudo certinho desde de agora!, primeiro sobre a postagem, os usuarios podem favoritar algum anuncio e com isso eu vou ter que fazer mutio relacionamentos de dados, eu nao é so o favorito tem a parte de chat ao vivo, no caso eu vou fazer o seguinte o usuario gostou do carro de tal anuncio ele clica no anuncio, ai tera os dados do carro etc embaixo tera um botao de conversar ai o usuario que quer comprar pega e manda mensagem para o vendedor de anuncio, mas essa parte nao vai contecer agora eu so nao posso esquecer dela quando eu for usar ✔
 
 # 6
 .LISTAR AS POSTAGEM PARA A PESSOA QUE CRIOU A POSTAGEM ✔
@@ -108,14 +108,6 @@ APLICAR UM ROLE PARA OS USUARIOS, COM ISSO SERIA MAIS UMA CAMADA PARA QUE OS USU
 
 
 
-No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postagem e ver como que faz 
-(Eu nao fiz isso ainda!)
-// ===================================================
-// VALIDAÇÕES DE ANO (FABRICAÇÃO E MODELO)
-// =================================================== 
-
-
-
 
 
 
@@ -127,7 +119,7 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 # ######################################################
                         Hoje
 # ######################################################
-1. Usuario editar o seu propio anuncio
+1. COMEÇAR O SISTEMA DE MENSAGEM!
 
 
 
@@ -143,16 +135,6 @@ No atualizarAnuncio eu tenho que por parecido na postagem é so entrar na postag
 
 
 
-
-<!-- HOJE -->
-1. # POR UM HTML COM ICONE DE SEM IMAGEM E O NOME DO USUARIO E O ENTRAR RECEBE DISPLAY NONE ISSO IRA ACONTECER QUANDO O USUARIO FIZER LOGIN =
-
-2. # FAZER A BARRA DE PESQUISA ✔
-
-3. # POR O ICONE DE MENSAGEM! E COMEÇAR A FAZER O SISTEMA DE MENSAGEM, NO CASO O COMEÇO DO FRONTEND E DEPOIS O BACKEND
-
-5. # FAZER O PAINEL DO USUARIO
-<!-- CARDS DOS ANUNCIOS -->   
 
 
 
