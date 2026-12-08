@@ -159,6 +159,13 @@ export async function atualizarAnuncioController(req: RequestUserId, res: Respon
             };
         };
 
+        if (dados.placaFinal !== undefined && dados.placaFinal.length !== 1) {
+            return res.status(400).json({
+                codigo: "PLACA_FINAL_INVALIDA",
+                mensagem: "Digite apenas um caractere que seja o final da sua placa."
+            });
+        };
+
         // VALIDAÇÃO DOS ANOS, QUANDO AMBOS FORAM ENVIADOS
         if (dados.anoFabricacao !== undefined && dados.anoModelo !== undefined && dados.anoModelo < dados.anoFabricacao) {
             return res.status(400).json({

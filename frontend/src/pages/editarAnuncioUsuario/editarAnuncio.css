@@ -1,0 +1,179 @@
+
+html, body {
+    background-color: var(--cor-login);
+}
+
+/* SEÇÃO EDITAR ANÚNCIOS */
+#secao-editar-anuncios {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+/* FORMULÁRIO */
+#formulario-editar-anuncios {
+    width: 100%;
+    max-width: 650px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    border: 1px solid var(--cinza-traçado);
+    border-radius: 8px;
+}
+
+/* CABEÇALHO */
+.cabecalho-edicao {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.cabecalho-edicao h1 {
+    color: var(--branco);
+    font-size: 25px;
+}
+
+.cabecalho-edicao p {
+    color: var(--cinza-traçado);
+    font-size: 14px;
+}
+
+/* IDENTIFICAÇÃO DO ANÚNCIO */
+.identificacao-anuncio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--cinza-traçado);
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.identificacao-anuncio span {
+    color: var(--cinza-traçado);
+}
+
+.identificacao-anuncio strong {
+    color: var(--branco);
+    overflow-wrap: anywhere;
+}
+
+/* CONTAINER DOS INPUTS */
+.container-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+/* SEPARAÇÃO DOS INPUTS */
+.separacao-dos-inputs {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.separacao-dos-inputs > label {
+    font-size: 13px;
+    color: var(--branco);
+    margin-bottom: 12px;
+}
+
+/* INPUTS E SELECTS */
+.separacao-dos-inputs > input,
+#estado,
+#quilometragem,
+#tipo-do-veiculo {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid var(--cinza-traçado);
+    width: 100%;
+    outline: none;
+    background-color: var(--cor-login);
+    color: var(--branco);
+}
+
+.separacao-dos-inputs > input:focus,
+#estado:focus,
+#quilometragem:focus,
+#tipo-do-veiculo:focus {
+    outline: 1px solid var(--vermelho);
+    outline-offset: 0;
+    border-color: var(--vermelho);
+}
+
+/* TIRANDO AS SETAS DOS INPUTS NUMBER */
+.input-number::-webkit-outer-spin-button,
+.input-number::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* BOTÕES */
+#botoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#botoes > a,
+#botoes > button {
+    border-radius: 3px;
+    color: var(--branco);
+    font-weight: 500;
+    padding: 9px 20px;
+    font-size: 15px;
+    transition: .3s ease-in-out;
+}
+
+#botoes > a {
+    text-decoration: none;
+    background-color: var(--vermelho);
+}
+
+#botoes > a:hover {
+    box-shadow: 1px 1px 10px var(--vermelho);
+}
+
+#botoes > button {
+    background-color: rgb(10, 193, 10);
+    border: none;
+    cursor: pointer;
+}
+
+#botoes > button:hover {
+    box-shadow: 1px 1px 10px rgb(10, 193, 10);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 550px) {
+
+    #formulario-editar-anuncios {
+        padding: 18px;
+    }
+
+    .container-inputs {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    #botoes > a,
+    #botoes > button {
+        padding: 9px 13px;
+        font-size: 14px;
+    }
+}

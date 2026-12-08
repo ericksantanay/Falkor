@@ -4,6 +4,13 @@ const saidaDosAnuncios = document.getElementById("container-editar-anuncio") as 
 
 const mensagemSemAnuncioParaEditar = document.getElementById("mensagem-sem-anuncio-para-editar")
 
+function redirecionarParaEdicao(id: string) {
+   window.location.href = `/frontend/src/pages/editarAnuncioUsuario/editarAnuncio.html?id=${id}`;
+}
+
+(window as any).redirecionarParaEdicao = redirecionarParaEdicao;
+
+
 export async function carregarAnunciosEditaveis() {
 
     if (!mensagemSemAnuncioParaEditar) {

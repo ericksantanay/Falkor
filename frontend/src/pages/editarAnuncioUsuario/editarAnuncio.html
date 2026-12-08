@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Anuncios</title>
+    <link rel="stylesheet" href="import.css">
+</head>
+<body>
+
+    
+<main>
+    <!-- SEÇÃO EDITAR ANÚNCIO -->
+    <section id="secao-editar-anuncios">
+
+        <form id="formulario-editar-anuncios">
+
+            <div class="cabecalho-edicao">
+                <h1>Editar anúncio</h1>
+                <p>Altere as informações do seu veículo</p>
+
+                <div class="identificacao-anuncio">
+                    <span>ID do anúncio:</span>
+                    <strong id="id-anuncio">Carregando...</strong>
+                </div>
+            </div>
+
+            <!-- INPUTS -->
+            <div class="container-inputs">
+
+                <div class="separacao-dos-inputs">
+                    <label for="tipo-do-veiculo">Tipo do Veículo</label>
+
+                    <select name="tipo-do-veiculo" id="tipo-do-veiculo" required>
+                        <option value="selecione" selected disabled>Selecione</option>
+                        <option value="carro">Carro</option>
+                        <option value="moto">Moto</option>
+                        <option value="motoneta">Motoneta</option>
+                        <option value="caminhao">Caminhão</option>
+                        <option value="caminhonete">Caminhonete</option>
+                        <option value="furgao">Van</option>
+                        <option value="onibus">Ônibus</option>
+                        <option value="microonibus">Micro-ônibus</option>
+                        <option value="bicicleta">Bicicleta</option>
+                        <option value="patinete">Patinete Elétrico</option>
+                    </select>
+                </div>
+
+                <div class="separacao-dos-inputs">
+                    <label for="modelo">Modelo</label>
+                    <input type="text" name="modelo" id="modelo" required>
+                </div>
+
+            </div>
+
+            <div class="container-inputs">
+
+                <div class="separacao-dos-inputs">
+                    <label for="combustivel">Combustível</label>
+                    <input type="text" name="combustivel" id="combustivel" required>
+                </div>
+
+                <div class="separacao-dos-inputs">
+                    <label for="cambio">Câmbio</label>
+                    <input type="text" name="cambio" id="cambio">
+                </div>
+
+            </div>
+
+            <div class="container-inputs">
+
+                <div class="separacao-dos-inputs">
+                    <label for="cor">Cor</label>
+                    <input type="text" name="cor" id="cor">
+                </div>
+
+                <div class="separacao-dos-inputs">
+                    <label for="estado">Estado</label>
+
+                    <select name="estado" id="estado" required>
+                        <option value="" disabled selected>Estados</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="container-inputs">
+
+                <div class="separacao-dos-inputs">
+                    <label for="placaFinal">Número final da placa</label>
+                    <input type="text" name="placaFinal" id="placaFinal" required>
+                </div>
+
+                <div class="separacao-dos-inputs">
+                    <label for="valor">Valor</label>
+                    <input
+                        type="text"
+                        name="valor"
+                        id="valor"
+                        class="input-number"
+                        oninput="formatarMoeda(this)"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="container-inputs">
+
+                <div class="separacao-dos-inputs">
+                    <label for="anoFabricacao">Ano de Fabricação</label>
+                    <input
+                        type="number"
+                        name="anoFabricacao"
+                        id="anoFabricacao"
+                        class="input-number"
+                        onblur="validarAno(this)"
+                        required
+                    >
+                </div>
+
+                <div class="separacao-dos-inputs">
+                    <label for="anoModelo">Ano Modelo</label>
+                    <input
+                        type="number"
+                        name="anoModelo"
+                        id="anoModelo"
+                        class="input-number"
+                        onblur="validarAno(this)"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="container-inputs">
+
+                <div class="separacao-dos-inputs">
+                    <label for="quilometragem">Quilometragem</label>
+                    <input
+                        type="text"
+                        name="quilometragem"
+                        id="quilometragem"
+                        class="input-number"
+                        oninput="formatarKM(this)"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div id="botoes">
+
+                <a href="/frontend/src/pages/paginaUsuario/usuario.html">
+                    Voltar
+                </a>
+
+                <button type="submit">
+                    Salvar alterações
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+</main>
+
+    <script type="module" src="../../../dist/service/verificarUsuario.js"></script>
+    <script type="module" src="../../../dist/service/editaraAnuncio.js"></script>
+    
+</body>
+</html>

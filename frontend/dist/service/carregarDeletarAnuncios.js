@@ -2,6 +2,10 @@ import { apiFetch } from "./refresh.js";
 const mensagemAnuncioDelete = document.getElementById('mensagem-anuncios-delete');
 const saidaDosCards = document.getElementById("container-excluir-anuncio");
 export async function carregarAnunciosDelete() {
+    if (!mensagemAnuncioDelete) {
+        return;
+    }
+    ;
     saidaDosCards.innerHTML = "";
     try {
         const res = await apiFetch(`/listagemAnunciosIndividual`, {
