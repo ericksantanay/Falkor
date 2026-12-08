@@ -113,7 +113,7 @@ export async function carregarAnunciosEditaveis() {
                         </div>
 
                         <div class="container-edite-de-anuncio">
-                            <button onclick="editarAnuncio('${item.id}')">Editar</button>
+                            <button onclick="redirecionarParaEdicao('${item.id}')">Editar</button>
                         </div>
 
                     </div>

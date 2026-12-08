@@ -21,6 +21,35 @@ const anoModelo = document.getElementById("anoModelo") as HTMLInputElement;
 const idAnuncio = document.getElementById("id-anuncio") as HTMLElement;
 
 
+async function carregarEstados(): Promise<void> {
+
+    try {
+
+        const res = await fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados");
+
+        if (!res.ok) {
+            throw new Error("Erro ao buscar estados.");
+        };
+
+        const estados = await res.json();
+
+        selectEstado.innerHTML = `<option value="">Selecione um estado</option>`;
+
+        estados.forEach((item: any) => {
+            selectEstado.innerHTML += `
+                <option value="${item.nome}">${item.nome}</option>
+            `;
+        });
+
+    } catch (error) {
+
+        console.error("Erro ao carregar estados:", error);
+        throw error;
+
+    };
+};
+
+
 // ======================================
 // INTERFACE DO ANÚNCIO
 // ======================================
@@ -123,6 +152,8 @@ async function carregarDadosAnuncio() {
     };
 
     try {
+
+        await carregarEstados();
 
         const res = await apiFetch("/listagemAnunciosIndividual", {
             method: "GET",
@@ -232,7 +263,7 @@ formulario.addEventListener("submit", async (carregarForm) => {
 
         alert("Anúncio atualizado com sucesso!");
 
-        window.location.href = "/frontend/src/pages/perfilUsuario/perfilUsuario.html";
+        window.location.href = "/frontend/src/pages/paginaUsuario/usuario.html";
 
     } catch (error) {
 
