@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
+import { configurarChatSocket } from "./socket/chat.socket";
 
 // ======================================
 // EXPRESS E SERVIDOR HTTP
@@ -99,13 +100,8 @@ const io = new Server(servidor, {
     }
 });
 
-io.on("connection", (socket) => {
-    console.log("Usuário conectado ao Socket.IO:", socket.id);
-
-    socket.on("disconnect", () => {
-        console.log("Usuário desconectado:", socket.id);
-    });
-});
+// Configura a autenticação e os eventos do chat
+configurarChatSocket(io);
 
 // ======================================
 // INICIAR SERVIDOR
