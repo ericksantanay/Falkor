@@ -8,54 +8,62 @@ datasource db {
 }
 
 model usuarios {
-  id      String  @id @default(auto()) @map("_id") @db.ObjectId
-  nome    String
-  email   String @unique
-  senha   String
-  role    String
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  nome  String
+  email String @unique
+  senha String
+  role  String
 
-  anuncios   anuncioDosVeiculos[]
-  favorito  favoritarAnuncio[]
-  refreshTokens refreshTokenSession[]
+  anuncios       anuncioDosVeiculos[]
+  favorito       favoritarAnuncio[]
+  refreshTokens  refreshTokenSession[]
+
+  // Relacionamentos do chat
+  conversasComoComprador conversa[] @relation("CompradorConversa")
+  conversasComoVendedor  conversa[] @relation("VendedorConversa")
+  mensagensEnviadas      mensagem[] @relation("RemetenteMensagem")
 }
 
 model anuncioDosVeiculos {
-  id                String  @id @default(auto()) @map("_id") @db.ObjectId
-  imagem            String
-  tipoDoVeiculo     String
-  modelo            String
-  combustivel       String
-  cambio            String
-  cor               String
-  estado            String
-  status            String
-  placaFinal        String
-  valor             Int
-  anoFabricacao     Int
-  anoModelo         Int
-  quilometragem     Int
+  id            String @id @default(auto()) @map("_id") @db.ObjectId
+  imagem        String
+  tipoDoVeiculo String
+  modelo        String
+  combustivel   String
+  cambio         String
+  cor            String
+  estado         String
+  status         String
+  placaFinal     String
+  valor          Int
+  anoFabricacao  Int
+  anoModelo      Int
+  quilometragem  Int
 
-  userId            String @db.ObjectId
-  usuario           usuarios @relation(fields: [userId], references: [id])
-  favorito          favoritarAnuncio[]
+  userId  String  @db.ObjectId
+  usuario usuarios @relation(fields: [userId], references: [id])
+
+  favorito  favoritarAnuncio[]
+  conversas conversa[]
 }
 
 model favoritarAnuncio {
-  id                String  @id @default(auto()) @map("_id") @db.ObjectId
+  id String @id @default(auto()) @map("_id") @db.ObjectId
 
-  userId            String @db.ObjectId
-  usuario           usuarios @relation(fields: [userId], references: [id])
+  userId  String   @db.ObjectId
+  usuario usuarios @relation(fields: [userId], references: [id])
 
-  anuncioId         String @db.ObjectId
-  anuncio           anuncioDosVeiculos @relation(fields: [anuncioId], references: [id])
+  anuncioId String              @db.ObjectId
+  anuncio   anuncioDosVeiculos  @relation(fields: [anuncioId], references: [id])
 
   @@unique([userId, anuncioId])
 }
 
 model refreshTokenSession {
-  id            String   @id @default(auto()) @map("_id") @db.ObjectId
-  userId        String   @db.ObjectId
-  usuario       usuarios @relation(fields: [userId], references: [id])
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  userId  String   @db.ObjectId
+  usuario usuarios @relation(fields: [userId], references: [id])
 
   familyId      String
   jti           String   @unique
@@ -65,8 +73,59 @@ model refreshTokenSession {
   revokedAt     DateTime?
   replacedByJti String?
 
-  createdAt     DateTime @default(now())
+  createdAt DateTime @default(now())
 
   @@index([userId])
   @@index([familyId])
+}
+
+model conversa {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  // Comprador
+  compradorId String   @db.ObjectId
+  comprador   usuarios @relation("CompradorConversa", fields: [compradorId], references: [id])
+
+  // Vendedor
+  vendedorId String   @db.ObjectId
+  vendedor   usuarios @relation("VendedorConversa", fields: [vendedorId], references: [id])
+
+  // Anúncio relacionado
+  anuncioId String             @db.ObjectId
+  anuncio   anuncioDosVeiculos @relation(fields: [anuncioId], references: [id])
+
+  // Mensagens dessa conversa
+  mensagens mensagem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Impede duas conversas para o mesmo comprador e anúncio
+  @@unique([anuncioId, compradorId])
+
+  @@index([compradorId])
+  @@index([vendedorId])
+  @@index([anuncioId])
+}
+
+
+
+model mensagem {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  // Conversa à qual a mensagem pertence
+  conversaId String   @db.ObjectId
+  conversa   conversa @relation(fields: [conversaId], references: [id])
+
+  // Usuário que enviou a mensagem
+  remetenteId String   @db.ObjectId
+  remetente   usuarios @relation("RemetenteMensagem", fields: [remetenteId], references: [id])
+
+  conteudo String
+
+  lida      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([conversaId])
+  @@index([remetenteId])
 }

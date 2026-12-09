@@ -1,10 +1,21 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import { createServer } from "node:http";
+import { Server } from "socket.io";
+
+// ======================================
+// EXPRESS E SERVIDOR HTTP
+// ======================================
 
 const app = express();
+const servidor = createServer(app);
 
-// Importações das rotas
+// ======================================
+// IMPORTAÇÕES DAS ROTAS
+// ======================================
+
 import cadastrousuario from "./router/cadastro.routes";
 import login from "./router/login.routes";
 import anuncioDoVeiculo from "./router/postagem.routes";
@@ -23,26 +34,40 @@ import anunciosListagem from "./router/listagemAprovadoReprovados.routes";
 import refresh from "./router/refreshToken.routes";
 import favoritarAnuncio from "./router/favoritarAnuncio.routes";
 import listarFavoritos from "./router/carregarFavoritos.routes";
+import conversa from "./router/chat.routes";
 
-// Dotoenv
-import "dotenv/config";
+// ======================================
+// MIDDLEWARES
+// ======================================
 
-// ######################################
-app.use(express.json()); // Ler JSON do req.body
-app.use(express.urlencoded({extended: true})); // Aqui ele esta lendo formularios
-app.use(cookieParser()); // Configura o middleware para ler cookies (req.cookies)
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
-// Cors
+// ======================================
+// CORS
+// ======================================
+
+const origensPermitidas = [
+    "http://127.0.0.1:5500",
+    process.env.FRONTEND_URL
+].filter((origem): origem is string => Boolean(origem));
+
 app.use(cors({
-  origin: "http://127.0.0.1:5500", 
-  credentials: true               
-})); 
+    origin: origensPermitidas,
+    credentials: true
+}));
 
-// PASSANDO A PASTA UPLOAD
+// ======================================
+// ARQUIVOS UPLOAD
+// ======================================
+
 app.use("/upload", express.static("upload"));
 
-// ######################################
-// conectando as rotas no servidor
+// ======================================
+// ROTAS
+// ======================================
+
 app.use(cadastrousuario);
 app.use(login);
 app.use(refresh);
@@ -61,9 +86,33 @@ app.use(mostrarConta);
 app.use(anunciosListagem);
 app.use(favoritarAnuncio);
 app.use(listarFavoritos);
+app.use(conversa);
 
-const porta = 3000;
+// ======================================
+// SOCKET.IO
+// ======================================
 
-app.listen(3000, () => {
-    console.log(`Servidor rodando na prota ${porta}`)
+const io = new Server(servidor, {
+    cors: {
+        origin: origensPermitidas,
+        credentials: true
+    }
+});
+
+io.on("connection", (socket) => {
+    console.log("Usuário conectado ao Socket.IO:", socket.id);
+
+    socket.on("disconnect", () => {
+        console.log("Usuário desconectado:", socket.id);
+    });
+});
+
+// ======================================
+// INICIAR SERVIDOR
+// ======================================
+
+const porta = Number(process.env.PORT) || 3000;
+
+servidor.listen(porta, () => {
+    console.log(`Servidor rodando na porta ${porta}`);
 });
