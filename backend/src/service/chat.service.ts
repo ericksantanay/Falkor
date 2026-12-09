@@ -94,7 +94,18 @@ export async function listarConversasService(userId: string) {
         }
     });
 
-    return conversas;
+    return conversas.map((conversa) => {
+
+        const contato = conversa.compradorId === userId
+            ? conversa.vendedor
+            : conversa.comprador;
+
+        return {
+            ...conversa,
+            contato
+        };
+
+    });
 }
 
 

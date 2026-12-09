@@ -1,5 +1,6 @@
 import jwt, { JwtPayload } from "jsonwebtoken";
 import { Server } from "socket.io";
+import prisma from "../lib/pisma";
 
 interface TokenPayload extends JwtPayload {
     id?: string;
@@ -7,7 +8,7 @@ interface TokenPayload extends JwtPayload {
 
 export function configurarChatSocket(io: Server) {
 
-    // Autenticação da conexão Socket.IO
+    // AUTENTICAÇÃO DA CONEXÃO SOCKET.IO
     io.use((socket, next) => {
 
         try {
@@ -18,16 +19,14 @@ export function configurarChatSocket(io: Server) {
                 return next(new Error("ACESSO_NEGADO"));
             }
 
-            // Procurar o cookie acess_Token
             const cookieToken = cookieHeader
                 .split(";")
                 .map(cookie => cookie.trim())
                 .find(cookie => cookie.startsWith("acess_Token="));
 
-
             if (!cookieToken) {
                 return next(new Error("TOKEN_NAO_FORNECIDO"));
-            };
+            }
 
             const token = decodeURIComponent(
                 cookieToken.substring("acess_Token=".length)
@@ -39,14 +38,12 @@ export function configurarChatSocket(io: Server) {
                 return next(new Error("JWT_SECRET_NAO_CONFIGURADO"));
             }
 
-            // Validar JWT
             const payload = jwt.verify(token, secret) as TokenPayload;
 
             if (typeof payload.id !== "string") {
                 return next(new Error("TOKEN_INVALIDO"));
             }
 
-            // Guardar o ID do usuário na conexão
             socket.data.userId = payload.id;
 
             next();
@@ -55,14 +52,119 @@ export function configurarChatSocket(io: Server) {
 
             return next(new Error("TOKEN_INVALIDO_OU_EXPIRADO"));
 
-        };
+        }
 
     });
 
-    // Conexão autorizada
+    // CONEXÃO AUTORIZADA
     io.on("connection", (socket) => {
 
         console.log("Usuário conectado ao chat:", socket.data.userId);
+
+        // ENTRAR EM UMA CONVERSA
+        socket.on("entrarConversa", async (conversaId: string) => {
+
+            try {
+
+                const userId = socket.data.userId;
+
+                if (typeof conversaId !== "string" || !conversaId.trim()) {
+                    return socket.emit("erroChat", {
+                        codigo: "ID_DA_CONVERSA_INVALIDO"
+                    });
+                }
+
+                // VERIFICAR SE O USUÁRIO PARTICIPA DA CONVERSA
+                const conversa = await prisma.conversa.findFirst({
+                    where: {
+                        id: conversaId,
+                        OR: [
+                            { compradorId: userId },
+                            { vendedorId: userId }
+                        ]
+                    }
+                });
+
+                if (!conversa) {
+                    return socket.emit("erroChat", {
+                        codigo: "VOCE_NAO_PARTICIPA_DESSA_CONVERSA"
+                    });
+                }
+
+                // SAIR DE OUTRA SALA DE CONVERSA, SE ESTIVER NELA
+                for (const sala of socket.rooms) {
+                    if (sala.startsWith("conversa:")) {
+                        await socket.leave(sala);
+                    }
+                }
+
+                // ENTRAR NA SALA AUTORIZADA
+                const nomeDaSala = `conversa:${conversaId}`;
+
+                await socket.join(nomeDaSala);
+
+                console.log(
+                    `Usuário ${userId} entrou na sala ${nomeDaSala}`
+                );
+
+                socket.emit("entrouConversa", {
+                    conversaId
+                });
+
+            } catch (error) {
+
+                console.error("Erro ao entrar na conversa:", error);
+
+                socket.emit("erroChat", {
+                    codigo: "ERRO_AO_ENTRAR_NA_CONVERSA"
+                });
+
+            }
+
+        });
+        // ==
+        io.on("connection", (socket) => {
+
+            console.log("Usuário conectado ao chat:", socket.data.userId);
+
+            // 1. ENTRAR EM UMA CONVERSA
+            socket.on("entrarConversa", async (conversaId: string) => {
+                // Seu código atual de entrar na conversa permanece aqui.
+            });
+
+            // 2. ENVIAR MENSAGEM
+            socket.on("enviarMensagem", async (dados: {
+                conversaId: string;
+                conteudo: string;
+            }) => {
+                // COLE AQUI TODO O CÓDIGO DE ENVIO QUE TE PASSEI.
+            });
+
+            // 3. SAIR DE UMA CONVERSA
+            socket.on("sairConversa", async (conversaId: string) => {
+
+                if (typeof conversaId !== "string") return;
+
+                await socket.leave(`conversa:${conversaId}`);
+
+            });
+
+            // 4. DESCONECTAR
+            socket.on("disconnect", () => {
+                console.log("Usuário desconectado:", socket.data.userId);
+            });
+
+        });
+
+        
+        // SAIR DE UMA CONVERSA
+        socket.on("sairConversa", async (conversaId: string) => {
+
+            if (typeof conversaId !== "string") return;
+
+            await socket.leave(`conversa:${conversaId}`);
+
+        });
 
         socket.on("disconnect", () => {
             console.log("Usuário desconectado:", socket.data.userId);

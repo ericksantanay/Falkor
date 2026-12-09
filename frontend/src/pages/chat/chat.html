@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensagens</title>
+    <link rel="stylesheet" href="import.css">
+     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body>
+
+    <main class="chat-container">
+
+        <!-- LATERAL DE CONVERSAS -->
+
+        <aside class="conversas-sidebar">
+
+            <div class="conversas-header">
+                <div>
+                    <h1>Mensagens</h1>
+                    <p>Suas conversas no Falkor</p>
+                </div>
+
+                <span class="material-symbols-outlined">
+                    forum
+                </span>
+            </div>
+
+            <div class="pesquisa-conversas">
+                <span class="material-symbols-outlined">
+                    search
+                </span>
+
+                <input
+                    type="text"
+                    id="pesquisar-conversa"
+                    placeholder="Pesquisar conversa..."
+                >
+            </div>
+
+            <div class="lista-conversas" id="lista-conversas">
+
+                <!-- AS CONVERSAS SERÃO INSERIDAS PELO TYPESCRIPT -->
+
+                <div class="conversas-vazio">
+                    <span class="material-symbols-outlined">
+                        forum
+                    </span>
+
+                    <h3>Nenhuma conversa</h3>
+
+                    <p>Quando alguém conversar com você, as mensagens aparecerão aqui.</p>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ÁREA DAS MENSAGENS -->
+
+        <section class="area-mensagens" id="area-mensagens">
+
+            <div class="chat-inicial" id="chat-inicial">
+
+                <div class="icone-chat">
+                    <span class="material-symbols-outlined">
+                        forum
+                    </span>
+                </div>
+
+                <h2>Bem-vindo ao chat Falkor!</h2>
+
+                <p>
+                    Selecione uma conversa ao lado para visualizar
+                    suas mensagens e continuar negociando.
+                </p>
+
+            </div>
+
+
+            <!-- CONVERSA SELECIONADA -->
+
+            <div class="conversa-aberta" id="conversa-aberta" hidden>
+
+                <header class="mensagem-header">
+
+                    <div class="contato-info">
+
+                        <div class="contato-avatar" id="contato-avatar">
+                            <span class="material-symbols-outlined">
+                                person
+                            </span>
+                        </div>
+
+                        <div>
+                            <h2 id="nome-contato">Nome do usuário</h2>
+                            <p id="status-contato">Conversa no Falkor</p>
+                        </div>
+
+                    </div>
+
+                    <div class="anuncio-conversa" id="anuncio-conversa">
+
+                        <img src="" alt="Imagem do anúncio" id="imagem-anuncio">
+
+                        <div>
+                            <span>Anúncio</span>
+                            <strong id="modelo-anuncio">Modelo do veículo</strong>
+                        </div>
+
+                    </div>
+
+                </header>
+
+
+                <!-- HISTÓRICO DE MENSAGENS -->
+
+                <div class="mensagens-container" id="mensagens-container">
+
+                    <!-- MENSAGENS SERÃO INSERIDAS PELO TYPESCRIPT -->
+
+                </div>
+
+
+                <!-- CAMPO DE ENVIO -->
+
+                <form class="formulario-mensagem" id="formulario-mensagem">
+
+                    <input
+                        type="text"
+                        id="input-mensagem"
+                        placeholder="Digite sua mensagem..."
+                        autocomplete="off"
+                    >
+
+                    <button type="submit" id="enviar-mensagem" aria-label="Enviar mensagem">
+
+                        <span class="material-symbols-outlined">
+                            send
+                        </span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Biblioteca Socket.IO -->
+    <script src="http://127.0.0.1:3000/socket.io/socket.io.js"></script>
+    <script type="module" src="../../../dist/pages/chat/chat.js"></script>
+    <script type="module" src="../../../dist/service/verificarUsuario.js"></script>
+
+    
+</body>
+</html>
