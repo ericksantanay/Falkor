@@ -119,8 +119,7 @@ APLICAR UM ROLE PARA OS USUARIOS, COM ISSO SERIA MAIS UMA CAMADA PARA QUE OS USU
 # ######################################################
                         Hoje
 # ######################################################
-1. COMEÇAR O SISTEMA DE MENSAGEM!
-
+Corrijir alguns erros de html ver se tem erro nas mensagens etc, por um icone de mensagem na pagina usuario!
 
 
 
