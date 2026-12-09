@@ -1,6 +1,9 @@
 import { apiFetch } from "../../service/refresh.js";
 import { socket } from "../../socket/chat.js";
 
+const parametros = new URLSearchParams(window.location.search);
+const conversaIdURL = parametros.get("conversaId");
+
 // ======================================
 // ELEMENTOS HTML
 // ======================================
@@ -10,6 +13,14 @@ const campoPesquisa = document.getElementById("pesquisar-conversa") as HTMLInput
 
 const chatInicial = document.getElementById("chat-inicial") as HTMLDivElement;
 const conversaAberta = document.getElementById("conversa-aberta") as HTMLDivElement;
+
+const nomeContato = document.getElementById("nome-contato") as HTMLHeadingElement;
+const imagemAnuncio = document.getElementById("imagem-anuncio") as HTMLImageElement;
+const modeloAnuncio = document.getElementById("modelo-anuncio") as HTMLElement;
+
+const mensagensContainer = document.getElementById("mensagens-container") as HTMLDivElement;
+const formularioMensagem = document.getElementById("formulario-mensagem") as HTMLFormElement;
+const inputMensagem = document.getElementById("input-mensagem") as HTMLInputElement;
 
 // ======================================
 // TIPAGENS
@@ -41,11 +52,23 @@ interface Conversa {
     contato: Participante;
 }
 
+interface Mensagem {
+    id: string;
+    conversaId: string;
+    conteudo: string;
+    remetenteId: string;
+    createdAt: string;
+    lida: boolean;
+}
+
 // ======================================
 // VARIÁVEIS
 // ======================================
 
 let conversasCarregadas: Conversa[] = [];
+let conversaAtual: Conversa | null = null;
+
+const mensagensExibidas = new Set<string>();
 
 // ======================================
 // CARREGAR CONVERSAS
@@ -78,6 +101,19 @@ async function carregarConversas(): Promise<void> {
         }
 
         renderizarConversas(conversasCarregadas);
+
+        // ABRIR CONVERSA INFORMADA NA URL
+        if (conversaIdURL) {
+
+            const conversaEncontrada = conversasCarregadas.find(
+                (conversa) => conversa.id === conversaIdURL
+            );
+
+            if (conversaEncontrada) {
+                abrirConversa(conversaEncontrada);
+            }
+
+        }
 
     } catch (error) {
 
@@ -158,7 +194,7 @@ function renderizarConversas(conversas: Conversa[]): void {
         card.appendChild(imagem);
         card.appendChild(informacoes);
 
-        // Selecionar conversa
+        // SELECIONAR E ABRIR CONVERSA
         card.addEventListener("click", () => {
 
             document.querySelectorAll(".card-conversa").forEach((elemento) => {
@@ -167,7 +203,7 @@ function renderizarConversas(conversas: Conversa[]): void {
 
             card.classList.add("conversa-ativa");
 
-            console.log("Conversa selecionada:", conversa.id);
+            abrirConversa(conversa);
 
         });
 
@@ -176,6 +212,126 @@ function renderizarConversas(conversas: Conversa[]): void {
     });
 
 }
+
+// ======================================
+// ABRIR CONVERSA
+// ======================================
+
+async function abrirConversa(conversa: Conversa): Promise<void> {
+
+    // SAIR DA CONVERSA ANTERIOR
+    if (conversaAtual && socket.connected) {
+        socket.emit("sairConversa", conversaAtual.id);
+    }
+
+    conversaAtual = conversa;
+
+    mensagensExibidas.clear();
+
+    chatInicial.hidden = true;
+    conversaAberta.hidden = false;
+
+    nomeContato.textContent = conversa.contato.nome;
+    modeloAnuncio.textContent = conversa.anuncio.modelo;
+
+    imagemAnuncio.src = conversa.anuncio.imagem.startsWith("http")
+        ? conversa.anuncio.imagem
+        : `http://127.0.0.1:3000/upload/${conversa.anuncio.imagem}`;
+
+    imagemAnuncio.alt = conversa.anuncio.modelo;
+
+    mensagensContainer.innerHTML = "<p>Carregando mensagens...</p>";
+
+    // ENTRAR NA SALA DA CONVERSA
+    if (socket.connected) {
+
+        socket.emit("entrarConversa", conversa.id);
+
+    }
+
+    // CARREGAR HISTÓRICO
+    try {
+
+        const res = await apiFetch(`/mensagens/${conversa.id}`, {
+            method: "GET",
+            credentials: "include"
+        });
+
+        const dados = await res.json();
+
+        if (!res.ok) {
+            throw new Error(dados.codigo || dados.mensagem || "ERRO_AO_CARREGAR_MENSAGENS");
+        }
+
+        // EVITAR MOSTRAR MENSAGENS DE UMA CONVERSA ANTERIOR
+        if (conversaAtual?.id !== conversa.id) return;
+
+        mensagensContainer.innerHTML = "";
+
+        dados.mensagens.forEach((mensagem: Mensagem) => {
+            renderizarMensagem(mensagem);
+        });
+
+    } catch (error) {
+
+        if (conversaAtual?.id !== conversa.id) return;
+
+        console.error("Erro ao carregar mensagens:", error);
+
+        mensagensContainer.innerHTML = "<p>Erro ao carregar mensagens.</p>";
+
+    }
+
+}
+
+// ======================================
+// RENDERIZAR MENSAGEM
+// ======================================
+
+function renderizarMensagem(mensagem: Mensagem): void {
+
+    // EVITAR MENSAGENS DUPLICADAS
+    if (mensagensExibidas.has(mensagem.id)) return;
+
+    mensagensExibidas.add(mensagem.id);
+
+    const elemento = document.createElement("div");
+
+    elemento.classList.add("mensagem-item");
+
+    elemento.textContent = mensagem.conteudo;
+
+    mensagensContainer.appendChild(elemento);
+
+    mensagensContainer.scrollTop = mensagensContainer.scrollHeight;
+
+}
+
+// ======================================
+// ENVIAR MENSAGEM
+// ======================================
+
+formularioMensagem.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const conteudo = inputMensagem.value.trim();
+
+    if (!conteudo || !conversaAtual) return;
+
+    if (!socket.connected) {
+        console.error("Socket não está conectado.");
+        return;
+    }
+
+    socket.emit("enviarMensagem", {
+        conversaId: conversaAtual.id,
+        conteudo
+    });
+
+    inputMensagem.value = "";
+
+});
 
 // ======================================
 // PESQUISAR CONVERSAS
@@ -216,10 +372,15 @@ campoPesquisa.addEventListener("input", () => {
 // SOCKET.IO
 // ======================================
 
-socket.connect();
-
 socket.on("connect", () => {
+
     console.log("Conectado ao Socket.IO:", socket.id);
+
+    // SE JÁ EXISTE UMA CONVERSA ABERTA, ENTRAR NOVAMENTE NA SALA
+    if (conversaAtual) {
+        socket.emit("entrarConversa", conversaAtual.id);
+    }
+
 });
 
 socket.on("connect_error", (erro: Error) => {
@@ -230,8 +391,28 @@ socket.on("disconnect", (motivo: string) => {
     console.log("Socket desconectado:", motivo);
 });
 
+// RECEBER MENSAGENS EM TEMPO REAL
+socket.on("novaMensagem", (mensagem: Mensagem) => {
+
+    if (!conversaAtual) return;
+
+    if (mensagem.conversaId !== conversaAtual.id) return;
+
+    renderizarMensagem(mensagem);
+
+});
+
+// ERROS DO CHAT
+socket.on("erroChat", (erro: { codigo: string }) => {
+
+    console.error("Erro no chat:", erro.codigo);
+
+});
+
 // ======================================
 // INICIALIZAÇÃO
 // ======================================
+
+socket.connect();
 
 carregarConversas();

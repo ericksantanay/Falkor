@@ -1,25 +1,3 @@
-
-:root {
-    --preto: #000000;
-    --vermelho: #E6202D;
-    --branco: #fff;
-    --cinza-traçado: #292929;
-    --cinza: #4a4a4a;
-    --cor-login: #080B0B;
-    --inter: "Inter", sans-serif;
-
-    --fundo-card: #111414;
-    --fundo-secundario: #171b1b;
-    --texto-secundario: #999;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: var(--inter);
-}
-
 html, body {
     width: 100%;
     height: 100%;

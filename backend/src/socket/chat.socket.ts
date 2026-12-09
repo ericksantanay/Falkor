@@ -1,3 +1,4 @@
+
 import jwt, { JwtPayload } from "jsonwebtoken";
 import { Server } from "socket.io";
 import prisma from "../lib/pisma";
@@ -61,7 +62,10 @@ export function configurarChatSocket(io: Server) {
 
         console.log("Usuário conectado ao chat:", socket.data.userId);
 
+        // ======================================
         // ENTRAR EM UMA CONVERSA
+        // ======================================
+
         socket.on("entrarConversa", async (conversaId: string) => {
 
             try {
@@ -91,7 +95,7 @@ export function configurarChatSocket(io: Server) {
                     });
                 }
 
-                // SAIR DE OUTRA SALA DE CONVERSA, SE ESTIVER NELA
+                // SAIR DE OUTRA SALA DE CONVERSA
                 for (const sala of socket.rooms) {
                     if (sala.startsWith("conversa:")) {
                         await socket.leave(sala);
@@ -122,42 +126,106 @@ export function configurarChatSocket(io: Server) {
             }
 
         });
-        // ==
-        io.on("connection", (socket) => {
 
-            console.log("Usuário conectado ao chat:", socket.data.userId);
+        // ======================================
+        // ENVIAR MENSAGEM
+        // ======================================
 
-            // 1. ENTRAR EM UMA CONVERSA
-            socket.on("entrarConversa", async (conversaId: string) => {
-                // Seu código atual de entrar na conversa permanece aqui.
-            });
+        socket.on("enviarMensagem", async (dados: {
+            conversaId: string;
+            conteudo: string;
+        }) => {
 
-            // 2. ENVIAR MENSAGEM
-            socket.on("enviarMensagem", async (dados: {
-                conversaId: string;
-                conteudo: string;
-            }) => {
-                // COLE AQUI TODO O CÓDIGO DE ENVIO QUE TE PASSEI.
-            });
+            try {
 
-            // 3. SAIR DE UMA CONVERSA
-            socket.on("sairConversa", async (conversaId: string) => {
+                const userId = socket.data.userId;
 
-                if (typeof conversaId !== "string") return;
+                const conversaId = dados?.conversaId;
+                const conteudo = dados?.conteudo?.trim();
 
-                await socket.leave(`conversa:${conversaId}`);
+                if (
+                    typeof conversaId !== "string" ||
+                    !conversaId.trim() ||
+                    typeof conteudo !== "string" ||
+                    !conteudo
+                ) {
+                    return socket.emit("erroChat", {
+                        codigo: "MENSAGEM_INVALIDA"
+                    });
+                }
 
-            });
+                // VERIFICAR SE O USUÁRIO ENTROU NA SALA
+                const nomeDaSala = `conversa:${conversaId}`;
 
-            // 4. DESCONECTAR
-            socket.on("disconnect", () => {
-                console.log("Usuário desconectado:", socket.data.userId);
-            });
+                if (!socket.rooms.has(nomeDaSala)) {
+                    return socket.emit("erroChat", {
+                        codigo: "VOCE_NAO_ENTROU_NESSA_CONVERSA"
+                    });
+                }
+
+                // VERIFICAR SE O USUÁRIO PARTICIPA DA CONVERSA
+                const conversa = await prisma.conversa.findFirst({
+                    where: {
+                        id: conversaId,
+                        OR: [
+                            { compradorId: userId },
+                            { vendedorId: userId }
+                        ]
+                    }
+                });
+
+                if (!conversa) {
+                    return socket.emit("erroChat", {
+                        codigo: "VOCE_NAO_PARTICIPA_DESSA_CONVERSA"
+                    });
+                }
+
+                // SALVAR MENSAGEM NO BANCO
+                const mensagem = await prisma.mensagem.create({
+                    data: {
+                        conversaId,
+                        remetenteId: userId,
+                        conteudo
+                    },
+                    select: {
+                        id: true,
+                        conversaId: true,
+                        remetenteId: true,
+                        conteudo: true,
+                        createdAt: true,
+                        lida: true
+                    }
+                });
+
+                // ATUALIZAR DATA DA CONVERSA
+                await prisma.conversa.update({
+                    where: {
+                        id: conversaId
+                    },
+                    data: {
+                        updatedAt: new Date()
+                    }
+                });
+
+                // ENVIAR MENSAGEM PARA OS PARTICIPANTES
+                io.to(nomeDaSala).emit("novaMensagem", mensagem);
+
+            } catch (error) {
+
+                console.error("Erro ao enviar mensagem:", error);
+
+                socket.emit("erroChat", {
+                    codigo: "ERRO_AO_ENVIAR_MENSAGEM"
+                });
+
+            }
 
         });
 
-        
+        // ======================================
         // SAIR DE UMA CONVERSA
+        // ======================================
+
         socket.on("sairConversa", async (conversaId: string) => {
 
             if (typeof conversaId !== "string") return;
@@ -166,8 +234,14 @@ export function configurarChatSocket(io: Server) {
 
         });
 
+        // ======================================
+        // DESCONECTAR
+        // ======================================
+
         socket.on("disconnect", () => {
+
             console.log("Usuário desconectado:", socket.data.userId);
+
         });
 
     });
