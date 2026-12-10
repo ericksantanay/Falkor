@@ -18,15 +18,15 @@ export async function loginController(req: Request, res: Response) {
         // COOKIES OPTIONS
         const cookieConfigAcesstoken: CookieOptions = {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax",
+            secure: true,
+            sameSite: "none",
             maxAge: 10 * 60 * 1000
         };
 
         const cookieConfigRefreshToken: CookieOptions = {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax",
+            secure: true,
+            sameSite: "none",
             maxAge: 7 * 24 * 60 * 60 * 1000,
         };
 

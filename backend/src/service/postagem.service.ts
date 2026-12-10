@@ -1,6 +1,7 @@
 import prisma from "../lib/pisma";
+import { enviarImagemCloudinary, excluirImagemCloudinary } from "./cloudinary.service";
 
-export async function postagemService(tipoDoVeiculo: string, modelo: string, combustivel: string, cambio: string, cor: string, estado: string, valor: number, quilometragem: number, placaFinal:string, anoFabricacao: number, anoModelo: number, arquivoImg: any, userId: any) {
+export async function postagemService(tipoDoVeiculo: string, modelo: string, combustivel: string, cambio: string, cor: string, estado: string, valor: number, quilometragem: number, placaFinal:string, anoFabricacao: number, anoModelo: number, arquivoImg: Express.Multer.File, userId: any) {
 
     // BUSCANDO O USUARIO
     const usuario = await prisma.usuarios.findUnique({
@@ -85,28 +86,43 @@ export async function postagemService(tipoDoVeiculo: string, modelo: string, com
         throw new Error("ESSE_ANUNCIO_JA_EXISTE");
     };
 
-    // CRIANDO O ANUNCIO
-    const anuncioDoVeiculo = await prisma.anuncioDosVeiculos.create({
-        data: {
-            tipoDoVeiculo: tipoDoVeiculo,
-            modelo: modelo,
-            combustivel: combustivel,
-            cambio: cambio,
-            cor: cor,
-            estado: estado,
-            status: "pendente",
-            valor: valorEmNumber,
-            quilometragem: quilometragemEmNumber,
-            anoFabricacao: anoFabricacaoEmNumber,
-            anoModelo: anoModeloEmNumber,
-            placaFinal: placaFinal,
-            imagem: arquivoImg.filename,
-            userId: usuario.id            
-        } as any
-    });
+    
+    // ENVIANDO IMAGEM PARA O CLOUDINARY
+    const imagemCloudinary = await enviarImagemCloudinary(arquivoImg.buffer);
 
-    return {
-        anuncioDoVeiculo
+    try {
+
+        // CRIANDO O ANUNCIO
+        const anuncioDoVeiculo = await prisma.anuncioDosVeiculos.create({
+            data: {
+                tipoDoVeiculo: tipoDoVeiculo,
+                modelo: modelo,
+                combustivel: combustivel,
+                cambio: cambio,
+                cor: cor,
+                estado: estado,
+                status: "pendente",
+                valor: valorEmNumber,
+                quilometragem: quilometragemEmNumber,
+                anoFabricacao: anoFabricacaoEmNumber,
+                anoModelo: anoModeloEmNumber,
+                placaFinal: placaFinal,
+                imagem: imagemCloudinary.url,
+                userId: usuario.id
+            } as any
+        });
+
+        return {
+            anuncioDoVeiculo
+        };
+
+    } catch (error) {
+
+        // SE FALHAR AO SALVAR NO BANCO, REMOVE A IMAGEM DO CLOUDINARY
+        await excluirImagemCloudinary(imagemCloudinary.publicId);
+
+        throw error;
     }
+
 
 };

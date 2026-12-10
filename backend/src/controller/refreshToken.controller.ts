@@ -1,4 +1,3 @@
-
 import { Request, Response } from "express";
 import { refreshTokenService } from "../service/refreshToken.service";
 import { CookieOptions } from "express";
@@ -19,8 +18,8 @@ export async function refreshTokenController(req: Request, res: Response) {
 
         const cookieConfigAcesstoken: CookieOptions = {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax",
+            secure: true,
+            sameSite: "none",
             maxAge: 10 * 60 * 1000
         };
 
@@ -34,14 +33,14 @@ export async function refreshTokenController(req: Request, res: Response) {
 
         res.clearCookie("acess_Token", {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax"
+            secure: true,
+            sameSite: "none"
         });
 
         res.clearCookie("refresh_Token", {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax"
+            secure: true,
+            sameSite: "none"
         });
 
         return res.status(401).json({

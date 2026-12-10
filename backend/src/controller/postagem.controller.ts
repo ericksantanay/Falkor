@@ -1,6 +1,5 @@
 import { Request, Response } from "express";
 import {postagemService} from "../service/postagem.service";
-import fs from "fs/promises";
 
 interface RequestUserId extends Request {
   userId?: string;
@@ -56,14 +55,6 @@ export async function postagemController(req: RequestUserId, res: Response) {
 
       return res.status(201).json({mensagem: "Anuncio postado com sucesso. Aguade a analise."});
   } catch (error) {
-
-    if (req.file) {
-        try {
-            await fs.unlink(req.file.path);
-        } catch (erroArquivo) {
-            console.error("Erro ao remover a imagem:", erroArquivo);
-        };
-    };
 
     // TRATAMENTOS DE ERROS
     if(error instanceof Error && error.message === "USUARIO_NÃO_EXISTE") {
