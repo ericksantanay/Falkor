@@ -35,6 +35,12 @@ export async function carregarAnunciosEditaveis() {
 
         const anuncios = await res.json();
 
+        if (anuncios.mensagem === "Voce não tem nem um anuncio") {
+            return mensagemSemAnuncioParaEditar.style.display = "block";
+        }else {
+            mensagemSemAnuncioParaEditar.style.display = "none";
+        };
+
         console.log(anuncios);
 
         anuncios.forEach((item: any) => {

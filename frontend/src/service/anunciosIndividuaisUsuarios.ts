@@ -121,7 +121,6 @@ async function carregarAnunciosIndividuais() {
                 `
             });
 
-        
     } catch (error) {
         return alert("Erro no servidor");
     };

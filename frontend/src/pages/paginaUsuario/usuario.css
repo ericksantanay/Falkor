@@ -1,10 +1,3 @@
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: #f4f4f5;
@@ -34,10 +27,27 @@ body {
     text-decoration: none;
 }
 
-.logo-simbolo {
-    font-size: 30px;
-    font-weight: 900;
-    color: #e51e2a;
+.container-link-e-voltar-inicio {
+    display: flex;
+    gap: 20px;
+}
+
+.mensagens {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.mensagens:hover {
+    color: var(--vermelho);
+}
+
+.mensagens span {
+    font-size: 25px;
 }
 
 .voltar {
@@ -317,6 +327,10 @@ body {
 
 @media (max-width: 800px) {
 
+    #container-da-logo > img {
+        width: 80px;
+    }
+
     .painel {
         flex-direction: column;
     }
@@ -367,17 +381,19 @@ body {
 
 @media (max-width: 450px) {
 
+    #container-da-logo > img {
+        width: 80px;
+    }
+
     .topo {
         padding: 0 18px;
         height: 65px;
     }
 
-    .logo {
-        font-size: 21px;
-    }
+   
 
     .voltar {
-        font-size: 12px;
+        font-size: 10px;
     }
 
     .icone-cabecalho {

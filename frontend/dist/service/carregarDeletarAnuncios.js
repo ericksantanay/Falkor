@@ -116,7 +116,7 @@ export async function carregarAnunciosDelete() {
         });
     }
     catch (error) {
-        console.log("Erro>", error);
+        console.log("Erro no carregar delete", error);
         return alert("Erro no servidor");
     }
     ;
