@@ -37,7 +37,7 @@ export async function carregarAnunciosEditaveis() {
                 <div class="anuncios-em-destaque" data-id="${item.id}">
 
                     <div class="container-imagem-do-anuncio">
-                        <img class="imagem-do-anuncio" src="http://localhost:3000/upload/${item.imagem}" alt="Imagem do anuncio">
+                        <img class="imagem-do-anuncio" src="${item.imagem}" alt="Imagem do anuncio">
 
                         <div class="salvar-anuncio-e-destaque">
 
@@ -118,7 +118,6 @@ export async function carregarAnunciosEditaveis() {
         });
     }
     catch (error) {
-        console.log("erro no carregar o editar anuncio", error);
         return alert("Erro no servidor");
     }
     ;
