@@ -19,7 +19,7 @@ formularioLogin.addEventListener("submit", (carregamento) => {
            
         };
 
-        const URL: string = "http://127.0.0.1:3000";
+        const URL: string = "https://falkor.onrender.com";
 
         try {
             fetch(`${URL}/login`, {

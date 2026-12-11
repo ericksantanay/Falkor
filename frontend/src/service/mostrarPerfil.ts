@@ -3,7 +3,7 @@ const containerIconePerfil = document.getElementById("container-conta") as HTMLE
 const divComAConta = document.getElementById("container-botao-entrar-desktop") as HTMLDivElement;
 
 async function mostrarPerfil() {
-    const URL: string = "http://127.0.0.1:3000";
+    const URL: string = "https://falkor.onrender.com";
 
     try {
         const res = await fetch(`${URL}/mostrarConta`, {

@@ -4,7 +4,7 @@ let saidaAnunciosAprovados = document.getElementById('quantidade-aprovados') as 
 
 export async function anunciosAprovados() {
 
-    const URL: string = "http://127.0.0.1:3000";
+    const URL: string = "https://falkor.onrender.com";
 
     const res = await apiFetch(`/anunciosListagem`, {
         method: "GET",

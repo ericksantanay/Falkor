@@ -2,7 +2,7 @@ const saidaDosAnuncios = document.getElementById('container-anuncios') as HTMLEl
 
 async function carregarAnuncios() {
 
-    const URL: string = "http://127.0.0.1:3000";
+    const URL: string = "https://falkor.onrender.com";
 
     try {
 

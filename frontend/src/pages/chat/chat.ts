@@ -176,7 +176,7 @@ function renderizarConversas(conversas: Conversa[]): void {
 
         imagem.src = conversa.anuncio.imagem.startsWith("http")
             ? conversa.anuncio.imagem
-            : `http://127.0.0.1:3000/upload/${conversa.anuncio.imagem}`;
+            : `https://falkor.onrender.com/upload/${conversa.anuncio.imagem}`;
 
         imagem.alt = conversa.anuncio.modelo;
 
@@ -236,7 +236,7 @@ async function abrirConversa(conversa: Conversa): Promise<void> {
 
     imagemAnuncio.src = conversa.anuncio.imagem.startsWith("http")
         ? conversa.anuncio.imagem
-        : `http://127.0.0.1:3000/upload/${conversa.anuncio.imagem}`;
+        : `https://falkor.onrender.com/upload/${conversa.anuncio.imagem}`;
 
     imagemAnuncio.alt = conversa.anuncio.modelo;
 

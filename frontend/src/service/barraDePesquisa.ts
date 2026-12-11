@@ -47,7 +47,7 @@ async function barraDePesquisa(valorPesquisa: string) {
 
     try {
 
-        const URL = "http://127.0.0.1:3000";
+        const URL = "https://falkor.onrender.com";
 
         const res = await fetch(
             `${URL}/barraDePesquisa?pesquisa=${encodeURIComponent(pesquisa)}`
