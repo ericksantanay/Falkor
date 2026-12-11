@@ -131,7 +131,7 @@ formularioAnunciar.addEventListener("submit", async (carregarForm) => {
         ;
         // TRANSFORMANDO O VALOR EM NUMBER
         const apenasNumeros = valorValue.replace(/\D/g, "");
-        const valorInteiroParaOBackend = parseInt(apenasNumeros, 10) || 0;
+        const valorInteiroParaOBackend = Math.floor(Number(apenasNumeros) / 100) || 0;
         // TRANSFORMANDO A QUILOMETRAGEM EM NUMBER
         const kmApenasNumeros = quilometragemValue.replace(/\D/g, "");
         const kmInteiroParaOBackend = parseInt(kmApenasNumeros, 10) || 0;
