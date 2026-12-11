@@ -232,7 +232,7 @@ formulario.addEventListener("submit", async (carregarForm) => {
         estado: estado.value,
         placaFinal: placaFinal.value,
 
-        valor: Number(valor.value.replace(/\D/g, "")) / 100,
+        valor: Math.floor(Number(valor.value.replace(/\D/g, "")) / 100),
 
         quilometragem: Number(quilometragem.value.replace(/\D/g, "")),
 

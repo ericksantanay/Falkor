@@ -159,7 +159,7 @@ formulario.addEventListener("submit", async (carregarForm) => {
         cor: cor.value,
         estado: estado.value,
         placaFinal: placaFinal.value,
-        valor: Number(valor.value.replace(/\D/g, "")) / 100,
+        valor: Math.floor(Number(valor.value.replace(/\D/g, "")) / 100),
         quilometragem: Number(quilometragem.value.replace(/\D/g, "")),
         anoFabricacao: Number(anoFabricacao.value),
         anoModelo: Number(anoModelo.value)
