@@ -10,7 +10,7 @@ async function deletarAnuncio(id: string) {
         });
 
         if (res.status === 401) {
-            return window.location.replace("/frontend/src/pages/login/login.html");
+            return window.location.replace("/src/pages/login/login.html");
         };
 
         if (res.status === 500) {

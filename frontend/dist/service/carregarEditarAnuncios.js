@@ -2,7 +2,7 @@ import { apiFetch } from "./refresh.js";
 const saidaDosAnuncios = document.getElementById("container-editar-anuncio");
 const mensagemSemAnuncioParaEditar = document.getElementById("mensagem-sem-anuncio-para-editar");
 function redirecionarParaEdicao(id) {
-    window.location.href = `/frontend/src/pages/editarAnuncioUsuario/editarAnuncio.html?id=${id}`;
+    window.location.href = `/src/pages/editarAnuncioUsuario/editarAnuncio.html?id=${id}`;
 }
 window.redirecionarParaEdicao = redirecionarParaEdicao;
 export async function carregarAnunciosEditaveis() {
@@ -16,7 +16,7 @@ export async function carregarAnunciosEditaveis() {
             method: "GET"
         });
         if (res.status === 401) {
-            return window.location.replace("/frontend/src/pages/login/login.html");
+            return window.location.replace("/src/pages/login/login.html");
         }
         ;
         if (res.status === 500) {

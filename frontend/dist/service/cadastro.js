@@ -14,7 +14,7 @@ formularioCadastro.addEventListener("submit", (carregamento) => {
             return alert("Preencha os campos corretamente");
         }
         ;
-        const URL = "http://127.0.0.1:3000";
+        const URL = "https://falkor.onrender.com";
         try {
             fetch(`${URL}/cadastro`, {
                 method: "POST",
@@ -41,7 +41,7 @@ formularioCadastro.addEventListener("submit", (carregamento) => {
                 if (dados.mensagem === "Cadastrado com sucesso") {
                     alert("Conta cadastrada com sucesso");
                     setTimeout(() => {
-                        return window.location.replace("/frontend/src/pages/login/login.html");
+                        return window.location.replace("/src/pages/login/login.html");
                     }, 1000);
                 }
                 ;

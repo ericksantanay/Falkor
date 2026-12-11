@@ -22,7 +22,7 @@ async function abrirConversa(anuncioId: string): Promise<void> {
         }
 
         window.location.href =
-            `/frontend/src/pages/chat/chat.html?conversaId=${conversaId}`;
+            `/src/pages/chat/chat.html?conversaId=${conversaId}`;
 
     } catch (error) {
 

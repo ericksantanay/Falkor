@@ -35,7 +35,7 @@ async function barraDePesquisa(valorPesquisa) {
     }
     ;
     try {
-        const URL = "http://127.0.0.1:3000";
+        const URL = "https://falkor.onrender.com";
         const res = await fetch(`${URL}/barraDePesquisa?pesquisa=${encodeURIComponent(pesquisa)}`);
         if (!res.ok) {
             throw new Error("Erro ao carregar os anúncios");
@@ -56,7 +56,7 @@ async function barraDePesquisa(valorPesquisa) {
                 `<div class="anuncios-em-destaque" data-id="${item.id}">
 
                     <div class="container-imagem-do-anuncio">
-                        <img class="imagem-do-anuncio" src="http://localhost:3000/upload/${item.imagem}" alt="Imagem do anuncio">
+                        <img class="imagem-do-anuncio" src="${item.imagem}" alt="Imagem do anuncio">
 
                         <div class="salvar-anuncio-e-destaque">
 

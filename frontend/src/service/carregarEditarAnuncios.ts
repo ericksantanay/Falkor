@@ -5,7 +5,7 @@ const saidaDosAnuncios = document.getElementById("container-editar-anuncio") as 
 const mensagemSemAnuncioParaEditar = document.getElementById("mensagem-sem-anuncio-para-editar")
 
 function redirecionarParaEdicao(id: string) {
-   window.location.href = `/frontend/src/pages/editarAnuncioUsuario/editarAnuncio.html?id=${id}`;
+   window.location.href = `/src/pages/editarAnuncioUsuario/editarAnuncio.html?id=${id}`;
 }
 
 (window as any).redirecionarParaEdicao = redirecionarParaEdicao;
@@ -26,7 +26,7 @@ export async function carregarAnunciosEditaveis() {
         })
 
         if (res.status === 401) {
-            return window.location.replace("/frontend/src/pages/login/login.html");
+            return window.location.replace("/src/pages/login/login.html");
         };
 
         if (res.status === 500) {

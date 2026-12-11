@@ -12,7 +12,7 @@ formularioLogin.addEventListener("submit", (carregamento) => {
             return alert("Preencha os campos corretamente");
         }
         ;
-        const URL = "http://127.0.0.1:3000";
+        const URL = "https://falkor.onrender.com";
         try {
             fetch(`${URL}/login`, {
                 method: "POST",
@@ -40,14 +40,14 @@ formularioLogin.addEventListener("submit", (carregamento) => {
                 if (dados.mensagem === "Voce fez login na sua conta administrador") {
                     alert("Voce fez login na sua conta administrador");
                     setTimeout(() => {
-                        return window.location.replace("/frontend/src/pages/admin/admin.html");
+                        return window.location.replace("/src/pages/admin/admin.html");
                     }, 1000);
                 }
                 ;
                 if (dados.mensagem === "Login feito com sucesso") {
                     alert("Login feito com sucesso");
                     setTimeout(() => {
-                        return window.location.replace("/frontend/index.html");
+                        return window.location.replace("/index.html");
                     }, 1000);
                 }
                 ;

@@ -50,7 +50,7 @@ formularioLogin.addEventListener("submit", (carregamento) => {
                     alert("Voce fez login na sua conta administrador");
 
                     setTimeout(() => {
-                        return window.location.replace("/frontend/src/pages/admin/admin.html");
+                        return window.location.replace("/src/pages/admin/admin.html");
                     }, 1000);
                 };
 
@@ -60,7 +60,7 @@ formularioLogin.addEventListener("submit", (carregamento) => {
                     alert("Login feito com sucesso");
 
                     setTimeout(() => {
-                        return window.location.replace("/frontend/index.html");
+                        return window.location.replace("/index.html");
                     }, 1000);
                      
                 };               

@@ -19,7 +19,7 @@ async function verificarUsuario() {
             alert("Faça Login ou cadastre-se");
             
             setTimeout(() => {
-                window.location.replace("/frontend/src/pages/login/login.html");
+                window.location.replace("/src/pages/login/login.html");
             }, 1000);
 
             return;
@@ -30,7 +30,7 @@ async function verificarUsuario() {
             alert("Faça Login ou cadastre-se");
 
             setTimeout(() => {
-                window.location.replace("/frontend/src/pages/login/login.html");
+                window.location.replace("/src/pages/login/login.html");
             }, 1000);
 
             return;

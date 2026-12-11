@@ -1,7 +1,7 @@
 "use strict";
 const saidaDosAnuncios = document.getElementById('container-anuncios');
 async function carregarAnuncios() {
-    const URL = "http://127.0.0.1:3000";
+    const URL = "https://falkor.onrender.com";
     try {
         const res = await fetch(`${URL}/todosOsAnuncios`, {
             method: "GET"

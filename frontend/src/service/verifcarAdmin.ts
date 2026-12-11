@@ -22,7 +22,7 @@ async function verificarAdmin() {
             alert("Acesso negado, token não fornecido.");
 
             setTimeout(() => {
-                window.location.replace("/frontend/index.html");
+                window.location.replace("/index.html");
             }, 1000);
 
             return;
@@ -34,7 +34,7 @@ async function verificarAdmin() {
             alert("Usuario não encontrado");
 
             setTimeout(() => {
-                window.location.replace("/frontend/index.html");
+                window.location.replace("/index.html");
             }, 1000);
 
             return;
@@ -45,7 +45,7 @@ async function verificarAdmin() {
             alert("Você não é um administrador");
 
             setTimeout(() => {
-                window.location.replace("/frontend/src/pages/login/login.html");
+                window.location.replace("/src/pages/login/login.html");
             }, 1000);
 
             return;
@@ -57,7 +57,7 @@ async function verificarAdmin() {
             alert("Token inválido ou expirado");
 
             setTimeout(() => {
-                window.location.replace("/frontend/index.html");
+                window.location.replace("/index.html");
             }, 1000);
 
             return;

@@ -57,7 +57,7 @@ formularioCadastro.addEventListener("submit", (carregamento) => {
                     alert("Conta cadastrada com sucesso");
 
                     setTimeout(() => {
-                        return window.location.replace("/frontend/src/pages/login/login.html");
+                        return window.location.replace("/src/pages/login/login.html");
                     }, 1000);
 
                 };

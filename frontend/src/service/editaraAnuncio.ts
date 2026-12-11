@@ -161,7 +161,7 @@ async function carregarDadosAnuncio() {
         });
 
         if (res.status === 401) {
-            return window.location.replace("/frontend/src/pages/login/login.html");
+            return window.location.replace("/src/pages/login/login.html");
         };
 
         if (!res.ok) {
@@ -254,7 +254,7 @@ formulario.addEventListener("submit", async (carregarForm) => {
         const resultado = await res.json();
 
         if (res.status === 401) {
-            return window.location.replace("/frontend/src/pages/login/login.html");
+            return window.location.replace("/src/pages/login/login.html");
         };
 
         if (!res.ok) {
@@ -263,7 +263,7 @@ formulario.addEventListener("submit", async (carregarForm) => {
 
         alert("Anúncio atualizado com sucesso!");
 
-        window.location.href = "/frontend/src/pages/paginaUsuario/usuario.html";
+        window.location.href = "/src/pages/paginaUsuario/usuario.html";
 
     } catch (error) {
 

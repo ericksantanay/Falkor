@@ -3,7 +3,7 @@ const destaqueCarregar = document.getElementById("container-destaques");
 function carregarDestaque() {
     // FETCH
     try {
-        const URL = "http://127.0.0.1:3000";
+        const URL = "https://falkor.onrender.com";
         fetch(`${URL}/todosOsAnuncios`, {
             method: "GET"
         })

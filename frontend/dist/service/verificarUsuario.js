@@ -13,7 +13,7 @@ async function verificarUsuario() {
         if (dados.mensagem === "Acesso negado, token não fornecido.") {
             alert("Faça Login ou cadastre-se");
             setTimeout(() => {
-                window.location.replace("/frontend/src/pages/login/login.html");
+                window.location.replace("/src/pages/login/login.html");
             }, 1000);
             return;
         }
@@ -21,7 +21,7 @@ async function verificarUsuario() {
         if (dados.mensagem === "Token inválido ou expirado") {
             alert("Faça Login ou cadastre-se");
             setTimeout(() => {
-                window.location.replace("/frontend/src/pages/login/login.html");
+                window.location.replace("/src/pages/login/login.html");
             }, 1000);
             return;
         }

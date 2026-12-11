@@ -14,7 +14,7 @@ async function abrirConversa(anuncioId) {
             throw new Error("ID_DA_CONVERSA_NAO_ENCONTRADO");
         }
         window.location.href =
-            `/frontend/src/pages/chat/chat.html?conversaId=${conversaId}`;
+            `/src/pages/chat/chat.html?conversaId=${conversaId}`;
     }
     catch (error) {
         console.error("Erro ao abrir conversa:", error);

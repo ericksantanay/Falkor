@@ -90,7 +90,7 @@ function renderizarConversas(conversas) {
         const imagem = document.createElement("img");
         imagem.src = conversa.anuncio.imagem.startsWith("http")
             ? conversa.anuncio.imagem
-            : `http://127.0.0.1:3000/upload/${conversa.anuncio.imagem}`;
+            : `https://falkor.onrender.com/upload/${conversa.anuncio.imagem}`;
         imagem.alt = conversa.anuncio.modelo;
         imagem.onerror = () => {
             imagem.style.display = "none";
@@ -129,7 +129,7 @@ async function abrirConversa(conversa) {
     modeloAnuncio.textContent = conversa.anuncio.modelo;
     imagemAnuncio.src = conversa.anuncio.imagem.startsWith("http")
         ? conversa.anuncio.imagem
-        : `http://127.0.0.1:3000/upload/${conversa.anuncio.imagem}`;
+        : `https://falkor.onrender.com/upload/${conversa.anuncio.imagem}`;
     imagemAnuncio.alt = conversa.anuncio.modelo;
     mensagensContainer.innerHTML = "<p>Carregando mensagens...</p>";
     // ENTRAR NA SALA DA CONVERSA
