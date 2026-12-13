@@ -20,7 +20,12 @@ export async function anunciosFavoritados() {
         }
         ;
         const dados = await res.json();
-        console.log(dados);
+        if (dados.mensagem === "Voce nao tem nem um anuncio favoritado") {
+            return avisoSemFavoritos.style.display = "block";
+        }
+        else {
+            avisoSemFavoritos.style.display = "none";
+        }
         if (dados.mensagem === "Voce nao tem nem um anuncio favoritado") {
             avisoSemFavoritos.style.display = "block";
             return;
